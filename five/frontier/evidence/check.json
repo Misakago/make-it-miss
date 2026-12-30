@@ -1,0 +1,562 @@
+{
+  "camera": {
+    "episodes": 2240,
+    "layouts": 320,
+    "openings_reconstructed": 2240,
+    "per_condition": 320,
+    "photos_sha256": "7ea4b04247332fe46abd5764d64523a1f5f32c7bd16e5c755e03428c7329b741",
+    "successes": {
+      "blank": 0,
+      "calibration": 313,
+      "dim": 320,
+      "frozen": 64,
+      "native": 320,
+      "previous": 0,
+      "stickers": 320
+    },
+    "summary_sha256": "9a69042550f8aef7e2b66a35a19df264f6c052b8a469e60c48ed0fccdbc48640",
+    "whole_rgb_streams_checked": 1215
+  },
+  "coverage": {
+    "camera": 320,
+    "distinct_current": 50320,
+    "distinct_previous": 101088,
+    "overlap": 0,
+    "previous_cue": 128,
+    "previous_ids_sha256": "09bee018ec9abea30ee6c338e1c6cb28940ae132d125be1521b797eaaa850336",
+    "previous_pulses": [
+      "96419d96c361574d19679cef54220733b17623517724abacd9c0634253c67ba1",
+      "b1e6136c05969affecf21b96af4b45ee0cc4cb329053c5996d475d05ddf038b6",
+      "249eeb2963cf51675d82e47e556ef90f463e3ae55013e0593ce92eadfd6ca35a"
+    ],
+    "previous_transfer": 320,
+    "primary": 50000
+  },
+  "helpers_sha256": {
+    "five/replay.py": "256a4f796ee4813d7a796abb6c8c9c51653f9765b7e0f86ab6b536f8782e262d",
+    "tools/five/assemble_followup.py": "62f003ded3f734e887c96ab37e3b06a456a165b456663f16ecc5d605d37a1ab0",
+    "tools/five/capture_once.py": "0442df3881e2d82a3fbe617d96d8c8c13cafe00a1b9b86ffe537383b8fc9a692",
+    "tools/five/crosscheck.py": "bf7ac5d2d0569b42a7f5fa08b911c6673ea747f2a97f7acc1a2073c57c192462",
+    "tools/five/frontier/assemble.py": "600b55f243b28e22918bedf11bfca4a20cc5c05f025f26a6e2dd6d5ef45db8b8",
+    "tools/five/frontier/seal.py": "9cb5a5002f2c1e0a882353a18def84be131feb57991d73a9426fad799fd84a5b",
+    "tools/five/recheck.py": "b3d9d626d24f3952408a41e7823247274cf6016811fe85ad440f0e6e23ce393a",
+    "tools/five/repair/seal.py": "f6751fa00dfc1a0e43ad0504302e234f72ace3ebfd1e26369b09aeec2e94531e",
+    "tools/five/resume.py": "7e13fcd12352bfffca43aac63475419ca3dd74130b06cfcf9bb8918c312112c2"
+  },
+  "primary": {
+    "cells": {
+      "cube-ood": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_face_error_deg": 0.155,
+        "n": 5000,
+        "pass_ranges": {
+          "face_deg": [
+            89.845,
+            90.023
+          ],
+          "gripped_deg": [
+            89.838,
+            89.997
+          ],
+          "moves": [
+            11,
+            11
+          ],
+          "peak_move_mm": [
+            0.253,
+            1.557
+          ],
+          "peak_tilt_deg": [
+            0.0,
+            0.038
+          ],
+          "peak_yaw_deg": [
+            0.02,
+            0.927
+          ],
+          "penetration_mm": [
+            0.2408,
+            0.7495
+          ],
+          "seconds": [
+            3.52,
+            3.52
+          ],
+          "settled_s": [
+            0.99,
+            1.0
+          ],
+          "views": [
+            1,
+            1
+          ]
+        },
+        "single_view": 5000,
+        "single_view_passes": 5000,
+        "success": 5000
+      },
+      "cube-standard": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_face_error_deg": 0.097,
+        "n": 5000,
+        "pass_ranges": {
+          "face_deg": [
+            89.903,
+            89.955
+          ],
+          "gripped_deg": [
+            89.903,
+            89.953
+          ],
+          "moves": [
+            11,
+            11
+          ],
+          "peak_move_mm": [
+            0.253,
+            1.135
+          ],
+          "peak_tilt_deg": [
+            0.0,
+            0.016
+          ],
+          "peak_yaw_deg": [
+            0.03,
+            1.345
+          ],
+          "penetration_mm": [
+            0.2376,
+            0.7362
+          ],
+          "seconds": [
+            3.52,
+            3.52
+          ],
+          "settled_s": [
+            0.99,
+            0.99
+          ],
+          "views": [
+            1,
+            1
+          ]
+        },
+        "single_view": 5000,
+        "single_view_passes": 5000,
+        "success": 5000
+      },
+      "earbuds-ood": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_lid_error_deg": 0.0,
+        "n": 5000,
+        "pass_ranges": {
+          "axisDeg": [
+            0.0,
+            0.71
+          ],
+          "depthMm": [
+            0.001,
+            0.001
+          ],
+          "lidDeg": [
+            -0.0,
+            -0.0
+          ],
+          "liftMm": [
+            71.99,
+            74.81
+          ],
+          "moves": [
+            22,
+            22
+          ],
+          "penetrationMm": [
+            0.309,
+            1.139
+          ],
+          "penetration_mm": [
+            0.4778,
+            1.1606
+          ],
+          "seatMm": [
+            0.024,
+            1.246
+          ],
+          "seconds": [
+            8.5,
+            8.5
+          ],
+          "stableS": [
+            1.01,
+            1.12
+          ],
+          "views": [
+            3,
+            3
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "earbuds-standard": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_lid_error_deg": 0.0,
+        "n": 5000,
+        "pass_ranges": {
+          "axisDeg": [
+            0.0,
+            0.65
+          ],
+          "depthMm": [
+            0.001,
+            0.001
+          ],
+          "lidDeg": [
+            -0.0,
+            -0.0
+          ],
+          "liftMm": [
+            72.01,
+            74.59
+          ],
+          "moves": [
+            22,
+            22
+          ],
+          "penetrationMm": [
+            0.303,
+            0.855
+          ],
+          "penetration_mm": [
+            0.4546,
+            1.2382
+          ],
+          "seatMm": [
+            0.135,
+            0.873
+          ],
+          "seconds": [
+            8.5,
+            8.5
+          ],
+          "stableS": [
+            1.01,
+            1.11
+          ],
+          "views": [
+            3,
+            3
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "letters-ood": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_yaw_error_deg": 0.56,
+        "n": 5000,
+        "pass_ranges": {
+          "error_mm": [
+            0.001,
+            3.249
+          ],
+          "moves": [
+            37,
+            64
+          ],
+          "penetration_mm": [
+            0.193,
+            0.3946
+          ],
+          "quiet_s": [
+            1.6,
+            1.63
+          ],
+          "seconds": [
+            14.36,
+            24.92
+          ],
+          "tilt_deg": [
+            0.001,
+            0.001
+          ],
+          "views": [
+            5,
+            8
+          ],
+          "yaw_deg": [
+            -0.56,
+            0.206
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "letters-standard": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_yaw_error_deg": 0.51,
+        "n": 5000,
+        "pass_ranges": {
+          "error_mm": [
+            0.002,
+            3.137
+          ],
+          "moves": [
+            37,
+            64
+          ],
+          "penetration_mm": [
+            0.2104,
+            0.3557
+          ],
+          "quiet_s": [
+            1.6,
+            1.63
+          ],
+          "seconds": [
+            14.36,
+            24.92
+          ],
+          "tilt_deg": [
+            0.001,
+            0.001
+          ],
+          "views": [
+            5,
+            8
+          ],
+          "yaw_deg": [
+            -0.51,
+            0.154
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "pens-ood": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "n": 5000,
+        "pass_ranges": {
+          "blue_deg": [
+            0.0,
+            0.0
+          ],
+          "moves": [
+            22,
+            22
+          ],
+          "penetration_mm": [
+            0.2186,
+            0.7912
+          ],
+          "red_deg": [
+            0.0,
+            0.0
+          ],
+          "seconds": [
+            7.98,
+            7.98
+          ],
+          "settled_s": [
+            0.46,
+            1.89
+          ],
+          "views": [
+            2,
+            2
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "pens-standard": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "n": 5000,
+        "pass_ranges": {
+          "blue_deg": [
+            0.0,
+            0.0
+          ],
+          "moves": [
+            22,
+            22
+          ],
+          "penetration_mm": [
+            0.3093,
+            0.641
+          ],
+          "red_deg": [
+            0.0,
+            0.0
+          ],
+          "seconds": [
+            7.98,
+            7.98
+          ],
+          "settled_s": [
+            0.49,
+            1.87
+          ],
+          "views": [
+            2,
+            2
+          ]
+        },
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "shoves-ood": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_yaw_error_deg": 0.583,
+        "n": 5000,
+        "pass_ranges": {
+          "error_mm": [
+            0.0,
+            3.234
+          ],
+          "moves": [
+            55,
+            74
+          ],
+          "penetration_mm": [
+            0.2437,
+            1.0855
+          ],
+          "push_duration_s": [
+            0.04,
+            0.04
+          ],
+          "push_mm": [
+            37.42,
+            57.87
+          ],
+          "push_s": [
+            3.09,
+            11.28
+          ],
+          "push_yaw_deg": [
+            -17.42,
+            22.33
+          ],
+          "quiet_s": [
+            1.6,
+            1.63
+          ],
+          "seconds": [
+            21.4,
+            29.09
+          ],
+          "tilt_deg": [
+            0.001,
+            0.001
+          ],
+          "views": [
+            7,
+            10
+          ],
+          "yaw_deg": [
+            -0.583,
+            0.165
+          ]
+        },
+        "recorded_pushes_in_passes": 10000,
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      },
+      "shoves-standard": {
+        "cp_lower_bonferroni": 0.998940897771,
+        "max_pass_yaw_error_deg": 0.566,
+        "n": 5000,
+        "pass_ranges": {
+          "error_mm": [
+            0.0,
+            3.14
+          ],
+          "moves": [
+            55,
+            73
+          ],
+          "penetration_mm": [
+            0.2379,
+            1.0558
+          ],
+          "push_duration_s": [
+            0.04,
+            0.04
+          ],
+          "push_mm": [
+            37.5,
+            57.55
+          ],
+          "push_s": [
+            3.08,
+            11.28
+          ],
+          "push_yaw_deg": [
+            -18.59,
+            23.36
+          ],
+          "quiet_s": [
+            1.6,
+            1.63
+          ],
+          "seconds": [
+            21.4,
+            28.44
+          ],
+          "tilt_deg": [
+            0.001,
+            0.001
+          ],
+          "views": [
+            7,
+            9
+          ],
+          "yaw_deg": [
+            -0.566,
+            0.155
+          ]
+        },
+        "recorded_pushes_in_passes": 10000,
+        "single_view": 0,
+        "single_view_passes": 0,
+        "success": 5000
+      }
+    },
+    "episodes": 50000,
+    "mode": "drand",
+    "observed_all_above_99": true,
+    "policy_bytes": 4740,
+    "policy_sha256": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66",
+    "protocol_sha256": "4c634a40066d1979bdf28626485d3af4b5ae6f95db1fbe468032a1b3dc522cc8",
+    "registration_sha256": "ffd83462b491662b794f3b449ae4663b9c5974090ffae708d661a8420573eb12",
+    "seed_sha256": "83da88de95139f21ad2cb016cb0ef9925e194d3f6f2183d67b9d48c39bd8f672",
+    "successes": 50000,
+    "summary_sha256": "fa83f90dd40516fddcdcdba0041b534a07edbeebfae3c5bdbea0508baa289a3e"
+  },
+  "randomness": "1ac20ea1f968f29411ece240f991c39de3c8227f4958ff8ff802f1b69f7c2f38",
+  "recheck": {
+    "additional_misses": 0,
+    "archive_sha256": "fa224ab09333fbd1a1c37e3bcd02dbdea533cc470cbf48f57bee8467002a87b9",
+    "captured_traces": 10,
+    "changed_fields": {
+      "rgb_sha256": 4,
+      "trace_sha256": 4
+    },
+    "exact_rows": 96,
+    "fixed": 100,
+    "outcome_matches": 100,
+    "report_sha256": "7aa5b20cc773c002efba99b8c5934fa9c0d54b8b0508fcbfb0e0f01b7e74e266",
+    "rgb_only_matches": 100,
+    "sample": 100
+  },
+  "round": 6774146,
+  "schema": "five-frontier-check-1"
+}
