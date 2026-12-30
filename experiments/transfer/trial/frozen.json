@@ -1,0 +1,180 @@
+{
+  "revision": "13f725450d1bcf569031dbec0eca0f24fc774553",
+  "manifest": "1f62ec365d27e83ecfb1a14bba42909836cd1da12467a879db841aaeef51e908",
+  "training": "7f261b22bf833b5adc89c2b2f737480c406c3e9188a28f34002422cffe8c3364",
+  "score": {
+    "success": false,
+    "reason": "Missed cup",
+    "error": 0.12239789819275662,
+    "endTick": 458,
+    "events": [
+      {
+        "type": "grasp",
+        "detail": "red",
+        "value": 0.049689961180095374,
+        "step": 0,
+        "t": 0.74
+      },
+      {
+        "type": "lift",
+        "detail": "red",
+        "step": 0,
+        "t": 1.23
+      },
+      {
+        "type": "swing",
+        "detail": "red",
+        "step": 0,
+        "t": 3.55
+      },
+      {
+        "type": "release",
+        "detail": "red",
+        "step": 0,
+        "t": 3.74
+      },
+      {
+        "type": "detach",
+        "detail": "red",
+        "value": 0.003,
+        "step": 0,
+        "t": 3.743
+      },
+      {
+        "type": "rim",
+        "detail": "white",
+        "value": 0.12239789819275662,
+        "step": 0,
+        "t": 4.189014
+      },
+      {
+        "type": "miss",
+        "detail": "Missed cup",
+        "value": 0.12239789819275662,
+        "step": 0,
+        "t": 4.58
+      }
+    ]
+  },
+  "fit": {
+    "chosen": 3,
+    "observations": 171,
+    "windows": 120,
+    "amplitude": 0.295,
+    "launchZ": 0.3512,
+    "launchVz": 1.221,
+    "forecasts": [
+      {
+        "order": 2,
+        "rmseMm": 67.216
+      },
+      {
+        "order": 2,
+        "rmseMm": 74.653
+      },
+      {
+        "order": 3,
+        "rmseMm": 16.5
+      },
+      {
+        "order": 4,
+        "rmseMm": 3.836
+      },
+      {
+        "order": 5,
+        "rmseMm": 4.464
+      },
+      {
+        "order": 6,
+        "rmseMm": 3.955
+      }
+    ]
+  },
+  "policies": {
+    "before": {
+      "steps": [
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.12",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.36 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    },
+    "after": {
+      "steps": [
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.221",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.3512 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "w2": "(vy * vy - ay * (cupY - anchorY)) / (0.295 * 0.295)",
+        "drift": "w2 * t * t * t * (vy / 6 + ay * t / 24)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t - (swing ? drift : 0)",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    },
+    "hand": {
+      "steps": [
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.21",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.353 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "w2": "(vy * vy - ay * (cupY - anchorY)) / (0.295 * 0.295)",
+        "drift": "w2 * t * t * t * (vy / 6 + ay * t / 24)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t - (swing ? drift : 0)",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    }
+  }
+}

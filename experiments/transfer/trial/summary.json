@@ -1,0 +1,368 @@
+{
+  "revision": "13f725450d1bcf569031dbec0eca0f24fc774553",
+  "manifest": "1f62ec365d27e83ecfb1a14bba42909836cd1da12467a879db841aaeef51e908",
+  "frozen": "03e5777c57e99a2ba29372ddfda066fc9953a4905a25c2d319ab7b0df1d4636b",
+  "rows": "bbbf807038e63f75f64cee1c7221b292e94472c96c86ec61ed19863ce9ecee51",
+  "primary": {
+    "n": 96,
+    "stats": {
+      "before": {
+        "caught": 86,
+        "swung": 96,
+        "opened": 96,
+        "rim": 96,
+        "meanRimMm": 32.6,
+        "failures": {
+          "Missed cup": 10
+        }
+      },
+      "after": {
+        "caught": 96,
+        "swung": 96,
+        "opened": 96,
+        "rim": 96,
+        "meanRimMm": 8.722,
+        "failures": {}
+      },
+      "hand": {
+        "caught": 96,
+        "swung": 96,
+        "opened": 96,
+        "rim": 96,
+        "meanRimMm": 8.272,
+        "failures": {}
+      }
+    },
+    "afterVsBefore": {
+      "gain": 10,
+      "loss": 0,
+      "both": 86,
+      "neither": 0,
+      "net": 10
+    },
+    "afterVsHand": {
+      "gain": 0,
+      "loss": 0,
+      "both": 96,
+      "neither": 0,
+      "net": 0
+    },
+    "handVsBefore": {
+      "gain": 10,
+      "loss": 0,
+      "both": 86,
+      "neither": 0,
+      "net": 10
+    }
+  },
+  "bands": [
+    {
+      "n": 24,
+      "stats": {
+        "before": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 17.384,
+          "failures": {}
+        },
+        "after": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 10.124,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 9.665,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      }
+    },
+    {
+      "n": 24,
+      "stats": {
+        "before": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 25.299,
+          "failures": {}
+        },
+        "after": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 9.309,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 9.309,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      }
+    },
+    {
+      "n": 24,
+      "stats": {
+        "before": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 27.492,
+          "failures": {}
+        },
+        "after": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 8.508,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 7.891,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      }
+    },
+    {
+      "n": 24,
+      "stats": {
+        "before": {
+          "caught": 14,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 60.227,
+          "failures": {
+            "Missed cup": 10
+          }
+        },
+        "after": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 6.948,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 24,
+          "swung": 24,
+          "opened": 24,
+          "rim": 24,
+          "meanRimMm": 6.223,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 10,
+        "loss": 0,
+        "both": 14,
+        "neither": 0,
+        "net": 10
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 24,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 10,
+        "loss": 0,
+        "both": 14,
+        "neither": 0,
+        "net": 10
+      }
+    }
+  ],
+  "direction": [
+    {
+      "n": 48,
+      "stats": {
+        "before": {
+          "caught": 42,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 34.675,
+          "failures": {
+            "Missed cup": 6
+          }
+        },
+        "after": {
+          "caught": 48,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 8.786,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 48,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 8.308,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 6,
+        "loss": 0,
+        "both": 42,
+        "neither": 0,
+        "net": 6
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 48,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 6,
+        "loss": 0,
+        "both": 42,
+        "neither": 0,
+        "net": 6
+      }
+    },
+    {
+      "n": 48,
+      "stats": {
+        "before": {
+          "caught": 44,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 30.526,
+          "failures": {
+            "Missed cup": 4
+          }
+        },
+        "after": {
+          "caught": 48,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 8.658,
+          "failures": {}
+        },
+        "hand": {
+          "caught": 48,
+          "swung": 48,
+          "opened": 48,
+          "rim": 48,
+          "meanRimMm": 8.235,
+          "failures": {}
+        }
+      },
+      "afterVsBefore": {
+        "gain": 4,
+        "loss": 0,
+        "both": 44,
+        "neither": 0,
+        "net": 4
+      },
+      "afterVsHand": {
+        "gain": 0,
+        "loss": 0,
+        "both": 48,
+        "neither": 0,
+        "net": 0
+      },
+      "handVsBefore": {
+        "gain": 4,
+        "loss": 0,
+        "both": 44,
+        "neither": 0,
+        "net": 4
+      }
+    }
+  ]
+}
