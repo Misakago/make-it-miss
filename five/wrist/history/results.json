@@ -1,0 +1,1297 @@
+{
+  "allfive": {
+    "ids_per_task": 8,
+    "mode": "calibration",
+    "rows": 40,
+    "sensor": "native",
+    "start": 48072,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 8
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 8
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 8
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 8
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 8
+        }
+      }
+    },
+    "uncompressed_sha256": "d967c9c3c5dad75896d8b4fdcec0b3948c688a523b00b7c4fe86a51fee0ac81f",
+    "versions": []
+  },
+  "check": {
+    "ids_per_task": 24,
+    "mode": "calibration",
+    "rows": 216,
+    "sensor": "native",
+    "start": 48020,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 24,
+          "vs_original": {
+            "gains": [
+              48037,
+              48042
+            ],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [],
+            "gains": [
+              48037,
+              48042
+            ],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 24
+          }
+        },
+        "original": {
+          "failures": [
+            48037,
+            48042
+          ],
+          "passes": 22
+        },
+        "sham": {
+          "failures": [
+            48037,
+            48042
+          ],
+          "passes": 22,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 24,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [
+              48043
+            ],
+            "gains": [],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 23
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 24
+        },
+        "sham": {
+          "failures": [],
+          "passes": 24,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 24,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [],
+            "gains": [],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 24
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 24
+        },
+        "sham": {
+          "failures": [],
+          "passes": 24,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      }
+    },
+    "uncompressed_sha256": "9526856beea6a95212c103250c9b308deaefc04cc271c3c5357f69d04718fe18",
+    "versions": []
+  },
+  "corrected": {
+    "ids_per_task": 12,
+    "mode": "calibration",
+    "rows": 72,
+    "sensor": "native",
+    "start": 48000,
+    "tasks": {
+      "cube": {
+        "B": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48007,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      },
+      "earbuds": {
+        "B": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [
+            48007
+          ],
+          "passes": 11
+        }
+      },
+      "pens": {
+        "B": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48007,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      }
+    },
+    "uncompressed_sha256": "65bd4ba28e51ff39f4b839048fd074844d5bcff7b59b76f6d440d1d2b99d6b35",
+    "versions": []
+  },
+  "cpubase": {
+    "ids_per_task": 1,
+    "mode": "native",
+    "rows": 5,
+    "sensor": "cpu",
+    "start": 48082,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "f5a3c55fbcf78dd612d0b93d92e31be652d64e404e290b203508f89677dadd45",
+    "versions": [
+      "v22.24.0"
+    ]
+  },
+  "cpucal": {
+    "ids_per_task": 2,
+    "mode": "calibration",
+    "rows": 10,
+    "sensor": "cpu",
+    "start": 48080,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      }
+    },
+    "uncompressed_sha256": "2da917a97f88f88a6587acd6817e6e31b4e04b0834a6ef41dbd636895423e422",
+    "versions": [
+      "v22.24.0"
+    ]
+  },
+  "cpudim": {
+    "ids_per_task": 1,
+    "mode": "dim",
+    "rows": 5,
+    "sensor": "cpu",
+    "start": 48083,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "f474c52ee6a65951afd5ac18103469e26cf34311e30a051e81dad7ca050538d6",
+    "versions": [
+      "v22.24.0"
+    ]
+  },
+  "cpupose": {
+    "ids_per_task": 2,
+    "mode": "pose",
+    "rows": 10,
+    "sensor": "cpu",
+    "start": 48085,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      }
+    },
+    "uncompressed_sha256": "297e510c48654445f408602d16fbeb368c4d8228273c89cc1f816d564aa7a717",
+    "versions": [
+      "v22.24.0"
+    ]
+  },
+  "cpustickers": {
+    "ids_per_task": 1,
+    "mode": "stickers",
+    "rows": 5,
+    "sensor": "cpu",
+    "start": 48084,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "65ffe10e6b251f61d6d9dbf185dd906b0291d303a2c8ad96edb80bb89c4d5d59",
+    "versions": [
+      "v22.24.0"
+    ]
+  },
+  "dim": {
+    "ids_per_task": 5,
+    "mode": "dim",
+    "rows": 25,
+    "sensor": "native",
+    "start": 48056,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      }
+    },
+    "uncompressed_sha256": "30600b38ef424d0d276587a59c6946cd297ff2db23b737ca1bbb37d954455fa7",
+    "versions": []
+  },
+  "larger": {
+    "ids_per_task": 6,
+    "mode": "broad",
+    "rows": 30,
+    "sensor": "native",
+    "start": 48066,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 6
+        }
+      }
+    },
+    "uncompressed_sha256": "bd474e3b50b3f1d40d96573190122355e00bc352338fa7ab4c1e1c4441e8a7e1",
+    "versions": []
+  },
+  "native": {
+    "ids_per_task": 6,
+    "mode": "native",
+    "rows": 60,
+    "sensor": "native",
+    "start": 48012,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 6,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 6,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 6,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 6
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 6,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 6
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 6,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 6
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 6
+        }
+      }
+    },
+    "uncompressed_sha256": "9c71ab6ec7793af6a8a2675fa6d3051e67dfd1f75523a313ce70ed289adc398b",
+    "versions": []
+  },
+  "other": {
+    "ids_per_task": 2,
+    "mode": "calibration",
+    "rows": 8,
+    "sensor": "native",
+    "start": 48018,
+    "tasks": {
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 2,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 2
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 2,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 2
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 2
+        }
+      }
+    },
+    "uncompressed_sha256": "7e230e86dabbad86c768fdea5fabc6877b096af0a4bdf975c3a05953d8c51504",
+    "versions": []
+  },
+  "pilot": {
+    "ids_per_task": 12,
+    "mode": "calibration",
+    "rows": 72,
+    "sensor": "native",
+    "start": 48000,
+    "tasks": {
+      "cube": {
+        "A": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48007,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      },
+      "earbuds": {
+        "A": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [
+            48007
+          ],
+          "passes": 11
+        }
+      },
+      "pens": {
+        "A": {
+          "failures": [
+            48000,
+            48001,
+            48002,
+            48003,
+            48004,
+            48005,
+            48006,
+            48007,
+            48008,
+            48009,
+            48010,
+            48011
+          ],
+          "passes": 0,
+          "vs_original": {
+            "gains": [],
+            "losses": [
+              48000,
+              48001,
+              48002,
+              48003,
+              48004,
+              48005,
+              48006,
+              48007,
+              48008,
+              48009,
+              48010,
+              48011
+            ],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      }
+    },
+    "uncompressed_sha256": "40c4d5efb17a8e8d284f3503d4812fe20ead7ce12a82bcd56e4ea4630a4ff09c",
+    "versions": []
+  },
+  "silhouette": {
+    "ids_per_task": 12,
+    "mode": "calibration",
+    "rows": 72,
+    "sensor": "native",
+    "start": 48000,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [
+              48007
+            ],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [
+            48007
+          ],
+          "passes": 11
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        }
+      }
+    },
+    "uncompressed_sha256": "e306094ccc3cd8f1378f50bca3399165cc44e59d76aec96030c4ee6d814408f9",
+    "versions": []
+  },
+  "stickers": {
+    "ids_per_task": 5,
+    "mode": "stickers",
+    "rows": 25,
+    "sensor": "native",
+    "start": 48061,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 5
+        }
+      }
+    },
+    "uncompressed_sha256": "dde094ae8417c7d963cdfbcacde99af371f5f708aa4ffbf9595ad9da00ef8222",
+    "versions": []
+  },
+  "vary": {
+    "ids_per_task": 12,
+    "mode": "broad",
+    "rows": 108,
+    "sensor": "native",
+    "start": 48044,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [
+              48045
+            ],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [],
+            "gains": [
+              48045
+            ],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 12
+          }
+        },
+        "original": {
+          "failures": [
+            48045
+          ],
+          "passes": 11
+        },
+        "sham": {
+          "failures": [
+            48045
+          ],
+          "passes": 11,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [
+              48052,
+              48053
+            ],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [],
+            "gains": [
+              48052,
+              48053
+            ],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 12
+          }
+        },
+        "original": {
+          "failures": [
+            48052,
+            48053
+          ],
+          "passes": 10
+        },
+        "sham": {
+          "failures": [
+            48052,
+            48053
+          ],
+          "passes": 10,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          },
+          "vs_sham": {
+            "different_second_frame_ids": [
+              48055
+            ],
+            "gains": [],
+            "losses": [],
+            "same_commands": 0,
+            "same_first_two_frames": 11
+          }
+        },
+        "original": {
+          "failures": [],
+          "passes": 12
+        },
+        "sham": {
+          "failures": [],
+          "passes": 12,
+          "vs_original": {
+            "gains": [],
+            "losses": [],
+            "same_commands": 0
+          }
+        }
+      }
+    },
+    "uncompressed_sha256": "598c292e12e766da67083accf99826b772908051440ead4e17bc9a3ba8d0b0c2",
+    "versions": []
+  },
+  "webglbase": {
+    "ids_per_task": 1,
+    "mode": "native",
+    "rows": 5,
+    "sensor": "webgl",
+    "start": 48082,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "e357f57161f905e53cc03deb81d231f3c5959ccd9811070645ff0b1f052caf7a",
+    "versions": [
+      "158.0.8127.37"
+    ]
+  },
+  "webglcal": {
+    "ids_per_task": 2,
+    "mode": "calibration",
+    "rows": 10,
+    "sensor": "webgl",
+    "start": 48080,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      }
+    },
+    "uncompressed_sha256": "b210a9fa3b272fcd9c6030b1b5aaac85cf87fa4a825127ca1f2314ef485c9e64",
+    "versions": [
+      "158.0.8127.37"
+    ]
+  },
+  "webgldim": {
+    "ids_per_task": 1,
+    "mode": "dim",
+    "rows": 5,
+    "sensor": "webgl",
+    "start": 48083,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "8a35b6b218d51eed7756c42592cfa446aa5f9bc05703cc7a166cc2334b2d25c3",
+    "versions": [
+      "158.0.8127.37"
+    ]
+  },
+  "webglpose": {
+    "ids_per_task": 2,
+    "mode": "pose",
+    "rows": 10,
+    "sensor": "webgl",
+    "start": 48085,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 2
+        }
+      }
+    },
+    "uncompressed_sha256": "dd3ba0cbcfc80fbf794dc6d88c5b584adc7cba7e80c6ba6568054f2b107c9e18",
+    "versions": [
+      "158.0.8127.37"
+    ]
+  },
+  "webglstickers": {
+    "ids_per_task": 1,
+    "mode": "stickers",
+    "rows": 5,
+    "sensor": "webgl",
+    "start": 48084,
+    "tasks": {
+      "cube": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "earbuds": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "letters": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "pens": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      },
+      "shoves": {
+        "C": {
+          "failures": [],
+          "passes": 1
+        }
+      }
+    },
+    "uncompressed_sha256": "d67ae6d9ed72f962ac25190a6bfd23c7329ba5d03184b13824d280b08af2da27",
+    "versions": [
+      "158.0.8127.37"
+    ]
+  }
+}

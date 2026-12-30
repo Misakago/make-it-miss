@@ -1,0 +1,927 @@
+{
+  "included": {
+    "cube-48037-0.png": "check/cube-48037-calibration-sham-0.png",
+    "cube-48037-1.png": "check/cube-48037-calibration-sham-1.png",
+    "cube-48042-0.png": "check/cube-48042-calibration-sham-0.png",
+    "cube-48042-1.png": "check/cube-48042-calibration-sham-1.png",
+    "cube-48045-0.png": "vary/cube-48045-broad-sham-0.png",
+    "cube-48045-1.png": "vary/cube-48045-broad-sham-1.png",
+    "earbuds-48000-0.png": "corrected/earbuds-48000-calibration-B-0.png",
+    "earbuds-48000-1.png": "corrected/earbuds-48000-calibration-B-1.png",
+    "earbuds-48007-0.png": "corrected/earbuds-48007-calibration-B-0.png",
+    "earbuds-48007-1.png": "corrected/earbuds-48007-calibration-B-1.png",
+    "earbuds-48052-0.png": "vary/earbuds-48052-broad-sham-0.png",
+    "earbuds-48052-1.png": "vary/earbuds-48052-broad-sham-1.png",
+    "earbuds-48053-0.png": "vary/earbuds-48053-broad-sham-0.png",
+    "earbuds-48053-1.png": "vary/earbuds-48053-broad-sham-1.png"
+  },
+  "order": [
+    "pilot",
+    "corrected",
+    "silhouette",
+    "native",
+    "other",
+    "check",
+    "vary",
+    "dim",
+    "stickers",
+    "larger",
+    "allfive",
+    "cpucal",
+    "cpubase",
+    "cpudim",
+    "cpustickers",
+    "webglcal",
+    "webglbase",
+    "webgldim",
+    "webglstickers",
+    "cpupose",
+    "webglpose"
+  ],
+  "plans": {
+    "allfive": {
+      "group": "allfive",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48072,
+        8,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "check": {
+      "group": "check",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66",
+        "sham": "84702437a3d576b6e0abdfb01540fc02986178d4855af3e0c6e39b6326360180"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48020,
+        24,
+        [
+          "earbuds",
+          "cube",
+          "pens"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "original",
+          "sham",
+          "C"
+        ]
+      ]
+    },
+    "corrected": {
+      "group": "corrected",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "B": "1ffc0513f0c7f944a18776e6133470db4cb3b5d61a5cd366fa7ed12ade07dcdf",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48000,
+        12,
+        [
+          "earbuds",
+          "cube",
+          "pens"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "original",
+          "B"
+        ]
+      ]
+    },
+    "cpubase": {
+      "group": "cpubase",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "cpu",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48082,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "native"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "cpucal": {
+      "group": "cpucal",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "cpu",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48080,
+        2,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "cpudim": {
+      "group": "cpudim",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "cpu",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48083,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "dim"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "cpupose": {
+      "group": "cpupose",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "cpu",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48085,
+        2,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "pose"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "cpustickers": {
+      "group": "cpustickers",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "cpu",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48084,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "stickers"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "dim": {
+      "group": "dim",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48056,
+        5,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "dim"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "larger": {
+      "group": "larger",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48066,
+        6,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "broad"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "native": {
+      "group": "native",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48012,
+        6,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "native"
+        ],
+        [
+          "original",
+          "C"
+        ]
+      ]
+    },
+    "other": {
+      "group": "other",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48018,
+        2,
+        [
+          "letters",
+          "shoves"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "original",
+          "C"
+        ]
+      ]
+    },
+    "pilot": {
+      "group": "pilot",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "A": "d0dcad6ddb970eaa1f73002ec5beae7c17c4f9a73b36150a8b399b9dfe88b5bc",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48000,
+        12,
+        [
+          "earbuds",
+          "cube",
+          "pens"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "original",
+          "A"
+        ]
+      ]
+    },
+    "silhouette": {
+      "group": "silhouette",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48000,
+        12,
+        [
+          "earbuds",
+          "cube",
+          "pens"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "original",
+          "C"
+        ]
+      ]
+    },
+    "stickers": {
+      "group": "stickers",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48061,
+        5,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "stickers"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "vary": {
+      "group": "vary",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+        "original": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66",
+        "sham": "84702437a3d576b6e0abdfb01540fc02986178d4855af3e0c6e39b6326360180"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "spec": [
+        48044,
+        12,
+        [
+          "earbuds",
+          "cube",
+          "pens"
+        ],
+        [
+          "broad"
+        ],
+        [
+          "original",
+          "sham",
+          "C"
+        ]
+      ]
+    },
+    "webglbase": {
+      "group": "webglbase",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "webgl",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48082,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "native"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "webglcal": {
+      "group": "webglcal",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "webgl",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48080,
+        2,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "calibration"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "webgldim": {
+      "group": "webgldim",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "webgl",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48083,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "dim"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "webglpose": {
+      "group": "webglpose",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "webgl",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48085,
+        2,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "pose"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    "webglstickers": {
+      "group": "webglstickers",
+      "mujoco": "4.2.0",
+      "numpy": "2.6.0",
+      "opencv": "5.1.0",
+      "programs": {
+        "C": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9"
+      },
+      "python": "3.12.16 (main, Dec 15 2026, 20:46:48) [MSC v.1944 64 bit (AMD64)]",
+      "rig": {
+        "bench": "633c17893e963af89e41e32240bed530645a235857d6ae67d741308019699301",
+        "cube": "efff2e63c03716bbe33bcbaf785da0d4faa1d337ea19650a63bfe226cf884a59",
+        "earbuds": "ecc70e94907bdf08b89eb1abb75da623ed6866173069cec2ff0407ca46e4c801",
+        "isolated": "37227d7aa9bfad88b85e8f9ceea621933de9d543cf5cec36c1612df4bd4dc9ab",
+        "letters": "7a9e65723e27e681705647deb79274eedbc7259a5bdca5facd53995ce361c54c",
+        "pens": "86e154a5ec053b21c3f4320a4d50132279acf52c7a1a93fe3107bec21a379a93",
+        "robot": "0a1be75a389c67ade7238cf113b4718e008b88d22611ab8d2b8700cbd4ebdc2b",
+        "stress": "1b64e3107c04cf289fae5f8c9ca4b1c06cacac670bd29d2a6b19af509f8b756c"
+      },
+      "sensor": "webgl",
+      "sources": {
+        "cpu.ts": "45f3ca86ca9d2f7ff3f9de6609365aca9d880b1ab57a5ee4aa12943b651a96e5",
+        "sensor.ts": "96be2b19d2f7bd1a63cd48d2b631d5f0c1a01d38b8bac71f7f61808125256982"
+      },
+      "spec": [
+        48084,
+        1,
+        [
+          "earbuds",
+          "cube",
+          "pens",
+          "letters",
+          "shoves"
+        ],
+        [
+          "stickers"
+        ],
+        [
+          "C"
+        ]
+      ]
+    }
+  },
+  "png_count": 628,
+  "sha256": {
+    "A.py": "d0dcad6ddb970eaa1f73002ec5beae7c17c4f9a73b36150a8b399b9dfe88b5bc",
+    "B.py": "1ffc0513f0c7f944a18776e6133470db4cb3b5d61a5cd366fa7ed12ade07dcdf",
+    "C.py": "f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9",
+    "README.md": "d8144c30e7befeff19f1c2152f93c631f248d4ff90c5f2891a8d2d37f24f916e",
+    "build.py": "047b7a6dd03226b299e757247bbe0b192d1e0dcef1533ef255ab59a117d3028f",
+    "camera.mjs": "ebc9e75b33df966325e43a914a914a18ce2c3467c62a038c7d9d0e271e0a9158",
+    "frames/cube-48037-0.png": "be447afd12fe736909fef6379858b404c3daa3800dd2a90364a62d4eb9989d5a",
+    "frames/cube-48037-1.png": "dfee9e4ebfc98bbeea0a12a00d3733ff5e2477c05722f5ed0cf59cfce93e9869",
+    "frames/cube-48042-0.png": "418263e3c426f325332b1812a37c80060264c4aa8b1b4376c4158077a228d969",
+    "frames/cube-48042-1.png": "810479e6fe8043e3373d18257b48053768b4ed43c8bcd89e452110e3676215f1",
+    "frames/cube-48045-0.png": "c0c6e2fc814135e4c06e6c72fb2ed15711d9baa361c58e23bc54227fa908a404",
+    "frames/cube-48045-1.png": "26d2a71fb15363f12f67d0ff5c32a98dbbf246d37e7aa43cfba66dfa882c70f7",
+    "frames/earbuds-48000-0.png": "b92a565ae30a098861bf11750754b16e37333d1da67a7cf205f13d449ab35d8a",
+    "frames/earbuds-48000-1.png": "a2444adf5b6e79dcc38b0253b5b29b8b689a271405e9c2b76df655bea9033b96",
+    "frames/earbuds-48007-0.png": "4a845cfb30c803c59f792b1e9b28d0d4dafaac03adef7dd4686e2216da0e8739",
+    "frames/earbuds-48007-1.png": "378d5e1628b10e0493edf30165c4652dda4b49c7bb8ea81d7ecee8b990265cfd",
+    "frames/earbuds-48052-0.png": "ace7f7ece8b91840143bd665078dfbe4e8feb397d35a7c90c5073b4bf4c1c8e1",
+    "frames/earbuds-48052-1.png": "c40cab6fc2f1240e641746a71433b64f9f53749f848c40e194f201326b613a70",
+    "frames/earbuds-48053-0.png": "4347a3ee0c7ba32afb194ad3a436ee595042053122a790e08b84cfcfc08e90ba",
+    "frames/earbuds-48053-1.png": "0d0057a801f1fb3692f2df3c5e4da799094e728a33d00f296135ba2d51c21d21",
+    "logs/allfive.jsonl.gz": "3a99d7f7fb209ee1e01e3e86d8499d358c0b335454fee22ecb9573ce299accdc",
+    "logs/check.jsonl.gz": "178c0166b903c838158bf0442edb3de44e48dbe4976945fd8c8035965c01a4d9",
+    "logs/corrected.jsonl.gz": "80dc2604d50fe68e660f62c097f47b7b194b47ffbe3a4e74e28c95d5904194f7",
+    "logs/cpubase.jsonl.gz": "973f263455282912872d094b17d796c548ae2015500cabef9cf3a3ebd694d54d",
+    "logs/cpucal.jsonl.gz": "363754bd4771844656ee13053270394f0ca3d1462d200312671f9316886ae137",
+    "logs/cpudim.jsonl.gz": "379061aa1f6e475220a0134acca4c656d028b9ae90b781caddb53cbfb409e5d3",
+    "logs/cpupose.jsonl.gz": "43856f55101b74cf0cfbb3234594a346d973016ab03c9ce8655e375e152021fc",
+    "logs/cpustickers.jsonl.gz": "d7e9146cfee847765c5924f1903af47a65f315e99a7385911cc7703cb118791f",
+    "logs/dim.jsonl.gz": "dcde5580192b1528fd41a0c59a8a9301ba48571a3d9a7dd1af3bae122433cf8d",
+    "logs/larger.jsonl.gz": "1fc2e404dfeea47e4ba9cceb45b12f93234dba30ee085fc771bc94e9fea35a6f",
+    "logs/native.jsonl.gz": "289354c1f17278c5cc7e7fb48309e5db5bac32fbab87620239cfdfcb9e2db7a7",
+    "logs/other.jsonl.gz": "488c5e7bcea380ae4cc2da8d2e58865ede626a502e6aeeed4ba927df8c9f7ebb",
+    "logs/pilot.jsonl.gz": "8879e55ccc26bfab3cbdb640bd7ae7f89ae7bb7b2bcf3b57cb72da1bf2f2c22c",
+    "logs/silhouette.jsonl.gz": "773a156670cfeec5aaa37b48923626354f8142174383fc923e36068d135dfb1c",
+    "logs/stickers.jsonl.gz": "acd56cd5556583d9f91568d4b93c0874db4464659543db15087266b55fac0968",
+    "logs/vary.jsonl.gz": "8af9572d788d670bd91924695c457861c2d786a9bbbb768794610fb289f499ec",
+    "logs/webglbase.jsonl.gz": "c0615e53b77bfc82c550eaca39467935d8f4e4ffd36b66d4eb8c7a2d6d15d601",
+    "logs/webglcal.jsonl.gz": "2332723bb4c9f643c8c5cc59609b463f753c371d68f75e0a813c69b8617b195d",
+    "logs/webgldim.jsonl.gz": "fa381a0ead09a355ce142a7672fae26dad7683c76b8d8cead923c917df3ce6db",
+    "logs/webglpose.jsonl.gz": "6363f24d7a3e3e0d4895318989f7af9c7b1a260605858595e78aca8a8f70cfd4",
+    "logs/webglstickers.jsonl.gz": "fcf18772d42ac9f710372d8e8efda2fb4b91d8a391c2e862f60422826b98f3e4",
+    "original.py": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66",
+    "results.json": "2fd971c4fc29ce59a276491e5502396b26cf712afe0b829c2c3fe4ee9904cc95",
+    "run.py": "279e41c5b69a197621e62f7a02352713c9b16b97d7532f528f1ec1195e6bc749",
+    "sham.py": "84702437a3d576b6e0abdfb01540fc02986178d4855af3e0c6e39b6326360180",
+    "verify_history.py": "fbb8b1dd3af5ef8edb9a1462bee915da793ccf3b092de1c3275ef838ca4d8221",
+    "web.py": "36aa7f59e7c501d4ea9a6f74385fab8cb9323eda545d129d602adf62eff4d71b"
+  },
+  "zip": "five-wrist-development-images.zip",
+  "zip_sha256": "38c5c3f6c67aa92432fdff0a3cfce6bdce6478dc2c09afaeac3db759196792b4"
+}
