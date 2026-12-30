@@ -2,7 +2,7 @@
 
 [4,796 bytes of Python](policy.py) · [Development log](history/) · [Registration](registration.json) · [What the judges require](../README.md#task-and-scoring-contracts) · [What reaches the controller](../ISOLATION.md)
 
-A cube turn should end within 3° of 90°. On one shifted start with the camera image slightly misaligned, the controller turned the face to **93.980°**. The grippers did what the program asked. The program was using the wrong coordinate frame.
+A cube turn should end within 3° of 90°. On one shifted start with the camera image slightly misaligned, the controller turned the face to **93.980°**. The program was using the wrong coordinate frame.
 
 A coding agent tried moving one wrist to the center of the workspace and taking an extra photograph. The commanded position is known. Where does the palm actually appear?
 
@@ -16,7 +16,7 @@ These are selected examples from development. They do not enter the registered s
 
 ## What changed in the code
 
-1. **Look before reaching.** Keep the scene image. When the contours suggest a cube, markers or earbuds, send one 0.62 s command to hold the upper wrist 135 mm above the origin. Take another RGB frame. Its job is to locate the wrist, so it is fine for the hand to cover the target.
+1. **Look before reaching.** Keep the scene image. When the contours suggest a cube, markers or earbuds, command the upper gripper to center its pads 135 mm above the origin, at zero yaw. The visible crossbar sits 60 mm higher. Take another RGB frame after 0.62 s. Its job is to locate the hand, so it is fine for the hand to cover the target.
 2. **Find the reference.** Two earlier versions failed all 36 pilot tests. The moving shadow contaminated a frame difference. This version fits a rectangle to the largest blue-gray region in the second image. The center supplies the translation. The direction of the long edge supplies the in-plane rotation.
 3. **Apply the measurement.** Subtract the measured offset before rotating the pixel coordinates back into the tabletop frame. Use that transformation on the saved image and later observations. Correct the grasp angles, too. The two letter tasks continue to measure the [visible reference line](../frontier/WALKTHROUGH.md).
 
@@ -32,7 +32,7 @@ This is an independent simulation of [Jiayi Weng’s five-task challenge](https:
 
 ## Fourth draw
 
-The program was frozen before the third primary draw finished. The [public randomness for round 6,774,356](https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6774356) is scheduled for **December 30, 2026, 20:15 UTC**.
+We [published the code and both plans at 19:16:07 UTC](https://github.com/Misakago/make-it-miss/releases/tag/five-prereg-4) before the third primary draw finished. The [public randomness for round 6,774,356](https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6774356) is scheduled for **December 30, 2026, 20:15 UTC**. This separation follows [Weng’s request to test new starts](https://x.com/Trinkle23897/status/2137818220208046514).
 
 * **Primary.** Run the same five tasks, with standard and shifted starts, 5,000 each. Require **more than 99%** in every one of the ten groups. No best-of retries, omitted errors or score replacement. All thirteen common rig and judge files must remain identical. The new identifiers must be disjoint from the earlier public draws. An overlap stops verification. The assigned sample stays on record.
 * **Camera controls.** A separate 320 shifted layouts, 64 per task. The [capture-once protocol](../../tools/five/capture_once.py) fixes one raw opening per layout before the seven camera interventions. Keep the counts separate, including negative controls.
