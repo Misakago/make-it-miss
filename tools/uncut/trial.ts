@@ -1,8 +1,6 @@
 import type { Frame, Vec3 } from '../../src/contract'
 import { createScene, type Stage } from '../../src/scene'
-import { createSim } from '../../src/sim'
-import { preset } from '../../src/lab/challenges'
-import { Run } from '../../src/lab/experiment'
+import { recordFilm } from '../film/record'
 import { pathPoints } from '../../src/lab/track'
 
 const fps=30, hz=100
@@ -65,10 +63,8 @@ function camera(stage:Stage,t:number) {
   ],[x,y,z],fov)
 }
 
-function trial(sim:Awaited<ReturnType<typeof createSim>>) {
-  const spec=preset('trick','en')
-  const frames:Frame[]=[]
-  const result=new Run(sim,spec).finish(frames)
+function trial(spec:Awaited<ReturnType<typeof recordFilm>>) {
+  const {frames,result}=spec
   const end=frames.length-1
   if(!result.success||end!==1004||frames.some((f,i)=>Math.abs(f.t-i/hz)>1e-8))
     throw Error('Expected the 10.04 s, 100 Hz successful trick trial')
@@ -97,7 +93,8 @@ function trial(sim:Awaited<ReturnType<typeof createSim>>) {
     [cue('clear'),'Timing the drop'],
     [flights[0].rim,offset(0)],
     [flights[0].caught+.52,'Throw into the white cup'],
-    [reversal.tick/hz,'Cups reverse. Arm throws.'],
+    [reversal.tick/hz,'Reversal commanded'],
+    [one('swing',1).t,'Throw in progress'],
     [flights[1].rim,offset(1)],
     [end/hz,'Both balls caught'],
   ]
@@ -111,15 +108,14 @@ export async function setup(draft=false) {
   const scale=draft ? .75 : 1.75
   surface.style.width=width*scale+'px'
   surface.style.height=height*scale+'px'
-  const [stage,sim]=await Promise.all([
-    createScene(surface,true),createSim(),document.fonts.load('580 42px Inter'),
+  const [stage,take]=await Promise.all([
+    createScene(surface,true),recordFilm(),document.fonts.load('580 42px Inter'),
     document.fonts.load('500 38px Plex'),
   ])
-  const {frames,scenario,captions,flights,end}=trial(sim)
-  sim.dispose()
+  const {frames,scenario,captions,flights,end}=trial(take)
   stage.setPath(pathPoints(scenario),scenario.twin)
   const info={
-    fps,hz,end,seed:scenario.seed,flights,interventions:scenario.events,
+    fps,hz,end,seed:scenario.seed,flights,interventions:scenario.events,policy:take.policy,fit:take.fit,
     lastLive:Math.ceil(end*fps/hz),lastMove:Math.round(10.6*fps),
     total:Math.round(11.4*fps),cover:Math.round(9.3*fps),
   }

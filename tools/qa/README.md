@@ -2,7 +2,11 @@
 
 [The lab test](browser.mjs) launches an isolated headless Chrome profile with Playwright, an English US locale and `?lang=en&tour=0`. It runs the actual WebGL renderer, physics worker and Material controls. The only mocked response is a Chat Completions message carrying the [archived controller](../../experiments/learning.json).
 
-[The onboarding test](welcome.mjs) starts from a new profile, exercises the interactive throw in desktop and touch layouts, checks skip and replay, and continues into the hardest two-ball challenge. Both scripts support the same `PAGE_URL` setting.
+[The onboarding test](welcome.mjs) starts from a new profile, exercises the interactive throw in desktop and touch layouts, checks skip and replay, and continues into the hardest two-ball challenge. All four scripts support the same `PAGE_URL` setting.
+
+[The throw lesson test](learn.mjs) disconnects the browser after the initial page load. It checks English desktop and Chinese touch layouts, both synchronized views, fitted values, six paired checks and both catches. It inspects the shared controller to make sure only the mission steps changed and replays it in a new document.
+
+[The results test](results.mjs) opens all three sections in all five languages at widths of 320, 390 and 1440 pixels. It compares the tables and bars with [the local archive summary](../summary.ts), checks stress and post hoc labels, and tests scrolling, text clipping and dismissal. Use a build from the same revision as the archives.
 
 ## Run locally
 
@@ -18,6 +22,8 @@ Run the test in another terminal. Keep the app sources unchanged during the run,
 ```sh
 node tools/qa/browser.mjs
 node tools/qa/welcome.mjs
+node tools/qa/learn.mjs
+node tools/qa/results.mjs
 ```
 
 The default target is `http://127.0.0.1:38905/`. To test a production build, run `npm run build` followed by `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Then use the applicable command below.
@@ -33,7 +39,7 @@ node tools/qa/browser.mjs
 
 `PAGE_URL` can also point at a deployed copy of this app. Use the final page URL without credentials. The runner replaces the query and fragment. A remote target loads its own assets over the network. The default run needs only the loopback server after installation.
 
-## What a pass covers
+## What the lab test covers
 
 - The starter misses by 108.6 mm. The saved program passes all six validation cases. The split replay runs at quarter speed and ends with a miss beside a catch.
 - The speed intervention at 2.82 s produces a 112.9 mm miss. A local repair adds an acceleration check, passes six replays and catches the ball.

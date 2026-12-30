@@ -1,6 +1,6 @@
 # Trick shot in one take
 
-This silent recording follows one `preset('trick', 'en')` run of the browser's MuJoCo simulation, seed 23897. A single virtual camera moves from the first grasp to a view into both cups. The run includes a forced slip at control tick 95, a barrier command at tick 313 and a drive reversal command at tick 844. The cups brake before their direction changes.
+This silent recording follows one run of the browser's MuJoCo simulation, seed 23897. It uses [the same recording function](../film/record.ts) as the 12-second film. The browser fits a timing rule from one failed throw, checks the proposed edit on six scenes and carries the accepted rule into a two-ball challenge. The gallery's standalone Trick shot uses a separate handwritten rule. A single virtual camera moves from the first grasp to a view into both cups. The run includes a forced slip at control tick 95, a barrier command at tick 313 and a drive reversal command at tick 844. The cups brake before their direction changes.
 
 ## Reproduce
 
@@ -8,7 +8,7 @@ Use the project's locked npm dependencies, Chrome with WebGL 2, and FFmpeg with 
 
 - `out/trick-uncut.mp4` is the 1080 × 1080, 30 fps, H.264 High, BT.709, yuv420p fast-start video with no audio stream.
 - `out/trick-uncut.jpg` is frame 279 at 9.30 s, during the second free flight.
-- `.render/uncut/timing.json` records event times in seconds and horizontal offsets in metres.
+- `.render/uncut/timing.json` records event times in seconds, horizontal offsets in metres, the selected fit and the resulting program.
 
 Open `/tools/uncut/index.html?frame=279` on the Vite server to inspect a particular frame. Add `&draft` for a lower-resolution preview. Export runs at device scale 1 and supersamples the 3D view before adding the typography.
 

@@ -1,5 +1,7 @@
 import {defineConfig} from 'vite'
+import {report} from './tools/summary.ts'
 export default defineConfig({
+  define:{__TRIAL_SUMMARY__:JSON.stringify(report)},
   server:{
     fs:{deny:['.env', '.env.*', '**/env.txt', '**/*.env', '**/*.{crt,pem,key}', '**/.git/**', '**/.tmp/**', '**/.local/**']},
     watch:{ignored:['**/.tmp/**','**/env.txt','**/experiments/paired/**','**/.render/**']},

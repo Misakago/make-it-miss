@@ -190,24 +190,9 @@ export function guide(){
   </article>`,'reading')
 }
 
+declare const __TRIAL_SUMMARY__: typeof import('../../tools/summary').report
 export function results(){
-  // Copy only the published aggregates into the UI. Raw trials stay in the repository.
-  // experiments/transfer/trial/summary.json → primary.stats (catches, mean rim distance in mm)
-  const throws=[
-    ['Original rule',86,32.600],
-    ['Fitted rule',96,8.722],
-    ['Handwritten',96,8.272],
-  ] as const
-  // experiments/holdout/summary.json → primary and groups.stress (both balls retained)
-  const both=[
-    ['Fixed time',3,0],
-    ['Constant velocity',53,10],
-    ['Constant acceleration',74,5],
-    ['Trick shot',89,5],
-  ] as const
-  // experiments/paired/results.json → summary (single drops)
-  const totals=[['Fixed time',34],['Current cup',30],['AI patch',233]] as const
-  const rows=[['Straight',5,4,48],['Wave',7,5,48],['Arc',7,9,41],['Wall',9,7,48],['Reverse',6,5,48]] as const
+  const {throws,both,totals,rows,repeat}=__TRIAL_SUMMARY__
   const source=(path:string)=>`<a class="more" href="${repo}/blob/main/${path}" target="_blank" rel="noopener">${t('Raw results & reproduction')} ${icon('ArrowUpRight')}</a>`
   const header=(...labels:string[])=>`<thead><tr>${labels.map(key=>`<th scope="col">${t(key)}</th>`).join('')}</tr></thead>`
   modal(t('Results'),`<article class="report">
@@ -235,6 +220,8 @@ export function results(){
         ${source('tools/holdout/README.md')}
         <md-text-button data-preset="trick" trailing-icon>${t('Trick shot')} ${icon('ArrowRight','icon')}</md-text-button>
       </div>
+      <p class="footnote"><strong>${t('Post hoc replay')}</strong> · ${t('We also replayed these published starts with the lesson program. Fitting the throw raised completions from {a}/{n} to {b}/{n}. The fitted rule caught both balls in {c}/{m} stress replays.',{a:repeat.before,b:repeat.after,n:repeat.n,c:repeat.stress,m:repeat.m})}</p>
+      <a class="more" href="${repo}/tree/main/tools/replay-transfer" target="_blank" rel="noopener">${t('Two-ball replay data')} ${icon('ArrowUpRight')}</a>
     </details>
     <details>
       <summary><span>${t('Vertical drop')}</span><b>${totals[1][1]}/240 → ${totals[2][1]}/240</b>${icon('ChevronDown')}</summary>

@@ -122,7 +122,7 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
   if (origin==='AI patch' && spec.scenario.events.some(e=>e.kind==='speed'&&e.tick===282)) {
     return tip('Can it handle a speed change?','At 2.82 s the cup speeds up from 0.50 to 0.55 m/s. Watch when the fingers open.')
   }
-  if(result)return tip('Replay','Scrub the timeline to inspect the drop.',action('code','View controller','CodeXml'))
+  if(result)return tip('Replay','Scrub the timeline to inspect the release.',action('code','View controller','CodeXml'))
   if(isPractice(spec.policy))return tip('Teach the throw',
     'Start with an estimate. If the ball misses, use the flight to revise the program.',action('code','View controller','CodeXml'))
   if(origin==='Local patch'&&spec.policy.steps.length===2&&spec.policy.steps.some(s=>s.motion==='toss'))return tip('Same rule, two balls',
@@ -152,6 +152,6 @@ export function drawOutcome(player:Player,busy:boolean,progress:number,waiting:b
   const note=r.error!=null?' · '+mm(r.error):''
   const verdict=`<strong class="${r.success?'win':'loss'}">${icon(r.success?'CircleCheck':'CircleX')}${t(label)}${note}</strong>`
   html('outcome', player.comparing?
-    action('drop','Replay drop','Slow')+action('single','Single view','Box'):
-    (player.finished?verdict:`<span>${t('Replay')}</span>`)+action('drop','Replay drop','Slow'))
+    action('drop','Slow replay','Slow')+action('single','Single view','Box'):
+    (player.finished?verdict:`<span>${t('Replay')}</span>`)+action('drop','Slow replay','Slow'))
 }

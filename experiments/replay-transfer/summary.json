@@ -1,0 +1,338 @@
+{
+  "pins": {
+    "transfer": "1f62ec365d27e83ecfb1a14bba42909836cd1da12467a879db841aaeef51e908",
+    "programs": "03e5777c57e99a2ba29372ddfda066fc9953a4905a25c2d319ab7b0df1d4636b",
+    "holdout": "0fd353089177de134ed015ffb34ceb50777919c1a44ee372d7106351c4c50eaf",
+    "adapter": "b1fbf28066eadbe447ccb45e0156b129c469994fb57d6c77e9ba70748fa5196a"
+  },
+  "rowsSha256": "340ed2855b330524dac14068009400820140e950ce159a1fad795151fa74f332",
+  "primary": {
+    "n": 96,
+    "orange": 90,
+    "stats": {
+      "before": {
+        "both": 78,
+        "failures": {
+          "orange / No release window": 6,
+          "red / Missed cup": 12
+        },
+        "requestVsSwing": {
+          "after": 7,
+          "before": 37,
+          "noSwing": 3,
+          "unreached": 1
+        }
+      },
+      "after": {
+        "both": 89,
+        "failures": {
+          "orange / No release window": 6,
+          "red / Missed cup": 1
+        },
+        "requestVsSwing": {
+          "after": 7,
+          "before": 38,
+          "noSwing": 3
+        }
+      },
+      "hand": {
+        "both": 89,
+        "failures": {
+          "orange / No release window": 6,
+          "red / Missed cup": 1
+        },
+        "requestVsSwing": {
+          "after": 7,
+          "before": 38,
+          "noSwing": 3
+        }
+      }
+    },
+    "afterVsBefore": {
+      "net": 11,
+      "gains": [
+        "clean-05",
+        "recovery-23",
+        "reverse-23",
+        "speed-01",
+        "speed-02",
+        "speed-04",
+        "speed-07",
+        "speed-13",
+        "speed-16",
+        "speed-19",
+        "speed-20"
+      ],
+      "losses": [],
+      "both": 78,
+      "neither": 7
+    },
+    "afterVsHand": {
+      "net": 0,
+      "gains": [],
+      "losses": [],
+      "both": 89,
+      "neither": 7
+    }
+  },
+  "groups": {
+    "clean": {
+      "n": 24,
+      "orange": 22,
+      "stats": {
+        "before": {
+          "both": 21,
+          "failures": {
+            "orange / No release window": 2,
+            "red / Missed cup": 1
+          },
+          "requestVsSwing": {}
+        },
+        "after": {
+          "both": 22,
+          "failures": {
+            "orange / No release window": 2
+          },
+          "requestVsSwing": {}
+        },
+        "hand": {
+          "both": 22,
+          "failures": {
+            "orange / No release window": 2
+          },
+          "requestVsSwing": {}
+        }
+      },
+      "afterVsBefore": {
+        "net": 1,
+        "gains": [
+          "clean-05"
+        ],
+        "losses": [],
+        "both": 21,
+        "neither": 2
+      },
+      "afterVsHand": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 22,
+        "neither": 2
+      }
+    },
+    "recovery": {
+      "n": 24,
+      "orange": 23,
+      "stats": {
+        "before": {
+          "both": 22,
+          "failures": {
+            "orange / No release window": 1,
+            "red / Missed cup": 1
+          },
+          "requestVsSwing": {}
+        },
+        "after": {
+          "both": 23,
+          "failures": {
+            "orange / No release window": 1
+          },
+          "requestVsSwing": {}
+        },
+        "hand": {
+          "both": 23,
+          "failures": {
+            "orange / No release window": 1
+          },
+          "requestVsSwing": {}
+        }
+      },
+      "afterVsBefore": {
+        "net": 1,
+        "gains": [
+          "recovery-23"
+        ],
+        "losses": [],
+        "both": 22,
+        "neither": 1
+      },
+      "afterVsHand": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 23,
+        "neither": 1
+      }
+    },
+    "reverse": {
+      "n": 24,
+      "orange": 21,
+      "stats": {
+        "before": {
+          "both": 20,
+          "failures": {
+            "orange / No release window": 3,
+            "red / Missed cup": 1
+          },
+          "requestVsSwing": {
+            "after": 2,
+            "before": 18,
+            "noSwing": 3,
+            "unreached": 1
+          }
+        },
+        "after": {
+          "both": 21,
+          "failures": {
+            "orange / No release window": 3
+          },
+          "requestVsSwing": {
+            "after": 3,
+            "before": 18,
+            "noSwing": 3
+          }
+        },
+        "hand": {
+          "both": 21,
+          "failures": {
+            "orange / No release window": 3
+          },
+          "requestVsSwing": {
+            "after": 3,
+            "before": 18,
+            "noSwing": 3
+          }
+        }
+      },
+      "afterVsBefore": {
+        "net": 1,
+        "gains": [
+          "reverse-23"
+        ],
+        "losses": [],
+        "both": 20,
+        "neither": 3
+      },
+      "afterVsHand": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 21,
+        "neither": 3
+      }
+    },
+    "speed": {
+      "n": 24,
+      "orange": 24,
+      "stats": {
+        "before": {
+          "both": 15,
+          "failures": {
+            "red / Missed cup": 9
+          },
+          "requestVsSwing": {
+            "after": 5,
+            "before": 19
+          }
+        },
+        "after": {
+          "both": 23,
+          "failures": {
+            "red / Missed cup": 1
+          },
+          "requestVsSwing": {
+            "after": 4,
+            "before": 20
+          }
+        },
+        "hand": {
+          "both": 23,
+          "failures": {
+            "red / Missed cup": 1
+          },
+          "requestVsSwing": {
+            "after": 4,
+            "before": 20
+          }
+        }
+      },
+      "afterVsBefore": {
+        "net": 8,
+        "gains": [
+          "speed-01",
+          "speed-02",
+          "speed-04",
+          "speed-07",
+          "speed-13",
+          "speed-16",
+          "speed-19",
+          "speed-20"
+        ],
+        "losses": [],
+        "both": 15,
+        "neither": 1
+      },
+      "afterVsHand": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 23,
+        "neither": 1
+      }
+    },
+    "stress": {
+      "n": 24,
+      "orange": 23,
+      "stats": {
+        "before": {
+          "both": 5,
+          "failures": {
+            "orange / No release window": 1,
+            "red / Missed cup": 18
+          },
+          "requestVsSwing": {
+            "after": 22,
+            "before": 1,
+            "noSwing": 1
+          }
+        },
+        "after": {
+          "both": 5,
+          "failures": {
+            "orange / No release window": 1,
+            "red / Missed cup": 18
+          },
+          "requestVsSwing": {
+            "after": 23,
+            "noSwing": 1
+          }
+        },
+        "hand": {
+          "both": 5,
+          "failures": {
+            "orange / No release window": 1,
+            "red / Missed cup": 18
+          },
+          "requestVsSwing": {
+            "after": 23,
+            "noSwing": 1
+          }
+        }
+      },
+      "afterVsBefore": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 5,
+        "neither": 19
+      },
+      "afterVsHand": {
+        "net": 0,
+        "gains": [],
+        "losses": [],
+        "both": 5,
+        "neither": 19
+      }
+    }
+  }
+}

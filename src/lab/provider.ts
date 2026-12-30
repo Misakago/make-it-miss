@@ -2,6 +2,7 @@
  * Invoked by a user action with user-entered settings. Keep these in memory only. */
 import type { Policy } from '../contract'
 import { parseModelPolicy, policyMessages, type PolicyRequest } from '../policy'
+import { checkIntent } from './intent'
 
 export interface Provider {
   endpoint: string
@@ -63,6 +64,10 @@ export async function requestPolicy(settings:Provider, input:PolicyRequest, sign
   try {
     program=JSON.parse(content+dec.decode()).choices[0].message.content
   } catch { throw Error('Expected a Chat Completions response.') }
-  try { return parseModelPolicy(program,input.previous,input.twin === true) }
+  try {
+    const policy=parseModelPolicy(program,input.previous,input.twin === true)
+    checkIntent(policy,input)
+    return policy
+  }
   catch { throw Error('This model response failed the controller checks. Try a different task or model.') }
 }
