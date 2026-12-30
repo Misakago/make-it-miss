@@ -1,0 +1,282 @@
+[
+  {
+    "task": "letters",
+    "index": 2,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 12,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 15,
+    "worlds": 1,
+    "variants": 12,
+    "same_world_changes": 20,
+    "original_match": 3,
+    "original_variants": 4,
+    "worst": [
+      24,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 17,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 4,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 30,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 9,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 45,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 15,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      4,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 46,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 9,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "letters",
+    "index": 47,
+    "worlds": 1,
+    "variants": 4,
+    "same_world_changes": 17,
+    "original_match": 4,
+    "original_variants": 4,
+    "worst": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "cube",
+    "index": 23,
+    "worlds": 1,
+    "variants": 6,
+    "same_world_changes": 8,
+    "original_match": 2,
+    "original_variants": 4,
+    "worst": [
+      60,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "cube",
+    "index": 32,
+    "worlds": 1,
+    "variants": 8,
+    "same_world_changes": 20,
+    "original_match": 6,
+    "original_variants": 6,
+    "worst": [
+      40,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "cube",
+    "index": 48,
+    "worlds": 1,
+    "variants": 8,
+    "same_world_changes": 18,
+    "original_match": 4,
+    "original_variants": 4,
+    "worst": [
+      48,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "pens",
+    "index": 3,
+    "worlds": 1,
+    "variants": 4,
+    "same_world_changes": 10,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "pens",
+    "index": 14,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 16,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      8,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "pens",
+    "index": 20,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 16,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "earbuds",
+    "index": 3,
+    "worlds": 1,
+    "variants": 9,
+    "same_world_changes": 18,
+    "original_match": 3,
+    "original_variants": 4,
+    "worst": [
+      48,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "earbuds",
+    "index": 19,
+    "worlds": 1,
+    "variants": 4,
+    "same_world_changes": 15,
+    "original_match": 3,
+    "original_variants": 3,
+    "worst": [
+      12,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "earbuds",
+    "index": 38,
+    "worlds": 1,
+    "variants": 1,
+    "same_world_changes": 0,
+    "original_match": 1,
+    "original_variants": 2,
+    "worst": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "task": "earbuds",
+    "index": 51,
+    "worlds": 1,
+    "variants": 3,
+    "same_world_changes": 18,
+    "original_match": 3,
+    "original_variants": 3,
+    "worst": [
+      11,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "shoves",
+    "index": 5,
+    "worlds": 1,
+    "variants": 4,
+    "same_world_changes": 15,
+    "original_match": 3,
+    "original_variants": 3,
+    "worst": [
+      3,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "shoves",
+    "index": 28,
+    "worlds": 1,
+    "variants": 3,
+    "same_world_changes": 14,
+    "original_match": 3,
+    "original_variants": 3,
+    "worst": [
+      9,
+      1,
+      0
+    ]
+  },
+  {
+    "task": "shoves",
+    "index": 59,
+    "worlds": 1,
+    "variants": 2,
+    "same_world_changes": 4,
+    "original_match": 2,
+    "original_variants": 2,
+    "worst": [
+      3,
+      1,
+      0
+    ]
+  }
+]

@@ -1,0 +1,452 @@
+{
+  "episodes": 2240,
+  "per_task": 64,
+  "pilot": false,
+  "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+  "primary": false,
+  "protocol_sha256": "df82aee4b23565ed5ce91341549d8ed765dca53314eb3660dabbb97c67bfb0cf",
+  "seed_sha256": "c4ac23673b2414407d6443706b1487b238cea8835c8efbf378399ee84ab6dec4",
+  "tasks": {
+    "cube": {
+      "counts": {
+        "blank": {
+          "changed_openings": 64,
+          "failures": {
+            "insufficient gripped turn": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "calibration": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 0,
+          "success": 64
+        },
+        "dim": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "frozen": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "native": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "previous": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 1,
+            "cube motion or settling": 3,
+            "insufficient gripped turn": 60
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "stickers": {
+          "changed_openings": 64,
+          "decal_counts": {
+            "3": 64
+          },
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "1ff0f16a94fb4a2616358eed734aea70ef7401d329a4fc8879beb11c964c7800",
+      "rows_sha256": "cce74d10caca899e70274ea5072b453b80947796fc6f7670a63d8b47c67d86a1"
+    },
+    "earbuds": {
+      "counts": {
+        "blank": {
+          "changed_openings": 64,
+          "failures": {
+            "earbud seating": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "calibration": {
+          "changed_openings": 64,
+          "failures": {
+            "earbud seating": 1
+          },
+          "gained": 0,
+          "lost": 1,
+          "n": 64,
+          "rate": 0.984375,
+          "same_commands": 0,
+          "success": 63
+        },
+        "dim": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 36,
+          "success": 64
+        },
+        "frozen": {
+          "changed_openings": 0,
+          "failures": {
+            "earbud seating": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "native": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "previous": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 5,
+            "earbud seating": 59
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "stickers": {
+          "changed_openings": 64,
+          "decal_counts": {
+            "3": 64
+          },
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 60,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "28e797c009cea8a7c3d8533b4f4cb451baf34446662b19857d5b9834b473f551",
+      "rows_sha256": "584ea97c48a491039f4b8610b7f063f6c9d8c8d5d94431599c5b50b861fcd1a0"
+    },
+    "letters": {
+      "counts": {
+        "blank": {
+          "changed_openings": 64,
+          "failures": {
+            "missing lift or recovery": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "calibration": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 6,
+            "letter pose, displacement or settling": 6,
+            "missing lift or recovery": 3
+          },
+          "gained": 0,
+          "lost": 15,
+          "n": 64,
+          "rate": 0.765625,
+          "same_commands": 0,
+          "success": 49
+        },
+        "dim": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "frozen": {
+          "changed_openings": 0,
+          "failures": {
+            "contact penetration": 7,
+            "missing lift or recovery": 57
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "native": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "previous": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 4,
+            "missing lift or recovery": 60
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "stickers": {
+          "changed_openings": 64,
+          "decal_counts": {
+            "3": 64
+          },
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "66e05c8024a4c2adbae97eb228f11b08c00db3f40395a6895327bd88b2345005",
+      "rows_sha256": "51ad68695ef0625b08f9a2dde6fb4e4fa37b6e05980c8e6acc54585d3b1c2c2f"
+    },
+    "pens": {
+      "counts": {
+        "blank": {
+          "changed_openings": 64,
+          "failures": {
+            "missing marker lift": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "calibration": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 0,
+          "success": 64
+        },
+        "dim": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 60,
+          "success": 64
+        },
+        "frozen": {
+          "changed_openings": 0,
+          "failures": {
+            "missing marker lift": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "native": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "previous": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 2,
+            "missing marker lift": 62
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "stickers": {
+          "changed_openings": 64,
+          "decal_counts": {
+            "3": 64
+          },
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 63,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "760903f16a23178c6bac31d8f6c017e66be9e37922df9f88bca84592f08c1b4e",
+      "rows_sha256": "c056e048e54b0e766b1576fcb5bc7c08c10e2f4e9454f5bb60e8a9653db56d45"
+    },
+    "shoves": {
+      "counts": {
+        "blank": {
+          "changed_openings": 64,
+          "failures": {
+            "incomplete perturbations": 64
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "calibration": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 1,
+            "letter pose, displacement or settling": 2,
+            "missing lift or recovery": 32
+          },
+          "gained": 0,
+          "lost": 35,
+          "n": 64,
+          "rate": 0.453125,
+          "same_commands": 0,
+          "success": 29
+        },
+        "dim": {
+          "changed_openings": 64,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "frozen": {
+          "changed_openings": 0,
+          "failures": {
+            "contact penetration": 5,
+            "incomplete perturbations": 59
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "native": {
+          "changed_openings": 0,
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        },
+        "previous": {
+          "changed_openings": 64,
+          "failures": {
+            "contact penetration": 9,
+            "incomplete perturbations": 55
+          },
+          "gained": 0,
+          "lost": 64,
+          "n": 64,
+          "rate": 0.0,
+          "same_commands": 0,
+          "success": 0
+        },
+        "stickers": {
+          "changed_openings": 64,
+          "decal_counts": {
+            "3": 64
+          },
+          "failures": {},
+          "gained": 0,
+          "lost": 0,
+          "n": 64,
+          "rate": 1.0,
+          "same_commands": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "3b7bef7b1f0f9194d6c102edf3ec99c81857676df26a3dc127dd659a8c70dbcb",
+      "rows_sha256": "de8b735e63e98e3cb87e19daa87968ad2e33e096d941eea602790636034487e7"
+    }
+  }
+}

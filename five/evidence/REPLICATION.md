@@ -16,6 +16,29 @@ On each of the same seven conditions, the camera matches the settled scene again
 
 This is a post-registration change to the secondary experiment. The program, engine, judges, conditions, seed schedule, acceptance checks and primary procedure are unchanged. Neither secondary batch contributes to the primary score.
 
+## What changed with the camera
+
+[![Fresh, frozen and shifted observations for the same layouts](../../docs/five-camera.png)](https://make-it-miss.togetherconsider.workers.dev/five/?ablation=1)
+
+The [replication](stress/summary.json) passed the pairing checks on all 2,240 rows. Each entry is the number of successes out of **64 shifted layouts**. The conditions run in separate episodes from the same start for each layout.
+
+| Task | Fresh RGB | Blank | Previous layout | First frame repeated | Decals | Dimmer | Miscalibrated |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arrange JEPA | 64 | 0 | 0 | 0 | 64 | 64 | 49 |
+| Recover JEPA | 64 | 0 | 0 | 0 | 64 | 64 | 29 |
+| Quarter turn | 64 | 0 | 0 | 64 | 64 | 64 | 64 |
+| Two markers | 64 | 0 | 0 | 0 | 64 | 64 | 64 |
+| Earbuds | 64 | 0 | 0 | 0 | 64 | 64 | 63 |
+| **Total out of 320** | **320** | **0** | **0** | **64** | **320** | **320** | **269** |
+
+The cube controller requests a single frame. Repeating it has no effect. In the other four tasks, a perfectly accurate opening view alone yields zero successes in 256 trials with this program. Even a live feed can fail when the calibration is wrong. Rotating the image by ±0.6° and translating it by 3 mm in a random direction drops recovery from 64 successes to 29. This deliberately exceeds the camera changes in the primary protocol. Decals affect only flat gray background. Dimming multiplies all channels by 0.78.
+
+[Replay the first recovery pair](https://make-it-miss.togetherconsider.workers.dev/five/?ablation=1) or inspect [the two trace receipts](../../public/five/camera/comparison.json). On layout `5283965983848285` the opening image is identical. With fresh RGB the policy issued 55 commands, requested seven views and recovered A and P. With the opening frame repeated it issued 91 commands, requested 11 views and failed. Only A triggered a push in that episode. The trigger depends on deposit events, so changing the controller's observations can also change the number and timing of pushes. Both re-renderings matched their archived records.
+
+## Render diagnostic
+
+A [separate probe](../../tools/five/renderer_probe.py) rebuilt each affected layout eight times. Each time it captured four images without advancing physics. In [the recorded probe](renderer-probe.json) the world-state digests were stable. Repeated captures produced different pixels on 19 of 20 layouts. Relative to each layout's first probe image, at most 60 of 798,720 pixels changed and the largest channel difference was one level. These bounds apply to the new measurements only.
+
 ## Commands from the repository root
 
 ```sh
