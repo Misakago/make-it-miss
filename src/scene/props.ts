@@ -2,6 +2,20 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {GEOMETRY as G} from '../contract'
 
+/** Preserve pigment contrast when moving from the white cyclorama to slate.
+ * Mutating color uniforms keeps geometry, textures and shaders resident. */
+export class PropPalette {
+  private colors:{ink:T.Color,day:number,night:number}[]=[]
+  readonly dark=new T.Uniform(false)
+  alternate(ink:T.Color,night:number) {
+    this.colors.push({ink,day:ink.getHex(),night})
+  }
+  setDark(enabled:boolean) {
+    this.dark.value=enabled
+    for(const {ink,day,night} of this.colors) ink.setHex(enabled?night:day)
+  }
+}
+
 function paint(color:number,roughness:number,metalness=.1) {
   return new T.MeshStandardMaterial({color,roughness,metalness})
 }
@@ -20,11 +34,11 @@ function lathe(parent:T.Group, material:T.Material, profile:number[][], sides=96
   return part(parent,shape,material)
 }
 
-function contact(parent:T.Group,radius:number,weight=.46) {
+function contact(parent:T.Group,radius:number,dark:T.Uniform<boolean>,weight=.46) {
   const plane=new T.PlaneGeometry(radius*4,radius*4)
   const mesh=new T.Mesh(plane,new T.ShaderMaterial({
     transparent:true,depthWrite:false,
-    uniforms:{weight:{value:weight}},
+    uniforms:{weight:{value:weight},dark},
     vertexShader:`
       varying vec2 p;
       void main() {
@@ -34,10 +48,12 @@ function contact(parent:T.Group,radius:number,weight=.46) {
     fragmentShader:`
       varying vec2 p;
       uniform float weight;
+      uniform bool dark;
       void main() {
         float r=max(0.,length(p)-.91);
         float falloff=.63*exp(-16.*r)+.37*exp(-4.9*r);
-        gl_FragColor=vec4(.16,.16,.18,weight*falloff);
+        gl_FragColor=dark ? vec4(.012,.018,.031,weight*1.36*falloff)
+          : vec4(.16,.16,.18,weight*falloff);
       }`
   }))
   mesh.position.z=.00016
@@ -45,10 +61,14 @@ function contact(parent:T.Group,radius:number,weight=.46) {
   return mesh
 }
 
-export function makeCup(white:boolean,mark?:T.Texture) {
+export function makeCup(white:boolean,palette:PropPalette,mark?:T.Texture) {
   const cup=new T.Group()
   const wall=paint(white ? 0xe8e8e6:0x1046e9,.226,.16)
   const inside=paint(white ? 0xc4c5c6:0x143aca,.44,.14)
+  if(!white) {
+    palette.alternate(wall.color,0x2968ff)
+    palette.alternate(inside.color,0x184dd8)
+  }
   const r=G.cupRadius
   const h=G.rim
   const bore=G.clearance+G.ballRadius
@@ -85,20 +105,20 @@ export function makeCup(white:boolean,mark?:T.Texture) {
     reverse.rotation.z=Math.PI
     cup.add(logo,reverse)
   }
-  contact(cup,r)
+  contact(cup,r,palette.dark)
   return cup
 }
 
-export function makeStand() {
+export function makeStand(dark:T.Uniform<boolean>) {
   const stand = new T.Group()
   const r=G.standRadius
   lathe(stand,paint(0x6b7075,.34,.73),[[0,.0001],[r-.001,.0001],[r,.001],[r,.0055],[r-.0015,.007],[0,.007]],64)
   lathe(stand,paint(0x23252c,.54),[[.020,.007],[.020,.010],[.019,.011],[.015,.011],[.014,.010],[.014,.007]],64)
-  contact(stand,r)
+  contact(stand,r,dark)
   return stand
 }
 
-export function makeBall(red:boolean) {
+export function makeBall(red:boolean,palette:PropPalette) {
   const ball = new T.Group()
   // An ivory seam follows the actual rigid body rotation. Both the short nap
   // and its narrow channel use the same UVs so the lighting follows the join.
@@ -139,6 +159,7 @@ export function makeBall(red:boolean) {
   const coating=new T.MeshPhysicalMaterial({map,bumpMap,bumpScale:.00018,
     roughness:.59,sheen:.64,sheenRoughness:.71,sheenColor:red ? 0xff625a:0xffba77})
   coating.emissive.setHex(red ? 0x2b0000:0x461700)
+  palette.alternate(coating.emissive,red ? 0x440303:0x682400)
   const shape=new T.SphereGeometry(G.ballRadius,72,48)
   shape.rotateX(Math.PI/2)
   shape.rotateY(-.24)
@@ -146,16 +167,18 @@ export function makeBall(red:boolean) {
   return ball
 }
 
-export function makeBarrier() {
+export function makeBarrier(palette:PropPalette) {
   const barrier=new T.Group()
   const [x,y,z]=G.barrierSize
-  part(barrier,new RoundedBoxGeometry(x,y,z,3,.003),paint(0x333743,.39,.42))
+  const panel=paint(0x333743,.39,.42)
+  palette.alternate(panel.color,0x424b59)
+  part(barrier,new RoundedBoxGeometry(x,y,z,3,.003),panel)
   const stripe=part(barrier,new RoundedBoxGeometry(x+.0006,y+.0006,.009,2,.002),paint(0xff7d12,.33))
   stripe.position.z=z/2-.015
   return barrier
 }
 
-export function basePlate() {
+export function basePlate(mode:T.Uniform<boolean>) {
   const plate=new T.Group()
   const light=paint(0xa2a5aa,.44,.73)
   const dark=paint(0x313336,.43,.52)
@@ -169,6 +192,6 @@ export function basePlate() {
     lathe(plate,inset,[[.0055,.005],[.0055,.0052],[.0052,.00555],[0,.00555]],24).position.copy(pos)
     lathe(plate,dark,[[.0025,.00555],[.0025,.0057],[0,.0057]],6).position.copy(pos)
   }
-  contact(plate,.13,.55)
+  contact(plate,.13,mode,.55)
   return plate
 }

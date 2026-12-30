@@ -19,10 +19,9 @@ const roles=(dark:boolean,high=false)=>{
     surface:neutral.tone(dark?6:99),surfaceContainerLowest:neutral.tone(dark?4:100),surfaceContainerLow:neutral.tone(dark?10:97),
     surfaceContainer:neutral.tone(dark?12:94),surfaceContainerHigh:neutral.tone(dark?17:92),surfaceContainerHighest:neutral.tone(dark?22:90),
   })
-  return ':root {\n'+Object.entries(colors).map(([name,value])=>'  --md-sys-color-'+name.replace(/[A-Z]/g,s=>'-'+s.toLowerCase())+': '+hexFromArgb(value)+';').join('\n')+'\n}\n'
+  const selector=dark?':root[data-theme="dark"]':':root'
+  return selector+' {\n'+Object.entries(colors).map(([name,value])=>'  --md-sys-color-'+name.replace(/[A-Z]/g,s=>'-'+s.toLowerCase())+': '+hexFromArgb(value)+';').join('\n')+'\n}\n'
 }
-const theme='/* Generated from tools/theme.mts */\n'+roles(false)+
- '@media(prefers-color-scheme:dark){\n'+roles(true)+'}\n'+
- '@media(prefers-contrast:more){\n'+roles(false,true)+'}\n'+
- '@media(prefers-contrast:more) and (prefers-color-scheme:dark){\n'+roles(true,true)+'}\n'
+const theme='/* Generated from tools/theme.mts */\n'+roles(false)+roles(true)+
+ '@media(prefers-contrast:more){\n'+roles(false,true)+roles(true,true)+'}\n'
 writeFileSync('src/theme.css',theme)

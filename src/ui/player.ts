@@ -4,7 +4,7 @@ import type { Intervention } from '../lab/track'
 import { addEvent, clamp, pathPoints } from '../lab/track'
 import type { FromLab, ToLab } from '../lab/protocol'
 import { createScene, type Stage } from '../scene'
-import { el, show, text, views, icon, type ViewName } from './ui'
+import { dark, el, show, text, views, icon, type ViewName } from './ui'
 import { t } from '../i18n'
 import {sensors} from './timing'
 
@@ -70,8 +70,9 @@ export class Player {
       this.lastAt=performance.now()
       if (document.hidden && this.playing) this.pause()
     })
-    createScene(el<HTMLCanvasElement>('stage')).then(s=>{
+    createScene(el<HTMLCanvasElement>('stage'),dark()).then(s=>{
       this.stage=s
+      s.setDark(dark())
       if (this.spec) s.setPath(pathPoints(this.spec.scenario))
       this.tryBoot()
       this.redraw=true
@@ -256,6 +257,7 @@ export class Player {
     this.redraw=true
   }
   zoom(scale:number){this.manual=true;this.each(s=>s.zoom(scale))}
+  theme(isDark:boolean){this.each(s=>s.setDark(isDark))}
   camera(view:ViewName,ms=430){
     this.manual=view!=='main'
     this.view=view
@@ -297,9 +299,10 @@ export class Player {
     this.primaryView.before(before)
     show('after-label')
     el('arena').classList.add('split')
-    const left=await createScene(before.querySelector('canvas')!)
+    const left=await createScene(before.querySelector('canvas')!,dark())
     if (id!==this.comparisonId) { left.dispose();return }
     this.before=frames;this.left=left
+    left.setDark(dark())
     this.resize()
     left.setPath(pathPoints(this.spec.scenario))
     this.camera('close',0)

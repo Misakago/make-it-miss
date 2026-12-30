@@ -15,6 +15,7 @@ import { t, lang, setLanguage, type Locale } from './i18n'
 import { drawCode,drawHistory,drawInsight,drawOutcome,type Trial,type Patch,type Origin } from './ui/panels'
 import { challenges, preset, isChallenge, type Challenge } from './lab/challenges'
 import {gallery} from './ui/challenges'
+import {appearanceUI,dark} from './ui/ui'
 
 type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'
 const starter=parsePolicy(learning.request.previous)
@@ -361,7 +362,7 @@ function trigger(name:string) {
   if(!player.hasStarted)player.play()
 }
 function menu(name:string) {
-  const pane=name==='camera'?'camera-menu':name==='examples'?'examples':name==='language'?'locale-menu':'more-menu'
+  const pane=name==='camera'?'camera-menu':name==='examples'?'examples':name==='language'?'locale-menu':name==='theme'?'theme-menu':'more-menu'
   const menu=el<HTMLElementTagNameMap['md-menu']>(pane)
   if(menu.open) {menu.close();return}
   if(name==='camera'){
@@ -387,7 +388,7 @@ function expand() {
 }
 
 async function doAction(name:string){
-  if (busy && !['primary','close','expand','camera','zoom-in','zoom-out','recenter'].includes(name)) return
+  if (busy && !['primary','close','expand','camera','zoom-in','zoom-out','recenter','theme','language'].includes(name)) return
   if (name==='primary') { await primary();return }
   switch(name){
     case 'close':dialog.close();break
@@ -398,7 +399,7 @@ async function doAction(name:string){
     case 'demo':dialog.close();restore();player.play();mobileFocus();break
     case 'failure':startPreset('bend');break
     case 'share':shareDialog(location.origin+location.pathname+pack(current));break
-    case 'language':case 'menu':case 'camera':case 'examples':menu(name);break
+    case 'theme':case 'language':case 'menu':case 'camera':case 'examples':menu(name);break
     case 'expand':expand();break
     case 'zoom-in':player.zoom(1.14);break
     case 'zoom-out':player.zoom(1/1.14);break
@@ -438,10 +439,11 @@ function report(error:unknown){
   renderUI()
 }
 document.addEventListener('click',e=>{
-  const target=(e.target as Element).closest<HTMLElement&{disabled?:boolean}>('[data-action],[data-camera],[data-example],[data-track],[data-language],[data-archive],[data-preset]')
+  const target=(e.target as Element).closest<HTMLElement&{disabled?:boolean}>('[data-action],[data-camera],[data-example],[data-track],[data-language],[data-archive],[data-preset],[data-theme-choice]')
   if (!target || target.disabled) return
   const data=target.dataset
   if(data.action) {doAction(data.action).catch(report);return}
+  if(data.themeChoice){window.dispatchEvent(new CustomEvent('setappearance',{detail:data.themeChoice}));return}
   if(data.language){localize(data.language as Locale);return}
   if(busy)return
   if(isChallenge(data.preset)){startPreset(data.preset);return}
@@ -508,5 +510,6 @@ window.addEventListener('pagehide',()=>{
   if(key)key.value=''
 })
 window.addEventListener('pageshow',e=>{if(e.persisted)renderUI()})
+window.addEventListener('appearancechange',()=>{appearanceUI();player.theme(dark())})
 player.load(current)
 renderUI()

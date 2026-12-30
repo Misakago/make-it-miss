@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <script src="/appearance.js"></script>
   <title>Make It Miss — A robot that learns in code</title>
   <meta name="description" content="Move the cup. Watch a robot miss. Test an AI-written fix on a path of your own. A real MuJoCo simulation in your browser.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,6 +27,7 @@
       <md-text-button data-action="results" data-i="Results"></md-text-button>
     </nav>
     <div class="header-actions">
+      <md-icon-button id="appearance" data-tip="Appearance" data-action="theme" aria-haspopup="menu"></md-icon-button>
       <md-icon-button id="languages" data-tip="Language" data-action="language" data-glyph="Globe" aria-haspopup="menu"></md-icon-button>
       <a class="github" href="https://github.com/Misakago/make-it-miss" target="_blank" rel="noopener" data-tip="GitHub repository">
         <md-focus-ring></md-focus-ring><md-ripple></md-ripple>
@@ -122,6 +124,7 @@
   <md-menu id="camera-menu" anchor="camera" positioning="fixed" anchor-corner="end-end" menu-corner="start-end"></md-menu>
   <md-menu id="examples" anchor="choose-example" positioning="fixed" anchor-corner="end-end" menu-corner="start-end"></md-menu>
   <md-menu id="locale-menu" anchor="languages" positioning="fixed" anchor-corner="end-end" menu-corner="start-end"></md-menu>
+  <md-menu id="theme-menu" anchor="appearance" positioning="fixed" anchor-corner="end-end" menu-corner="start-end"></md-menu>
   <md-menu id="more-menu" anchor="more" positioning="fixed" anchor-corner="end-end" menu-corner="start-end"></md-menu>
   <md-dialog id="dialog"></md-dialog>
   <div id="toast" role="status" hidden></div>

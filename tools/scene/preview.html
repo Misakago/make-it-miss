@@ -13,7 +13,7 @@ import { predictivePolicy, classicPolicy, compilePolicy } from '../../src/policy
 
 const query=new URLSearchParams(location.search)
 const canvas=document.querySelector('canvas')
-const [stage,sim]=await Promise.all([createScene(canvas),createSim()])
+const [stage,sim]=await Promise.all([createScene(canvas,query.has('dark')),createSim()])
 const scene=initialScenario()
 if(query.has('wave')) scene.track='wave'
 if(query.has('block')) scene.events.push({tick:123,kind:'barrier',up:true})

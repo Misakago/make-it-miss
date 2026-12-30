@@ -1,17 +1,23 @@
 import * as T from 'three'
 
-/** Approximate a white cyclorama, soft boxes and dark flags in Z-up space.
- * Build a PMREM once, so the curved covers reflect the rig as they turn. */
-export function studio(scene:T.Scene, renderer:T.WebGLRenderer, mobile:boolean) {
+/** The two cycloramas have different soft boxes, bounce and dark flags.
+ * Pre-filter the radiance for the links' metal and polymer roughnesses. */
+function environment(renderer:T.WebGLRenderer, dark:boolean) {
   const width=512,height=256
   const pixels=new Uint16Array(width*height*4)
   const direction = new T.Vector3()
-  const cards = [
+  const cards = (dark ? [
+    {aim:[-1.1,-1.2,1.52],size:[.49,.36],color:[5.8,5.84,5.9]},
+    {aim:[.8,.9,.45],size:[.15,.71],color:[3.7,4.9,7.0]},
+    {aim:[-.48,.9,.23],size:[.45,.10],color:[2.8,3.5,5.6]},
+    {aim:[1.4,-1.1,.46],size:[.18,.65],color:[2.7,2.7,2.6]},
+    {aim:[-.45,-.9,.06],size:[.12,.67],color:[1.2,1.35,1.7]},
+  ] : [
     {aim:[-1,-1.2,1.3],size:[.72,.34],color:[5.5,5.4,5.1]},
     {aim:[.8,.8,.55],size:[.32,.77],color:[4.1,4.25,4.5]},
     {aim:[-.4,.9,.33],size:[.45,.14],color:[2.6,2.6,2.57]},
     {aim:[1.4,-1.1,.4],size:[.08,.35],color:[1.5,1.5,1.6]},
-  ].map(card=>{
+  ]).map(card=>{
     const axis=new T.Vector3().fromArray(card.aim).normalize()
     const right=new T.Vector3(0,0,1).cross(axis).normalize()
     return {...card,axis,right,up:axis.clone().cross(right)}
@@ -22,6 +28,10 @@ export function studio(scene:T.Scene, renderer:T.WebGLRenderer, mobile:boolean) 
     direction.set(Math.cos(phi)*Math.cos(lat), Math.sin(lat), Math.sin(phi)*Math.cos(lat))
     const light=.075+.25*Math.max(0,direction.z)+.37*Math.max(0,-direction.z)
     let r=light*1.04,g=light*1.03,b=light
+    if (dark) {
+      const bounce=.018+.085*Math.max(0,direction.z)+.059*Math.max(0,-direction.z)
+      r=bounce*.83;g=bounce;b=bounce*1.38
+    }
     for(const c of cards) {
       const d=direction.dot(c.axis)
       if (d>0 && Math.abs(direction.dot(c.right))<c.size[0]*d && Math.abs(direction.dot(c.up))<c.size[1]*d) {
@@ -41,9 +51,12 @@ export function studio(scene:T.Scene, renderer:T.WebGLRenderer, mobile:boolean) 
   const target=generator.fromEquirectangular(env)
   generator.dispose()
   env.dispose()
-  scene.environment=target.texture
-  scene.environmentIntensity=.94
+  return target
+}
 
+export function studio(scene:T.Scene, renderer:T.WebGLRenderer, mobile:boolean) {
+  // Keep the second environment lazy for single-theme playback and captures.
+  const maps=new Map<boolean,T.WebGLRenderTarget>()
   const lamp=new T.DirectionalLight(0xfffaf2,2.35)
   lamp.target.position.set(.3,0,.1)
   lamp.position.set(-1.18,-.49,2)
@@ -58,7 +71,28 @@ export function studio(scene:T.Scene, renderer:T.WebGLRenderer, mobile:boolean) 
   const rim=new T.DirectionalLight(0xe5eeff,1.22)
   rim.position.set(1.25,1.55,1.2)
   scene.add(lamp,lamp.target,rim)
-  return ()=>{target.dispose();lamp.shadow.dispose()}
+  return {
+    setDark(dark:boolean) {
+      let map=maps.get(dark)
+      if(!map) {
+        map=environment(renderer,dark)
+        maps.set(dark,map)
+      }
+      scene.environment=map.texture
+      scene.environmentIntensity=dark ? .81 : .94
+      renderer.setClearColor(dark?0x11151d:0xdfdedb)
+      renderer.toneMappingExposure=dark ? .76 : .86
+      lamp.color.setHex(dark?0xfffbf6:0xfffaf2)
+      lamp.intensity=dark?1.78:2.35
+      lamp.shadow.intensity=dark ? .69 : .77
+      rim.color.setHex(dark?0xb4d2ff:0xe5eeff)
+      rim.intensity=dark?1.76:1.22
+    },
+    dispose() {
+      for(const map of maps.values()) map.dispose()
+      lamp.shadow.dispose()
+    },
+  }
 }
 
 /**
@@ -90,7 +124,7 @@ export class Ground {
   })
   private material:T.ShaderMaterial
   private color=new T.Color()
-  constructor(scene:T.Scene,mobile:boolean) {
+  constructor(scene:T.Scene,mobile:boolean,dark:T.Uniform<boolean>) {
     const size=mobile ? 512:1024
     this.map=new T.WebGLRenderTarget(size,size,{generateMipmaps:true,minFilter:T.LinearMipMapLinearFilter})
     this.shadowCamera.position.set(.3,0,2)
@@ -99,6 +133,7 @@ export class Ground {
       uniforms:{
         shadow:{value:this.map.texture},
         lod:{value:mobile ? -1 : 0},
+        dark,
       },
       vertexShader:`
         varying vec2 xy;
@@ -110,6 +145,7 @@ export class Ground {
         varying vec2 xy;
         uniform sampler2D shadow;
         uniform float lod;
+        uniform bool dark;
         vec3 blur(vec2 uv, float level) {
           float radius=exp2(level)*.00058;
           vec2 o=vec2(radius, radius*.63);
@@ -123,18 +159,27 @@ export class Ground {
         void main() {
           vec2 st=xy-vec2(.32,-.12);
           vec3 background=mix(vec3(.874,.871,.858), vec3(.957,.954,.938), exp(-dot(st,st)*.68));
+          if(dark){
+            vec2 pool=(xy-vec2(.36,-.06))*vec2(1.04,1.29);
+            float focus=exp(-dot(pool,pool)*1.43);
+            vec2 reflection=(xy-vec2(.13,.42))*vec2(1.,2.3);
+            float softbox=exp(-dot(reflection,reflection)*1.16);
+            background=mix(vec3(.064,.078,.106),vec3(.213,.241,.296),focus)
+              +vec3(.034,.045,.062)*softbox;
+          }
           vec2 uv=(xy-vec2(.4,.15))/1.92+.5;
           if (all(lessThan(abs(uv-.5),vec2(.5)))) {
             float occlusion=blur(uv,1.75).r*.265 + blur(uv,3.8).g*.18 + blur(uv,5.4).b*.173;
-            background*=1.-vec3(1.,.978,.915)*occlusion;
+            if(dark) background*=1.-vec3(2.12,2.04,1.89)*occlusion;
+            else background*=1.-vec3(1.,.978,.915)*occlusion;
           }
           vec2 grid=abs(fract(xy*20.+.5)-.5)*.05;
           float fw=max(.0007,fwidth(length(grid)));
           float dotMask=1.-smoothstep(.0011-fw*.4,.0011+fw*.45,length(grid));
           float fade=1.-smoothstep(.38,.71,length(st*vec2(1.,.85)));
-          background-=vec3(.12)*dotMask*fade*min(1.,.00125/fw);
+          background-=(dark ? vec3(-.12,-.13,-.14) : vec3(.12))*dotMask*fade*min(1.,.00125/fw);
           float noise=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-          gl_FragColor=vec4(background+(noise-.5)*.004,1.);
+          gl_FragColor=vec4(background+(noise-.5)*(dark ? .009 : .004),1.);
         }`,
     })
     const surface=new T.Mesh(new T.PlaneGeometry(64,64),this.material)

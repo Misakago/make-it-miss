@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 
 const evidence=JSON.parse(await readFile('experiments/learning.json','utf8'))
+const dark=process.argv.includes('--dark')
 const browser=await chromium.launch({
   channel:process.env.STAGE_BROWSER ?? 'chrome',
   args:['--enable-webgl','--enable-unsafe-swiftshader'],
@@ -11,9 +12,9 @@ try {
   const origin=process.env.ORIGIN||'http://127.0.0.1:38905'
   const page=await browser.newPage({viewport:{width:1920,height:1080}})
   page.on('pageerror',error=>console.error(error))
-  await page.goto(origin+'/tools/scene/preview.html')
+  await page.goto(origin+'/tools/scene/preview.html'+(dark?'?dark&miss':''))
   await page.waitForFunction(()=>!!window.stage,null,{timeout:12000})
-  const captures=await page.evaluate(async({scenario,repair})=>{
+  const captures=await page.evaluate(async({scenario,repair,dark})=>{
     const {initialScenario,pathPoints}=await import('/src/lab/track.ts')
     const {Run}=await import('/src/lab/experiment.ts')
     const {classicPolicy}=await import('/src/policy/examples.ts')
@@ -38,6 +39,10 @@ try {
     }
     const desktop=poster(1920,1080)
     const square=poster(1200,1200)
+    if(dark) {
+      sim.dispose()
+      return {desktop,square}
+    }
 
     const frames=[]
     const result=new Run(sim,{scenario,policy:repair.policy}).finish(frames)
@@ -69,9 +74,11 @@ try {
       card:social(frames[173],-31,18,.285,.92,-.325),
       flight:social(frames[release+16],-16,15,.33,1.026,-.35),
     }
-  }, evidence)
+  }, {...evidence,dark})
   await mkdir('tools/scene/.tmp',{recursive:true})
-  const outputs={
+  const outputs=dark?{
+    desktop:'public/poster-dark.webp',square:'public/poster-square-dark.webp',
+  }:{
     desktop:'public/poster.webp',square:'public/poster-square.webp',
     card:'tools/scene/social.png',flight:'tools/scene/.tmp/flight.png',
   }

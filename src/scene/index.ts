@@ -3,7 +3,7 @@ import type { Frame, Vec2, Vec3 } from '../contract'
 import { Lens, type View } from './camera'
 import { loadPanda } from './panda'
 import { Ground, studio } from './studio'
-import { makeCup,makeBall,makeStand,makeBarrier,basePlate } from './props'
+import { makeCup,makeBall,makeStand,makeBarrier,basePlate,PropPalette } from './props'
 import { guidePath,target,calibration } from './guides'
 
 export interface Stage {
@@ -12,6 +12,7 @@ export interface Stage {
   resize():void
   dispose():void
   setPath(points:Vec2[]):void
+  setDark(enabled:boolean):void
   setCamera(name:View,durationMs?:number,cup?:Vec3):void
   setShot(eye:Vec3,target:Vec3,fov?:number):void
   screenToTable(clientX:number,clientY:number):Vec2|null
@@ -21,7 +22,7 @@ export interface Stage {
   readonly moving:boolean
 }
 
-export async function createScene(canvas:HTMLCanvasElement):Promise<Stage> {
+export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<Stage> {
   const [bodies,logo]=await Promise.all([loadPanda(),new T.ImageLoader().loadAsync('/mark.svg')])
   // SVGs with only a viewBox have no fixed WebGL upload size.
   const stamp=document.createElement('canvas')
@@ -34,23 +35,22 @@ export async function createScene(canvas:HTMLCanvasElement):Promise<Stage> {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
-  renderer.setClearColor(0xdfdedb)
   renderer.toneMapping=T.NeutralToneMapping
-  renderer.toneMappingExposure=.86
   const lens=new Lens(canvas)
   const scene=new T.Scene()
-  const disposeStudio=studio(scene,renderer,mobile)
-  const ground=new Ground(scene,mobile)
-  calibration(scene)
-  const setPath=guidePath(scene)
+  const palette=new PropPalette()
+  const lighting=studio(scene,renderer,mobile)
+  const ground=new Ground(scene,mobile,palette.dark)
+  const ruler=calibration(scene)
+  const path=guidePath(scene)
   const focus=target(scene)
   Object.assign(bodies,{
-    orange: makeBall(false), red:makeBall(true),
-    orangeStand:makeStand(), redStand:makeStand(),
-    blue:makeCup(false,mark), white:makeCup(true),
-    barrier:makeBarrier()
+    orange:makeBall(false,palette),red:makeBall(true,palette),
+    orangeStand:makeStand(palette.dark),redStand:makeStand(palette.dark),
+    blue:makeCup(false,palette,mark),white:makeCup(true,palette),
+    barrier:makeBarrier(palette)
   })
-  bodies.link0.add(basePlate())
+  bodies.link0.add(basePlate(palette.dark))
   const entries=Object.entries(bodies)
   for (const [id,body] of entries) {
     body.name=id
@@ -67,11 +67,26 @@ export async function createScene(canvas:HTMLCanvasElement):Promise<Stage> {
   }
   resize()
   let dirty=true
+  let active=false
+  function appearance(enabled:boolean) {
+    palette.setDark(enabled)
+    lighting.setDark(enabled)
+    ruler(enabled)
+    path.setDark(enabled)
+    focus.setDark(enabled)
+  }
+  appearance(dark)
 
   const stage:Stage={
     resize,
-    setPath,
+    setPath:path.setPath,
+    setDark(enabled) {
+      if(palette.dark.value===enabled) return
+      appearance(enabled)
+      if(active) stage.render()
+    },
     setFrame(frame) {
+      active=true
       for (const [id,body] of entries) {
         const pose=frame.bodies[id]
         body.visible=!!pose && (id!=='barrier'||pose.p[2]>-.12499)
@@ -81,7 +96,7 @@ export async function createScene(canvas:HTMLCanvasElement):Promise<Stage> {
           body.quaternion.set(x,y,z,w)
         }
       }
-      focus(frame)
+      focus.setFrame(frame)
       lens.setDual(!!frame.bodies.white)
       dirty=true
     },
@@ -109,7 +124,7 @@ export async function createScene(canvas:HTMLCanvasElement):Promise<Stage> {
           obj.material.dispose()
         }
       })
-      disposeStudio()
+      lighting.dispose()
       ground.dispose()
       renderer.dispose()
     },

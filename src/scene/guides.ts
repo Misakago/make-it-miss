@@ -21,8 +21,9 @@ export function guidePath(parent:T.Scene) {
   sheet.position.set(GEOMETRY.blue[0],0,.00035)
   c.setTransform(1000,0,0,-1000,512-1000*GEOMETRY.blue[0],512)
   c.lineCap=c.lineJoin='round'
-  c.strokeStyle=c.fillStyle='#174eda'
-  return (points:Vec2[])=>{
+  let current:Vec2[]=[]
+  function setPath(points:Vec2[]) {
+    current=points
     sheet.visible=!!points.length
     if (!points.length) return
     c.clearRect(-.1,-.54,1.1,1.08)
@@ -44,6 +45,13 @@ export function guidePath(parent:T.Scene) {
       c.fill()
     }
     texture.needsUpdate=true
+  }
+  return {
+    setPath,
+    setDark(dark:boolean) {
+      c.strokeStyle=c.fillStyle=dark?'#89baff':'#174eda'
+      setPath(current)
+    },
   }
 }
 
@@ -67,12 +75,18 @@ export function target(parent:T.Scene) {
   }
   texture.needsUpdate=true
   sheet.material.opacity=.94
-  return (frame:Frame)=>{
-    const xy=frame.decision?.aim
-    if (xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1])) {
-      sheet.position.set(xy[0],xy[1],GEOMETRY.rim+.0008)
+  return {
+    setDark(dark:boolean) {
+      sheet.material.color.setRGB(1,dark ? 1.73 : 1,1)
+      sheet.material.opacity=dark ? 1 : .94
+    },
+    setFrame(frame:Frame) {
+      const xy=frame.decision?.aim
+      if (xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1])) {
+        sheet.position.set(xy[0],xy[1],GEOMETRY.rim+.0008)
+      }
+      sheet.visible=!!xy && ['hover','release','flight'].includes(frame.phase)
     }
-    sheet.visible=!!xy && ['hover','release','flight'].includes(frame.phase)
   }
 }
 
@@ -109,4 +123,10 @@ export function calibration(parent:T.Scene) {
   ruler.rotation.z=-Math.PI/2
   ruler.position.set(.308,0,.00014)
   parent.add(ruler)
+  return (dark:boolean)=>{
+    // Keep one baked decal for both inks.
+    if(dark) material.color.setRGB(3.15,3.66,4.75)
+    else material.color.setRGB(1,1,1)
+    material.opacity=dark ? .42 : .49
+  }
 }

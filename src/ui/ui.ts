@@ -50,6 +50,20 @@ export const taskEl=el<HTMLElementTagNameMap['md-outlined-text-field']>('task')
 export const menuItem=(label:string,attr:string,selected=false)=>
   `<md-menu-item ${attr}><span slot="headline">${esc(label)}</span>${selected?icon('Check','end'):''}</md-menu-item>`
 
+export const dark=()=>document.documentElement.dataset.theme==='dark'
+export function appearanceUI(){
+  const selected=document.documentElement.dataset.appearance||'system'
+  const items=[['system','System','Auto'],['light','Light','Light'],['dark','Dark','Dark']] as const
+  const chosen=items.find(item=>item[0]===selected)??items[0]
+  const label=t('Appearance')+' · '+t(chosen[1])
+  const toggle=el('appearance')
+  toggle.setAttribute('aria-label',label)
+  toggle.title=label
+  toggle.innerHTML=icon(dark()?'Dark':'Light')
+  html('theme-menu',items.map(([key,title,glyph])=>
+    `<md-menu-item data-theme-choice="${key}" aria-current="${selected===key}">${icon(glyph,'start')}<span slot="headline">${t(title)}</span>${selected===key?icon('Check','end'):''}</md-menu-item>`).join(''))
+}
+
 export function initUI(){
   document.title='Make It Miss — '+t('A robot that learns in code')
   for(const node of document.querySelectorAll<HTMLElement>('[data-label],[data-tip],[data-glyph],[data-i]')){
@@ -59,6 +73,7 @@ export function initUI(){
     if(i||glyph)node.innerHTML=(glyph?icon(glyph as Glyph,i?'icon':undefined):'')+(i?esc(t(i)):'')
   }
   taskEl.placeholder=t('Describe a pick and drop task…')
+  appearanceUI()
   html('camera','<span id="camera-label">'+t('Perspective')+'</span>'+icon('ChevronDown','icon'))
   html('tracks',tracks())
   html('more-menu',[

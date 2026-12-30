@@ -10,7 +10,7 @@ A seven-joint arm picks up a ball. A cup slides across the table. If the gripper
 
 An LLM saw the failed trial, the original control program and a prompt with a physics hint. It wrote a patch that opened the gripper **250 ms earlier**. Same input, same arm, same moving cup. This time the ball landed **13.8 mm** from center at rim height and stayed in the cup.
 
-[Run the experiment](https://make-it-miss.togetherconsider.workers.dev/?challenge=clock&lang=en) → **Run trial** → **Test AI patch** → **Try the speed change** → **Test local repair**. Drag the camera, scrub both runs together or change the code yourself. Everything in that sequence runs on your device.
+[Run the experiment](https://make-it-miss.togetherconsider.workers.dev/?challenge=clock&lang=en) → **Run trial** → **Test AI patch** → **Try the speed change** → **Test local repair**. Drag the camera, scrub both runs together or change the code yourself. Everything in that sequence runs on your device. Use the sun or moon in the toolbar to choose a light studio, a dark studio or the system setting.
 
 ## Try to break it
 
@@ -81,7 +81,7 @@ The full sweep runs 720 episodes and writes the two comparison files to `.tmp/pa
 
 The deployed app is a static Cloudflare Workers site. It has no model endpoint, model binding, account system or analytics. The default flow uses saved code and a deterministic local task grammar. No API key is required.
 
-**Use my model** is optional. Enter an HTTPS Chat Completions base URL, model ID and restricted key from a provider you trust that supports browser requests. When you explicitly generate, the browser contacts that endpoint directly. A repair includes the previous program and failure trace. Provider charges can apply. The key stays in page memory until disconnect or reload. Only the language preference is stored locally. No arbitrary generated JavaScript is executed. This simulation should never be connected directly to hardware.
+**Use my model** is optional. Enter an HTTPS Chat Completions base URL, model ID and restricted key from a provider you trust that supports browser requests. When you explicitly generate, the browser contacts that endpoint directly. A repair includes the previous program and failure trace. Provider charges can apply. The key stays in page memory until disconnect or reload. Only the language and appearance preferences are stored locally. No arbitrary generated JavaScript is executed. This simulation should never be connected directly to hardware.
 
 ## Credits
 

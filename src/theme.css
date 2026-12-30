@@ -38,8 +38,7 @@
   --md-sys-color-scrim: #000000;
   --md-sys-color-shadow: #000000;
 }
-@media(prefers-color-scheme:dark){
-:root {
+:root[data-theme="dark"] {
   --md-sys-color-primary: #b9c3ff;
   --md-sys-color-on-primary: #00228b;
   --md-sys-color-primary-container: #0033c2;
@@ -77,7 +76,6 @@
   --md-sys-color-on-error-container: #ffdad6;
   --md-sys-color-scrim: #000000;
   --md-sys-color-shadow: #000000;
-}
 }
 @media(prefers-contrast:more){
 :root {
@@ -119,9 +117,7 @@
   --md-sys-color-scrim: #000000;
   --md-sys-color-shadow: #000000;
 }
-}
-@media(prefers-contrast:more) and (prefers-color-scheme:dark){
-:root {
+:root[data-theme="dark"] {
   --md-sys-color-primary: #efefff;
   --md-sys-color-on-primary: #000000;
   --md-sys-color-primary-container: #b4bfff;
