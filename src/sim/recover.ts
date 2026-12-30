@@ -1,9 +1,28 @@
 import type { Frame, Observation, Policy } from '../contract'
 import { compilePolicy, parsePolicy } from '../policy/program'
 
-type Repair = { policy:Policy; explanation:string }
+import { learnThrow, type Fit } from './learn'
+
+type Repair = { policy:Policy; explanation:string; fit?:Fit }
 const fall = (o:Observation) => Math.sqrt(2 * Math.max(0,o.ballZ-o.rim) / o.g)
 const mm = (d:number) => (1000*d).toFixed(1) + ' mm'
+const compact=(s:string)=>s.replace(/\s+/g,'')
+
+/** Only the built-in distance gate is eligible for a rewrite. User-defined
+ * guards, state variables, motion types and aiming rules must survive a miss. */
+function simpleDrop(p:Policy){
+  if(p.state||p.steps.some(s=>s.motion)||p.aim[0]!=='anchorX'||p.aim[1]!=='anchorY')return false
+  if(!['miss<=0.01','ready&&!blocked&&miss<=0.01'].includes(compact(p.release)))return false
+  const l=Object.fromEntries(Object.entries(p.let).map(([k,v])=>[k,compact(v)]))
+  if(l.miss!=='hypot(ballX-x,ballY-y)')return false
+  if(Object.keys(l).some(k=>!['flight','h','t','x','y','miss'].includes(k)))return false
+  if(l.x==='cupX'&&l.y==='cupY')return true
+  if(l.h&&!['max(0.0,ballZ-rim)','max(ballZ-rim,0)','max(0,ballZ-rim)'].includes(l.h))return false
+  if(l.flight&&l.flight!=='sqrt(2*max(0,ballZ-rim)/g)')return false
+  if(!/^delay\+(?:(?:[0-9.]+\*)?flight|sqrt\(2(?:\.0)?\*h\/g\))$/.test(l.t))return false
+  return /^cupX\+vx\*t(?:\+0\.5\*ax\*t\*t)?$/.test(l.x)&&
+    /^cupY\+vy\*t(?:\+0\.5\*ay\*t\*t)?$/.test(l.y)
+}
 
 /** Cheap offline rejection test, not the score. Use measurements already in
  * the failure log to estimate a different release. The proposed program
@@ -47,6 +66,12 @@ export function proposeRepair(previous:Policy, frames:Frame[]): Repair | null {
     }
   }
   if (reason!=='Missed cup' && reason!=='No release window') return null
+  if(old.steps[last.step]?.motion==='toss'){
+    const edit=learnThrow(old,log)
+    if(edit)return {...edit,explanation:'The browser estimated launch speed and cup travel from the miss, then compared six forecasts.'}
+    return null
+  }
+  if(!simpleDrop(old))return null
   const held = log.findLast(f=>f.observation?.ready)
   if (!held) return null
   const o = held.observation!

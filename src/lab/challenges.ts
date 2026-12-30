@@ -4,9 +4,11 @@ import { localPolicy,localSamples,parsePolicy } from '../policy'
 import learning from '../../experiments/learning.json'
 import type { Locale } from '../i18n'
 import {tossPolicy} from '../policy/toss'
+import {practicePolicy} from '../policy/practice'
 
 export const challenges={
   trick:['Trick shot','Lose the grip, clear a wall and throw across two moving lanes.'],
+  learn:['Teach the throw','Start with one miss. Learn a timing rule, then try it with two balls.'],
   gauntlet:['The gauntlet','Recover a slip. Clear the wall. Score twice in two moving cups.'],
   clock:['Beat the clock','Start with a miss. Test an AI-written change to the release rule.'],
   speed:['Speed change','The cup speeds up just before release. Try the local repair.'],
@@ -21,6 +23,7 @@ export const isChallenge=(id:unknown):id is Challenge=>typeof id==='string'&&Obj
 export function preset(id:Challenge,locale:Locale):Experiment{
   const scenario=id==='bend'?challenge(2008889042,'bend'):initialScenario()
   switch(id){
+    case 'learn':return {scenario:{...scenario,twin:true,track:'wave',speed:.65},policy:practicePolicy()}
     case 'trick':
     case 'gauntlet':{
       scenario.twin=true

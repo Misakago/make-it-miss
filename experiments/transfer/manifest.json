@@ -1,0 +1,2810 @@
+{
+  "namespace": "red-throw-transfer-v1/0cfe644218765506aaa9cb439bf372f1c600bb466acf1b9da9a744fb22f199f0/",
+  "node": "v22.24.0",
+  "sha256": {
+    "tools/transfer/run.ts": "0e13727be43821154479337ebb1fa16cd559685604e700648acf0a0113548cd9",
+    "tools/transfer/protocol.md": "7d91b3d85aea0c6ccf42c62d7f45548debc7c1823f08510a6d49218561899cd0",
+    "experiments/paired/manifest.json": "14b12bb3bb3efbe47d612ae04d08004a53a818a081adf58b85ab61ef9af73f2e",
+    "experiments/holdout/manifest.json": "0cfe644218765506aaa9cb439bf372f1c600bb466acf1b9da9a744fb22f199f0",
+    "experiments/learning.json": "53bf030f616d10bbae227135efefebc327c362b9db075f76bac2f0552fd59e42",
+    "package.json": "f63cdccdfbcc5f750dc81536123db9dfcadd4471f814e03b48b0038e18d82f0a",
+    "package-lock.json": "483169047e162536a37aa4ffad8d734cc310a378661b1ea538492343e8f2dfb3",
+    "tsconfig.json": "fdba68363c9c7156a7dc82e198aebb0e7b4cfd68c0c7db24b61fef386c43063b",
+    "public/physics/panda.xml": "1add0705986290c591cd2d1b967991c096910d0acc0db32932e376237b4dc19f",
+    "src/contract.ts": "556af9411f55b6596a5d3fe87f8a8a8a5c0d4f3b9eb68390de0cb126646ac60c",
+    "src/lab/challenges.ts": "834023ab7007b8689b9c47ebdedbec8400542308277998491002055dbf278f21",
+    "src/lab/experiment.ts": "71ceb8f30a7b31c93789ce3be8771e99ed7b6c649f6b51ab50043487a6a99e5e",
+    "src/lab/share.ts": "5c9f60ecb3c86ad4ab8d5a5cd5446487464ad65014ef8d4d5ae9eca05a136c90",
+    "src/lab/track.ts": "58a2be9ac69d64d6a76157561c2b1997f0b0a1ada9e7cb5e9c38ea63f3b8c424",
+    "src/sim/index.ts": "0888055aca071d2ee9c6d7e9164a584c2ede5e50bd79f1a2a9c1b7976ac14cce",
+    "src/sim/learn.ts": "a20fe1435b51cffa0fd27671e679881f3c69e7e97d551cbbf44ebd43d1d1415a",
+    "src/sim/plant.ts": "054152d65cd3ae4b0684df06da8a84a9aeba61142edcb0e9fcf1798573bcd366",
+    "src/sim/swing.ts": "86a1a2307febe4ae9d0228f1a05ebf50ef87d1d9fa3895c10550cf6829042ba2",
+    "src/policy/cases.ts": "4375d5615ce62b31050f288ff2b78ce47d8ccf427f0dae20604700c130e52cba",
+    "src/policy/display.ts": "16f70f11ca7a9ffcbcd232968f026650e0205803f0d9c2b46508efe9236bc5a5",
+    "src/policy/examples.ts": "599e00854e2e75b89efc70a0c1ba420165e7087da3e7ac42c0795dad1c3bd212",
+    "src/policy/expression.ts": "fdeea8b307dc75810a40812184004566d821e5c31427f9b6371df1b7af8af2c9",
+    "src/policy/index.ts": "9e645f5b1ae01175725566543280e32497e197a16f968d41a8f7e13ce1c59180",
+    "src/policy/local.ts": "0646cab1dc2744cc6b86a5edb080fd1f1b52cd3ccfdc8841b7dd943797abca63",
+    "src/policy/model.ts": "5b001229f089266980c560d2144c7c22fbd03bb0adada27840748eb37d30c5c5",
+    "src/policy/practice.ts": "ba3c2b44ecf99d5633c55849448d5398fe9e3921c416126dec60f3ec25258898",
+    "src/policy/program.ts": "6241be1a89c551bef985e7325021825f73df8ed09420e6c3eb5855f969a6f8fe",
+    "src/policy/prompts.ts": "3024fb848020684e367e24a7d9b20dfdc723a33498eeda53db534f8ef17753f1",
+    "src/policy/toss.ts": "0e4dec65866ad7e34fdd8df9d8d50809bf252ac87c898deb7066579ea4b2ddcf"
+  },
+  "runtime": {
+    "node_modules/@mujoco/mujoco/mujoco.js": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14",
+    "node_modules/@mujoco/mujoco/mujoco.wasm": "669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a"
+  },
+  "training": {
+    "scenario": {
+      "seed": 23897,
+      "track": "wave",
+      "speed": 0.65,
+      "phase": 0.78,
+      "direction": 1,
+      "center": [
+        0.46,
+        0
+      ],
+      "stands": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "events": [],
+      "twin": true
+    },
+    "policy": {
+      "steps": [
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.12",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.36 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    }
+  },
+  "hand": {
+    "steps": [
+      {
+        "ball": "red",
+        "cup": "white",
+        "motion": "toss"
+      }
+    ],
+    "height": 0.4,
+    "retries": 1,
+    "onBlocked": "reroute",
+    "let": {
+      "h": "max(0.0, ballZ - rim)",
+      "line": "swing ? max(0.20,anchorY) : anchorY",
+      "vz0": "1.21",
+      "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.353 - rim))) / g",
+      "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+      "w2": "(vy * vy - ay * (cupY - anchorY)) / (0.295 * 0.295)",
+      "drift": "w2 * t * t * t * (vy / 6 + ay * t / 24)",
+      "x": "cupX + vx * t + 0.5 * ax * t * t",
+      "y": "cupY + vy * t + 0.5 * ay * t * t - (swing ? drift : 0)",
+      "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+    },
+    "aim": [
+      "anchorX",
+      "line"
+    ],
+    "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+  },
+  "scenes": [
+    {
+      "id": "001",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 3048341027,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.336457,
+        "phase": 0.446768,
+        "center": [
+          0.46,
+          0.014771
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.003363,
+            -0.010873
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "002",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 2458903349,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.305768,
+        "phase": 0.731167,
+        "center": [
+          0.46,
+          0.014602
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001866,
+            -0.002406
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "003",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 2643179861,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.35374,
+        "phase": 1.538525,
+        "center": [
+          0.46,
+          0.023812
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007452,
+            0.009001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "004",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 3645273289,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.362312,
+        "phase": 1.579093,
+        "center": [
+          0.46,
+          -0.010165
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007806,
+            0.003141
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "005",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 1172247869,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.357004,
+        "phase": 2.325381,
+        "center": [
+          0.46,
+          -0.010924
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000528,
+            -0.008946
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "006",
+      "band": 0,
+      "sector": 5,
+      "scenario": {
+        "seed": 1549738494,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.33223,
+        "phase": 3.06526,
+        "center": [
+          0.46,
+          0.017482
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004961,
+            0.001954
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "007",
+      "band": 0,
+      "sector": 6,
+      "scenario": {
+        "seed": 3240211821,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.340077,
+        "phase": 3.497632,
+        "center": [
+          0.46,
+          0.005161
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.010544,
+            -0.00703
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "008",
+      "band": 0,
+      "sector": 7,
+      "scenario": {
+        "seed": 1680911013,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.319949,
+        "phase": 3.757993,
+        "center": [
+          0.46,
+          -0.00683
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001177,
+            -0.007411
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "009",
+      "band": 0,
+      "sector": 8,
+      "scenario": {
+        "seed": 2217029313,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.340556,
+        "phase": 4.640934,
+        "center": [
+          0.46,
+          -0.019993
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00614,
+            0.008736
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "010",
+      "band": 0,
+      "sector": 9,
+      "scenario": {
+        "seed": 1260935783,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.381691,
+        "phase": 5.181194,
+        "center": [
+          0.46,
+          0.010297
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.002744,
+            0.013065
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "011",
+      "band": 0,
+      "sector": 10,
+      "scenario": {
+        "seed": 1995682201,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.366714,
+        "phase": 5.356422,
+        "center": [
+          0.46,
+          -0.012361
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.002099,
+            0.010099
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "012",
+      "band": 0,
+      "sector": 11,
+      "scenario": {
+        "seed": 2897306100,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.379652,
+        "phase": 6.2595,
+        "center": [
+          0.46,
+          -0.020854
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004684,
+            0.005828
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "013",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 2665860253,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.3139,
+        "phase": 0.478541,
+        "center": [
+          0.46,
+          -0.017083
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00239,
+            -0.012537
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "014",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 3187141509,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.360662,
+        "phase": 0.652641,
+        "center": [
+          0.46,
+          0.001858
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000871,
+            0.014417
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "015",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 4010016508,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.366673,
+        "phase": 1.526541,
+        "center": [
+          0.46,
+          -0.023976
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.000428,
+            0.00207
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "016",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 3250894073,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.374805,
+        "phase": 2.039507,
+        "center": [
+          0.46,
+          0.00594
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001409,
+            0.005456
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "017",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 595197294,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.326515,
+        "phase": 2.140748,
+        "center": [
+          0.46,
+          -0.023381
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.005218,
+            -0.006889
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "018",
+      "band": 0,
+      "sector": 5,
+      "scenario": {
+        "seed": 60712662,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.304454,
+        "phase": 2.995443,
+        "center": [
+          0.46,
+          -0.012697
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.011428,
+            0.001103
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "019",
+      "band": 0,
+      "sector": 6,
+      "scenario": {
+        "seed": 2933512492,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.351169,
+        "phase": 3.43704,
+        "center": [
+          0.46,
+          -0.019633
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008584,
+            0.012752
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "020",
+      "band": 0,
+      "sector": 7,
+      "scenario": {
+        "seed": 3500397758,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.366808,
+        "phase": 3.908741,
+        "center": [
+          0.46,
+          0.018871
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006557,
+            0.013582
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "021",
+      "band": 0,
+      "sector": 8,
+      "scenario": {
+        "seed": 68050368,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.377898,
+        "phase": 4.255019,
+        "center": [
+          0.46,
+          -0.016498
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.011845,
+            0.011405
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "022",
+      "band": 0,
+      "sector": 9,
+      "scenario": {
+        "seed": 3533414356,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.343316,
+        "phase": 5.057151,
+        "center": [
+          0.46,
+          0.023583
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007753,
+            0.003704
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "023",
+      "band": 0,
+      "sector": 10,
+      "scenario": {
+        "seed": 3243963113,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.339073,
+        "phase": 5.632771,
+        "center": [
+          0.46,
+          0.012375
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.010097,
+            0.000666
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "024",
+      "band": 0,
+      "sector": 11,
+      "scenario": {
+        "seed": 731603202,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.301621,
+        "phase": 6.085557,
+        "center": [
+          0.46,
+          -0.007927
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007363,
+            -0.013566
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "025",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 3773027469,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.433483,
+        "phase": 0.01525,
+        "center": [
+          0.46,
+          0.023176
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.011953,
+            0.001494
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "026",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 2772367851,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.431645,
+        "phase": 0.645833,
+        "center": [
+          0.46,
+          0.002448
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00685,
+            0.005154
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "027",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 2494539758,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.390321,
+        "phase": 1.371265,
+        "center": [
+          0.46,
+          0.009107
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.011221,
+            0.012272
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "028",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 36461610,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.462564,
+        "phase": 2.028916,
+        "center": [
+          0.46,
+          -0.014516
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00581,
+            0.011128
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "029",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 4073658989,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.444955,
+        "phase": 2.396639,
+        "center": [
+          0.46,
+          -0.02292
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007536,
+            0.005164
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "030",
+      "band": 1,
+      "sector": 5,
+      "scenario": {
+        "seed": 1004666465,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.446083,
+        "phase": 2.979968,
+        "center": [
+          0.46,
+          0.017451
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001477,
+            -0.003065
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "031",
+      "band": 1,
+      "sector": 6,
+      "scenario": {
+        "seed": 1747173697,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.453492,
+        "phase": 3.382844,
+        "center": [
+          0.46,
+          -0.024506
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.000105,
+            0.00295
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "032",
+      "band": 1,
+      "sector": 7,
+      "scenario": {
+        "seed": 825695140,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.466699,
+        "phase": 3.752198,
+        "center": [
+          0.46,
+          -0.021527
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004145,
+            0.013857
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "033",
+      "band": 1,
+      "sector": 8,
+      "scenario": {
+        "seed": 2140886729,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.42991,
+        "phase": 4.503734,
+        "center": [
+          0.46,
+          0.008635
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004703,
+            0.005607
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "034",
+      "band": 1,
+      "sector": 9,
+      "scenario": {
+        "seed": 4000031014,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.402746,
+        "phase": 4.87648,
+        "center": [
+          0.46,
+          -0.012383
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008454,
+            -0.003926
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "035",
+      "band": 1,
+      "sector": 10,
+      "scenario": {
+        "seed": 94864326,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.423373,
+        "phase": 5.30442,
+        "center": [
+          0.46,
+          -0.011243
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006943,
+            0.013704
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "036",
+      "band": 1,
+      "sector": 11,
+      "scenario": {
+        "seed": 716378852,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.415747,
+        "phase": 5.833544,
+        "center": [
+          0.46,
+          -0.023419
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006822,
+            0.006425
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "037",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 1283559824,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.449806,
+        "phase": 0.448212,
+        "center": [
+          0.46,
+          -0.011681
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004966,
+            -0.008088
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "038",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 2912193965,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.425923,
+        "phase": 0.545868,
+        "center": [
+          0.46,
+          -0.017479
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004811,
+            -0.013349
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "039",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 2375746668,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.400672,
+        "phase": 1.289656,
+        "center": [
+          0.46,
+          0.007874
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006461,
+            0.014438
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "040",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 334100341,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.419716,
+        "phase": 2.010526,
+        "center": [
+          0.46,
+          -0.005723
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006304,
+            0.004279
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "041",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 2318000089,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.419454,
+        "phase": 2.137665,
+        "center": [
+          0.46,
+          -0.021488
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00048,
+            -0.002533
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "042",
+      "band": 1,
+      "sector": 5,
+      "scenario": {
+        "seed": 1267598807,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.442162,
+        "phase": 2.665832,
+        "center": [
+          0.46,
+          0.016427
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.010976,
+            0.001865
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "043",
+      "band": 1,
+      "sector": 6,
+      "scenario": {
+        "seed": 2932481894,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.451874,
+        "phase": 3.21307,
+        "center": [
+          0.46,
+          0.021188
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000805,
+            -0.004282
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "044",
+      "band": 1,
+      "sector": 7,
+      "scenario": {
+        "seed": 1830615593,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.466852,
+        "phase": 3.886413,
+        "center": [
+          0.46,
+          -0.00991
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.003172,
+            -0.014473
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "045",
+      "band": 1,
+      "sector": 8,
+      "scenario": {
+        "seed": 3996800474,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.394667,
+        "phase": 4.363996,
+        "center": [
+          0.46,
+          0.016465
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008529,
+            -0.006805
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "046",
+      "band": 1,
+      "sector": 9,
+      "scenario": {
+        "seed": 231321510,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.470637,
+        "phase": 5.219267,
+        "center": [
+          0.46,
+          0.018918
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008514,
+            -0.008261
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "047",
+      "band": 1,
+      "sector": 10,
+      "scenario": {
+        "seed": 3877320378,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.45158,
+        "phase": 5.512779,
+        "center": [
+          0.46,
+          -0.008442
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006667,
+            -0.012684
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "048",
+      "band": 1,
+      "sector": 11,
+      "scenario": {
+        "seed": 2290237904,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.404705,
+        "phase": 6.258318,
+        "center": [
+          0.46,
+          0.007936
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007133,
+            0.008382
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "049",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 1603920761,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.514404,
+        "phase": 0.463173,
+        "center": [
+          0.46,
+          0.006571
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009328,
+            0.006853
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "050",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1694742098,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.525512,
+        "phase": 0.719651,
+        "center": [
+          0.46,
+          -0.015135
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009075,
+            0.003634
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "051",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 1866040035,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.552581,
+        "phase": 1.421885,
+        "center": [
+          0.46,
+          -0.026902
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.003945,
+            0.001031
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "052",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 2909221766,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.558884,
+        "phase": 1.625043,
+        "center": [
+          0.46,
+          0.005062
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004707,
+            -0.008271
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "053",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1866500186,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.507328,
+        "phase": 2.59621,
+        "center": [
+          0.46,
+          0.01033
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001637,
+            -0.008503
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "054",
+      "band": 2,
+      "sector": 5,
+      "scenario": {
+        "seed": 3880429835,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.498249,
+        "phase": 3.078574,
+        "center": [
+          0.46,
+          -0.017303
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004075,
+            0.002474
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "055",
+      "band": 2,
+      "sector": 6,
+      "scenario": {
+        "seed": 3995196551,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.522281,
+        "phase": 3.460743,
+        "center": [
+          0.46,
+          -0.025133
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.000526,
+            -0.001154
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "056",
+      "band": 2,
+      "sector": 7,
+      "scenario": {
+        "seed": 3940938483,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.529557,
+        "phase": 4.173314,
+        "center": [
+          0.46,
+          0.008204
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001328,
+            -0.002386
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "057",
+      "band": 2,
+      "sector": 8,
+      "scenario": {
+        "seed": 1900240274,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.540141,
+        "phase": 4.477124,
+        "center": [
+          0.46,
+          -0.005253
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007854,
+            0.000454
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "058",
+      "band": 2,
+      "sector": 9,
+      "scenario": {
+        "seed": 693728425,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.496898,
+        "phase": 5.172945,
+        "center": [
+          0.46,
+          0.01954
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008938,
+            0.003676
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "059",
+      "band": 2,
+      "sector": 10,
+      "scenario": {
+        "seed": 934356073,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.559767,
+        "phase": 5.598187,
+        "center": [
+          0.46,
+          0.015067
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00542,
+            -0.004683
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "060",
+      "band": 2,
+      "sector": 11,
+      "scenario": {
+        "seed": 4281559281,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.559207,
+        "phase": 5.773103,
+        "center": [
+          0.46,
+          0.010375
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.000417,
+            -0.003473
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "061",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 400994651,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.557048,
+        "phase": 0.210318,
+        "center": [
+          0.46,
+          0.014829
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.003675,
+            -0.004261
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "062",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1087774561,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.484301,
+        "phase": 0.809264,
+        "center": [
+          0.46,
+          -0.007166
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.01167,
+            0.010618
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "063",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 1604882592,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.558104,
+        "phase": 1.471416,
+        "center": [
+          0.46,
+          0.024238
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009823,
+            -0.009236
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "064",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 121549396,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.487369,
+        "phase": 1.909474,
+        "center": [
+          0.46,
+          -0.02534
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00748,
+            0.009957
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "065",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1303061878,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.481535,
+        "phase": 2.144986,
+        "center": [
+          0.46,
+          -0.022187
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006997,
+            -0.0011
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "066",
+      "band": 2,
+      "sector": 5,
+      "scenario": {
+        "seed": 3644799258,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.549124,
+        "phase": 2.700327,
+        "center": [
+          0.46,
+          0.012114
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.0064,
+            -0.01062
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "067",
+      "band": 2,
+      "sector": 6,
+      "scenario": {
+        "seed": 4163991606,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.52373,
+        "phase": 3.618054,
+        "center": [
+          0.46,
+          -0.000075
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.010434,
+            0.011672
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "068",
+      "band": 2,
+      "sector": 7,
+      "scenario": {
+        "seed": 1506108204,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.528017,
+        "phase": 3.774915,
+        "center": [
+          0.46,
+          -0.005405
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006052,
+            -0.001287
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "069",
+      "band": 2,
+      "sector": 8,
+      "scenario": {
+        "seed": 1927227249,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.561165,
+        "phase": 4.580432,
+        "center": [
+          0.46,
+          0.015074
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007632,
+            -0.008819
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "070",
+      "band": 2,
+      "sector": 9,
+      "scenario": {
+        "seed": 3974121601,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.49436,
+        "phase": 4.903844,
+        "center": [
+          0.46,
+          -0.012845
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.004397,
+            0.014432
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "071",
+      "band": 2,
+      "sector": 10,
+      "scenario": {
+        "seed": 2984087790,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.528889,
+        "phase": 5.297895,
+        "center": [
+          0.46,
+          -0.009605
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008303,
+            0.007223
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "072",
+      "band": 2,
+      "sector": 11,
+      "scenario": {
+        "seed": 84387330,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.529382,
+        "phase": 6.021458,
+        "center": [
+          0.46,
+          0.012232
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006757,
+            -0.003459
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "073",
+      "band": 3,
+      "sector": 0,
+      "scenario": {
+        "seed": 687533345,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.571603,
+        "phase": 0.362503,
+        "center": [
+          0.46,
+          -0.007105
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000142,
+            -0.011679
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "074",
+      "band": 3,
+      "sector": 1,
+      "scenario": {
+        "seed": 3396949835,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.601581,
+        "phase": 0.994035,
+        "center": [
+          0.46,
+          0.015347
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009928,
+            -0.004334
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "075",
+      "band": 3,
+      "sector": 2,
+      "scenario": {
+        "seed": 1329864292,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.581887,
+        "phase": 1.546636,
+        "center": [
+          0.46,
+          0.011373
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001753,
+            -0.008617
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "076",
+      "band": 3,
+      "sector": 3,
+      "scenario": {
+        "seed": 679931840,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.617771,
+        "phase": 1.678215,
+        "center": [
+          0.46,
+          -0.011064
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.00728,
+            -0.005237
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "077",
+      "band": 3,
+      "sector": 4,
+      "scenario": {
+        "seed": 2486722831,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.64195,
+        "phase": 2.157301,
+        "center": [
+          0.46,
+          0.014585
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.003325,
+            -0.014256
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "078",
+      "band": 3,
+      "sector": 5,
+      "scenario": {
+        "seed": 3653545050,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.585428,
+        "phase": 2.661312,
+        "center": [
+          0.46,
+          0.001785
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001893,
+            0.006492
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "079",
+      "band": 3,
+      "sector": 6,
+      "scenario": {
+        "seed": 2835789202,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.630233,
+        "phase": 3.22205,
+        "center": [
+          0.46,
+          0.006667
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.005865,
+            -0.006551
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "080",
+      "band": 3,
+      "sector": 7,
+      "scenario": {
+        "seed": 392970129,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.638836,
+        "phase": 3.672794,
+        "center": [
+          0.46,
+          -0.009167
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.0037,
+            -0.003928
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "081",
+      "band": 3,
+      "sector": 8,
+      "scenario": {
+        "seed": 3453124124,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.59286,
+        "phase": 4.287149,
+        "center": [
+          0.46,
+          0.01388
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.007584,
+            -0.006244
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "082",
+      "band": 3,
+      "sector": 9,
+      "scenario": {
+        "seed": 2040731139,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.611023,
+        "phase": 4.859172,
+        "center": [
+          0.46,
+          0.006513
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009018,
+            -0.006661
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "083",
+      "band": 3,
+      "sector": 10,
+      "scenario": {
+        "seed": 2590079947,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.601003,
+        "phase": 5.390808,
+        "center": [
+          0.46,
+          -0.010892
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.002409,
+            0.00516
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "084",
+      "band": 3,
+      "sector": 11,
+      "scenario": {
+        "seed": 3784891712,
+        "twin": true,
+        "track": "wave",
+        "direction": -1,
+        "speed": 0.629783,
+        "phase": 6.194491,
+        "center": [
+          0.46,
+          -0.000308
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000462,
+            0.004006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "085",
+      "band": 3,
+      "sector": 0,
+      "scenario": {
+        "seed": 1813480000,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.575607,
+        "phase": 0.459324,
+        "center": [
+          0.46,
+          0.024205
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.010694,
+            0.000985
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "086",
+      "band": 3,
+      "sector": 1,
+      "scenario": {
+        "seed": 2726678268,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.593427,
+        "phase": 0.869404,
+        "center": [
+          0.46,
+          -0.006819
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.000388,
+            0.012038
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "087",
+      "band": 3,
+      "sector": 2,
+      "scenario": {
+        "seed": 3086234925,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.577891,
+        "phase": 1.457786,
+        "center": [
+          0.46,
+          -0.00548
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.002424,
+            -0.009798
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "088",
+      "band": 3,
+      "sector": 3,
+      "scenario": {
+        "seed": 2304295272,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.588584,
+        "phase": 1.764078,
+        "center": [
+          0.46,
+          -0.010725
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008609,
+            -0.008994
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "089",
+      "band": 3,
+      "sector": 4,
+      "scenario": {
+        "seed": 2336118520,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.604087,
+        "phase": 2.350239,
+        "center": [
+          0.46,
+          -0.026977
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.011895,
+            0.003826
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "090",
+      "band": 3,
+      "sector": 5,
+      "scenario": {
+        "seed": 3808342499,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.609972,
+        "phase": 2.697377,
+        "center": [
+          0.46,
+          0.001762
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.006917,
+            0.014483
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "091",
+      "band": 3,
+      "sector": 6,
+      "scenario": {
+        "seed": 3825328902,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.634681,
+        "phase": 3.62437,
+        "center": [
+          0.46,
+          0.014384
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008212,
+            -0.003342
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "092",
+      "band": 3,
+      "sector": 7,
+      "scenario": {
+        "seed": 1833724239,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.6129,
+        "phase": 4.187086,
+        "center": [
+          0.46,
+          -0.007704
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.001533,
+            0.004283
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "093",
+      "band": 3,
+      "sector": 8,
+      "scenario": {
+        "seed": 298867411,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.60238,
+        "phase": 4.309223,
+        "center": [
+          0.46,
+          0.018666
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009867,
+            -0.006974
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "094",
+      "band": 3,
+      "sector": 9,
+      "scenario": {
+        "seed": 3222128059,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.642388,
+        "phase": 4.827177,
+        "center": [
+          0.46,
+          -0.001491
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.000907,
+            0.008876
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "095",
+      "band": 3,
+      "sector": 10,
+      "scenario": {
+        "seed": 2503127954,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.642598,
+        "phase": 5.31438,
+        "center": [
+          0.46,
+          0.002018
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009684,
+            0.013847
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "096",
+      "band": 3,
+      "sector": 11,
+      "scenario": {
+        "seed": 2483608877,
+        "twin": true,
+        "track": "wave",
+        "direction": 1,
+        "speed": 0.622652,
+        "phase": 5.77064,
+        "center": [
+          0.46,
+          -0.026557
+        ],
+        "stands": [
+          [
+            0,
+            0
+          ],
+          [
+            0.009373,
+            0.013961
+          ]
+        ],
+        "events": []
+      }
+    }
+  ]
+}

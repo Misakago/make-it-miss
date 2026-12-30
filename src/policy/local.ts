@@ -75,7 +75,7 @@ const stationary = {
 }
 
 function unsupported(): never {
-  throw new PolicyError('Try “Orange to blue, then red to white.” Use each ball once and choose a moving blue or still white cup.')
+  throw new PolicyError('Try “Orange to blue, then red to white.” Choose one cup per ball and use each ball once.')
 }
 
 const digit: Record<string, number> = { 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }
@@ -196,6 +196,10 @@ function transfers(text: string): MissionStep[] {
 export function localPolicy(task: string,twin=false): Policy {
   if (typeof task !== 'string' || task.length > 600) unsupported()
   const text = numberWords(taskWords(task))
+  // Do not treat a partly understood constraint as a successful compilation.
+  if (/[+−-]\s*y\b|\by\s*(?:axis|direction|轴|軸|축)|\b(?:direction|consecutive|when moving|only when|only if|at exactly)\b|正向|负向|负方|正方|方向|连续|連續|続けて測|연속|방향/.test(text)) {
+    throw new PolicyError('For custom release conditions, edit the controller or use your own model.')
+  }
   if (/\b(?:three|four|[3-9]) balls\b|[三四五六七八九3-9](?:[个颗]|つの)球|(?:세|네|[3-9])\s*(?:개의\s*)?球/.test(text) ||
       /\b(?:apple|pen|spin|green|yellow|black|purple|pink|cube|stack|juggle|prompt|ignore|script|code|execute)\b|苹果|转笔|绿|黄|紫|黑|方块|魔方|堆叠|代码|指令|忽略/.test(text) ||
       /蘋果|轉筆|綠|緑|黒|黃|方塊|程式碼|りんご|リンゴ|ペン|ピンク|キューブ|積み|回転|[球杯]を回して|プロンプト|사과|펜|초록|녹색|노란|노랑|보라|분홍|검은|검정|큐브|회전|쌓아|프롬프트/.test(text) ||
@@ -204,6 +208,9 @@ export function localPolicy(task: string,twin=false): Policy {
   if (/\btoss\b|挥臂|揮臂|抛射|拋射|振って投げ|휘둘러/.test(text)) {
     const red=steps.find(s=>s.ball==='red'&&s.cup==='white')
     if (!red) throw new PolicyError('A toss requires the red ball and white cup.')
+    if (/\d\s*(?:mm\b|cm\b|m\b|centimet|millimet|metre|meter|米)|高度|height|높이|高さ/.test(text)) {
+      throw new PolicyError('A toss has a fixed swing. Remove the requested height or choose a drop.')
+    }
     red.motion='toss'
     return tossPolicy(steps,{height:height(text),retries:retries(text),onBlocked:obstruction(text)})
   }

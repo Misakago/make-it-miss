@@ -7,6 +7,7 @@ const origin=process.env.ORIGIN ?? 'http://127.0.0.1:38905'
 // [trial, tick, azimuth, elevation, camera target, vertical extent, lens FOV]
 const shots=[
   ['trick', 923, 16, 20, [0.41, 0.14, 0.23], 0.58, 23],
+  ['learn', 402, 162, 24, [0.39, 0.185, 0.237], 0.55, 25],
   ['gauntlet', 957, 66, 42, [0.33, 0, 0.13], 0.50, 25],
   ['clock', 337, 15, 27, [0.46, 0.064, 0.18], 0.453, 26],
   ['speed', 305, 39, 53, [0.46, -0.061, 0.068], 0.274, 36],
