@@ -6,7 +6,7 @@ import {preset} from '../../src/lab/challenges'
 import {evaluateRepair,Run} from '../../src/lab/experiment'
 import {learnThrow} from '../../src/sim/learn'
 import {proposeRepair} from '../../src/sim/recover'
-import {parsePolicy} from '../../src/policy/program'
+import {dualTransfer} from '../../src/lab/transfer'
 import {pack,unpack} from '../../src/lab/share'
 
 let sim:Simulation
@@ -75,12 +75,22 @@ test('the derived formula passes the local gate and runs unaltered on both movin
   assert.equal(scored.pairs.filter(pair=>pair.after.success).length,6)
   assert.ok(scored.pairs[0].before.error!>.12&&scored.pairs[0].after.error!<.006)
   const trick=preset('trick','en')
-  const policy=parsePolicy({...edit.policy,steps:trick.policy.steps})
+  const {policy,scenario}=dualTransfer(edit.policy)
+  assert.deepEqual(scenario,trick.scenario)
   assert.notDeepEqual(policy.let,trick.policy.let)
-  const next=unpack(pack({scenario:trick.scenario,policy}))
+  const next=unpack(pack({scenario,policy}))
   assert.deepEqual(next.policy.let,edit.policy.let)
   const frames:Frame[]=[]
   assert.ok(new Run(sim,next).finish(frames).success)
   assert.deepEqual(frames.flatMap(f=>f.events).filter(e=>e.type==='caught').map(e=>e.detail),['blue','white'])
   assert.equal(learnThrow(policy,frames),null)
+  // The launch programs differ, but quantization gives identical decisions
+  // and body poses on the particular input used by the one-take camera.
+  const reference:Frame[]=[]
+  new Run(sim,trick).finish(reference)
+  assert.equal(frames.length,reference.length)
+  for(const [i,f] of frames.entries()){
+    assert.deepEqual(f.bodies,reference[i].bodies)
+    assert.deepEqual(f.events,reference[i].events)
+  }
 })

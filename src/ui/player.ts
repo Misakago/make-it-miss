@@ -1,5 +1,5 @@
 import type { Frame,Policy } from '../contract'
-import type { Experiment, Evaluation, TestPair } from '../lab/experiment'
+import { comparedDrop, type Experiment, type Evaluation, type TestPair } from '../lab/experiment'
 import type { Intervention } from '../lab/track'
 import { addEvent, clamp, pathPoints } from '../lab/track'
 import type { FromLab, ToLab } from '../lab/protocol'
@@ -44,6 +44,7 @@ export class Player {
   private comparisonId=0
   private manual=false
   private autoRate=false
+  private slowUntil=Infinity
   private preview?:{ from:number; rate:number; autoplay:boolean }
   private throwTime?:number
   private reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -57,9 +58,12 @@ export class Player {
   spec!:Experiment
   error=false
   get result(){return this.frames.at(-1)?.result}
-  get current(){return this.frames[this.index]}
+  // In split view the shorter recording holds its real terminal pose while
+  // the longer one runs to completion. Never append frames to either replay.
+  private get lastIndex(){return Math.max(this.frames.length,this.before?.length??0)-1}
+  get current(){return this.frames[Math.min(this.index,this.frames.length-1)]}
   get comparing(){return !!this.before}
-  get finished(){return !!this.result && this.index===this.frames.length-1}
+  get finished(){return !!this.result && this.index===this.lastIndex}
   get hasStarted(){return this.frames.length>1 || this.playing}
 
   constructor(events:Listeners) {
@@ -150,10 +154,14 @@ export class Player {
       const ticks=Math.floor(this.due)
       if (ticks && !this.outstanding) {
         this.due-=ticks
-        if (this.index<this.frames.length-1 || !this.live) {
+        if (this.index<this.lastIndex || !this.live) {
           const prior=this.index
-          this.index=Math.min(this.frames.length-1,this.index+ticks)
+          this.index=Math.min(this.lastIndex,this.index+ticks)
           this.changes(prior)
+          if(this.autoRate && this.index>=this.slowUntil) {
+            this.clearRate()
+            if(!this.manual)this.camera('main',0)
+          }
           if (!this.live && this.finished) {
             this.reveal()
             this.pause()
@@ -203,23 +211,22 @@ export class Player {
         for(const [which,f] of [['before',prior],['after',frame]] as const){
           const label=el(which+'-label')
           const released=f.phase==='flight'||f.phase==='release'||f.phase==='settle'
-          const done=this.finished || !!f.result
-          const passed=which==='after'
-          const result=(passed?this.frames:this.before).at(-1)?.result
-          let message=t(passed?'After':'Before')
-          if(done && result){
+          const result=f.result
+          let message=t(which==='after'?'After':'Before')
+          if(result){
             message+=' · '+t(result.success?'Caught':'Missed')
           } else if(released) message+=' · '+t('Released')
           text(label.id,message)
-          label.classList.toggle('pass',done&&passed)
-          label.classList.toggle('fail',done&&!passed)
+          label.classList.toggle('pass',result?.success===true)
+          label.classList.toggle('fail',result?.success===false)
         }
       }
-      text('elapsed',frame.t.toFixed(2)+' s')
-      const max=this.result?this.frames.length-1:Math.max(this.frames.length-1,this.spec.policy.steps.length*420)
+      const clock=(this.before?.[this.index]?.t??frame.t).toFixed(2)+' s'
+      text('elapsed',clock)
+      const max=this.result?this.lastIndex:Math.max(this.lastIndex,this.spec.policy.steps.length*420)
       this.stepSlider.max=max
       this.stepSlider.value=this.index
-      this.stepSlider.valueLabel=frame.t.toFixed(2)+' s'
+      this.stepSlider.valueLabel=clock
       this.stepSlider.disabled=!this.result
       const labels:Record<string,string>={approach:'Approaching',grasp:'Gripping',lift:'Lifting',carry:'Moving',avoid:'Avoiding wall',hover:'Aiming',swing:'Swinging',release:'Releasing',flight:'In flight',settle:'Checking catch',success:'Caught',failure:frame.result?.reason||'Missed'}
       text('status',t(this.finished?labels[frame.phase]:this.playing?labels[frame.phase]||'Running':this.index===0?'':'Paused'))
@@ -283,16 +290,24 @@ export class Player {
     this.manual=view!=='main'
     this.view=view
     text('camera-label',t(views[view]))
-    const cup=this.spec?.policy.steps[this.current?.step??0]?.cup??'blue'
-    const focus=this.current?.bodies[cup]?.p
-    this.each(s=>s.setCamera(view,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms,focus))
+    const duration=this.reduced.matches?0:ms
+    const frameCamera=(stage:Stage|undefined,f?:Frame)=>{
+      const step=this.spec?.policy.steps[f?.step??0]
+      const cup=f?.bodies[step?.cup??'blue']?.p
+      const thrown=step?.motion==='toss'&&f?.result?f.bodies.red?.p:undefined
+      stage?.setCamera(view,duration,cup,thrown)
+    }
+    frameCamera(this.stage,this.current)
+    if(this.before)frameCamera(this.left,this.before[Math.min(this.index,this.before.length-1)])
+    this.redraw=true
   }
   private reveal(){
     this.clearRate()
     if (!this.result?.success||this.manual)return
-    if(this.comparing)this.camera('rim',740)
+    if(this.comparing){this.camera('rim',740);this.manual=false}
     else if(this.spec.scenario.twin && this.throwTime===undefined){
-      this.camera('top',630)
+      const solo=this.spec.policy.steps.length===1&&this.spec.policy.steps[0].motion==='toss'
+      this.camera(solo?'rim':'top',630)
       this.manual=false
     }
   }
@@ -305,13 +320,13 @@ export class Player {
   /** Show the verified drop at quarter speed. The full synchronized run remains on the timeline. */
   drop(){
     if(!this.result)return
-    const release=this.frames.findLastIndex(frame=>frame.events.some(e=>e.type==='release'))
-    const previous=this.before?.findLastIndex(frame=>frame.events.some(e=>e.type==='release'))??-1
-    const first=previous>0?Math.min(previous,release):release
-    this.index=Math.max(0,(first>0?first:this.frames.length-1)-42)
-    this.camera(this.spec.policy.steps.at(-1)?.motion?'main':'close',0)
+    const pair=comparedDrop(this.before,this.frames)
+    this.index=pair.start
+    this.camera(this.spec.policy.steps[pair.step]?.motion?'main':'close',0)
     this.manual=false
     this.autoRate=true
+    // Return to normal speed for later transfers or an unproductive wait.
+    this.slowUntil=Math.max(pair.prior.index,pair.next.index)+110
     this.speed=.25
     this.setRateLabel()
     this.play()
@@ -321,7 +336,9 @@ export class Player {
     const id=++this.comparisonId
     const before=document.createElement('div')
     before.className='view';before.id='reference-view'
-    before.innerHTML='<canvas aria-label="Previous trial"></canvas><span id="before-label" class="compare-label">Before</span>'
+    before.innerHTML='<canvas></canvas><span id="before-label" class="compare-label"></span>'
+    before.querySelector('canvas')!.setAttribute('aria-label',t('Before'))
+    before.querySelector('span')!.textContent=t('Before')
     this.primaryView.before(before)
     show('after-label')
     el('arena').classList.add('split')
@@ -339,6 +356,7 @@ export class Player {
     this.left?.dispose()
     this.clearRate()
     this.before=this.left=undefined
+    this.index=Math.min(this.index,Math.max(0,this.lastIndex))
     el('reference-view')?.remove();show('after-label',false)
     el('arena').classList.remove('split')
     if(active)this.resize()
@@ -411,17 +429,17 @@ export class Player {
     if (!this.ready||this.evaluation) return
     if(this.finished) {
       this.index=0
-      if(this.comparing){this.camera('close',0);this.manual=false}
-      else if(this.view==='top'&&!this.manual)this.camera('main',0)
+      if(this.comparing){this.camera(this.spec.policy.steps.some(s=>s.motion)?'main':'close',0);this.manual=false}
+      else if((this.view==='top'||this.view==='rim')&&!this.manual)this.camera('main',0)
     }
     this.playing=true
     this.transport();this.events.state()
   }
   seek(index:number){
     this.playing=false
-    if(this.view==='top'&&!this.manual&&index<this.frames.length-1)this.camera('main',0)
-    if(this.comparing&&this.view==='rim'&&index<this.frames.length-1){this.camera('close',0);this.manual=false}
-    this.index=clamp(index,0,Math.max(0,this.frames.length-1))
+    if(this.comparing&&this.view==='rim'&&index<this.lastIndex){this.camera(this.spec.policy.steps.some(s=>s.motion)?'main':'close',0);this.manual=false}
+    if((this.view==='top'||this.view==='rim')&&!this.manual&&index<this.frames.length-1)this.camera('main',0)
+    this.index=clamp(index,0,Math.max(0,this.lastIndex))
     this.transport();this.events.state()
   }
   rate(){

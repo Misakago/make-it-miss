@@ -125,8 +125,8 @@ h3{font-size:1rem;font-weight:570;line-height:1.5rem;letter-spacing:-.015em}
 #loader{top:47%;padding:12px 20px;display:flex;align-items:center;gap:12px;background:var(--surface);color:var(--muted)}
 .compare-label{font-size:.875rem;background:var(--surface);color:var(--ink);white-space:nowrap;padding:7px 14px;bottom:14%}
 
-.ok,.pass{background:var(--green-bg)!important;color:var(--green)!important}
-.bad,.fail{background:var(--rust-bg)!important;color:var(--rust)!important}
+.tag.ok,.pass{background:var(--green-bg)!important;color:var(--green)!important}
+.tag.bad,.fail{background:var(--rust-bg)!important;color:var(--rust)!important}
 .win{color:var(--green)}
 .loss{color:var(--rust)}
 .player{height:var(--bottom);padding:0 calc(var(--pad) - 10px);gap:0;background:var(--surface)}
@@ -180,9 +180,18 @@ h3{font-size:1rem;font-weight:570;line-height:1.5rem;letter-spacing:-.015em}
 .tag{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:5px 9px;background:var(--low);font-size:.8125rem;color:var(--muted);font-weight:550;white-space:nowrap}
 .support{margin:8px 0 12px}
 .code-head{margin-right:-11px}
-.patch-summary{background:var(--mid);padding:14px 16px;border-radius:16px;margin:16px 0 8px}
-.patch-summary p{margin-top:6px;color:inherit}
+.patch-summary{padding:2px 0 14px;margin:20px 0 0;border-bottom:1px solid var(--line)}
+.patch-summary.ok h3 .symbol{color:var(--green)}
+.patch-summary.bad h3 .symbol{color:var(--rust)}
+.patch-summary p{margin-top:6px}
+.patch-summary p:first-of-type{color:var(--ink)}
 .patch-summary .symbol{width:21px;height:21px}
+.fit-report{font-size:.875rem;margin-top:2px}
+.fit-report summary{color:var(--primary);cursor:pointer;min-height:44px;line-height:1.45;padding:12px 0 10px;font-weight:600}
+.fit-report summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.fit-report table{margin:6px 0 2px}
+.fit-report tr[data-chosen]{color:var(--primary);font-weight:650}
+.fit-report td:last-child{font-family:var(--mono);font-size:.8125rem}
 pre{color:var(--ink);background:var(--low);padding:14px;border-radius:16px;font-size:.8125rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 pre .del{background:var(--rust-bg);color:var(--rust)}
 pre .ins{background:var(--green-bg);color:var(--green)}

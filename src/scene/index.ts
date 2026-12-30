@@ -13,7 +13,7 @@ export interface Stage {
   dispose():void
   setPath(points:Vec2[],twin?:boolean):void
   setDark(enabled:boolean):void
-  setCamera(name:View,durationMs?:number,cup?:Vec3):void
+  setCamera(name:View,durationMs?:number,cup?:Vec3,thrown?:Vec3):void
   lesson(time:number,cup:Vec3,ball:Vec3):void
   setShot(eye:Vec3,target:Vec3,fov?:number):void
   screenToTable(clientX:number,clientY:number):Vec2|null
@@ -23,8 +23,11 @@ export interface Stage {
   readonly moving:boolean
 }
 
+let markImage:Promise<HTMLImageElement>|undefined
+
 export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<Stage> {
-  const [bodies,logo]=await Promise.all([loadPanda(),new T.ImageLoader().loadAsync('/mark.svg')])
+  markImage??=new T.ImageLoader().loadAsync('/mark.svg').catch(error=>{markImage=undefined;throw error})
+  const [bodies,logo]=await Promise.all([loadPanda(),markImage])
   // SVGs with only a viewBox have no fixed WebGL upload size.
   const stamp=document.createElement('canvas')
   stamp.width=stamp.height=256
@@ -112,7 +115,7 @@ export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<S
       }
       renderer.render(scene,lens.camera)
     },
-    setCamera:(view,duration,cup)=>lens.set(view,duration,cup),
+    setCamera:(view,duration,cup,thrown)=>lens.set(view,duration,cup,thrown),
     lesson:(time,cup,ball)=>lens.lesson(time,cup,ball),
     setShot:(eye,point,fov)=>lens.shot(eye,point,fov),
     orbit:(dx,dy)=>lens.orbit(dx,dy),

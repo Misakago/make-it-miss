@@ -39,6 +39,16 @@ async function visit(mobile) {
   page.on('pageerror', error => issues.push(error.name + ' during the lesson'))
   const find = selector => page.locator(selector)
   const choose = selector => mobile ? find(selector).tap() : find(selector).click()
+  // Material exposes menu items while still animating. The preference changes
+  // before the old popover is gone. Observe the app's opened/closed events
+  // through the trigger so the next click cannot race the previous transition.
+  async function preference(trigger, item) {
+    await choose(trigger)
+    await find(trigger).getByRole('button', { expanded: true }).waitFor()
+    await choose(item)
+    await find(trigger).getByRole('button', { expanded: false }).waitFor()
+    await find(item).waitFor({ state: 'hidden' })
+  }
   const text = selector => find(selector).textContent()
   const time = () => text('#elapsed')
   const elapsed = seconds => find('#elapsed').filter({ hasText: seconds + ' s' }).waitFor()
@@ -113,16 +123,13 @@ async function visit(mobile) {
       return t > 1.25 && t < 2.65
     })
     const scrubbed = await time()
-    await choose('#languages')
-    await choose('[data-language="zh-CN"]')
+    await preference('#languages', '#locale-menu [data-language="zh-CN"]')
     await chapter(1, '球离手后反向')
     assert.equal(await text('#lesson-title'), '试着让它投偏')
-    await choose('#appearance')
-    await choose('[data-theme-choice="light"]')
+    await preference('#appearance', '#theme-menu [data-theme-choice="light"]')
     await find('html[data-theme="light"][lang="zh-CN"]').waitFor()
     assert.equal(await time(), scrubbed, 'Preference changes should preserve the paused frame')
-    await choose('#languages')
-    await choose('[data-language="en"]')
+    await preference('#languages', '#locale-menu [data-language="en"]')
     await chapter(1, 'Reverse midair')
 
     if (!mobile) {

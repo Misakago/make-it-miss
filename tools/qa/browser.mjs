@@ -128,7 +128,7 @@ try {
     await shown('#rate', '0.25×')
     await $('#arena.split #reference-view canvas').waitFor()
     await shown('#program h2', name)
-    await shown('#program .patch-summary.ok', 'Patch accepted')
+    await shown('#program .patch-summary.ok', 'Repaired this miss')
     const rows = await $('#program tbody tr').evaluateAll(rows => rows.map(row =>
       Array.from(row.cells, cell => cell.textContent.trim())))
     assert.equal(rows.length, 6)

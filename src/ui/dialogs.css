@@ -144,7 +144,7 @@ md-dialog#dialog.provider-dialog {width:596px}
 }
 #dialog .list-btn {min-height:48px;width:100%;display:flex;justify-content:space-between;align-items:center}
 
-/* Guide and paired evaluation */
+/* Guide and published results */
 #dialog article .lede {font-size:1.1875rem;line-height:1.48;font-weight:500;letter-spacing:-.016em;color:var(--d-ink);text-wrap:balance}
 #dialog .steps {counter-reset:step;list-style:none;margin:24px 0}
 #dialog .steps li {position:relative;padding-inline-start:44px;counter-increment:step}
@@ -189,8 +189,35 @@ md-dialog#dialog.provider-dialog {width:596px}
   text-underline-offset:3px;
 }
 #dialog .more svg {width:18px;height:18px;flex:none}
-#dialog .report h3 {margin-top:20px}
-#dialog .bars {display:grid;gap:12px;margin:24px 0;padding:0;color:var(--d-ink)}
+#dialog :is(.report,.guide) details {border-bottom:1px solid var(--d-line)}
+#dialog .guide details:first-of-type {border-top:1px solid var(--d-line)}
+#dialog :is(.report,.guide) details[open] {padding-bottom:12px}
+#dialog :is(.report,.guide) summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  cursor:pointer;
+  min-height:50px;
+  padding:12px 0;
+  list-style:none;
+  font:560 1rem/1.4 var(--font);
+  color:var(--d-ink);
+  letter-spacing:-.01em;
+}
+#dialog :is(.report,.guide) summary::-webkit-details-marker {display:none}
+#dialog :is(.report,.guide) summary svg {flex:none;width:22px;height:22px;color:var(--d-accent)}
+#dialog :is(.report,.guide) details[open] summary svg {transform:rotate(180deg)}
+#dialog .report summary {display:grid;grid-template-columns:1fr auto 22px;min-height:58px;font-size:1.0625rem}
+#dialog .report summary b {font:560 .9375rem/1.42 var(--font);font-variant-numeric:tabular-nums;color:var(--d-accent)}
+#dialog .report details[open] summary {padding-bottom:9px}
+#dialog .report details p {font-size:.9375rem;line-height:1.5}
+#dialog .report .report-actions {display:flex;justify-content:space-between;align-items:center;gap:0 8px;flex-wrap:wrap}
+#dialog :is(.report-actions,.guide details) md-text-button {margin-top:8px}
+@media (hover:hover) {
+  #dialog :is(.report,.guide) summary:hover {color:var(--d-accent)}
+}
+#dialog .bars {display:grid;gap:12px;margin:20px 0;padding:0;color:var(--d-ink)}
 #dialog .bars>div {display:grid;align-items:center;grid-template-columns:minmax(0,30%) 1fr 7ch;gap:12px;font-size:.875rem}
 #dialog .bars b {font-weight:550}
 #dialog .bars strong {font:500 .8125rem var(--mono);text-align:end;white-space:nowrap}
@@ -198,12 +225,13 @@ md-dialog#dialog.provider-dialog {width:596px}
 #dialog .bars i {display:block;background:var(--d-muted);height:100%;border-radius:inherit}
 #dialog .bars>div:last-child {color:var(--d-accent)}
 #dialog .bars>div:last-child i {background:currentColor}
-#dialog .report table {width:100%;font-size:.875rem;line-height:1.35;border-collapse:collapse}
+#dialog .report table {margin-top:12px;width:100%;font-size:.875rem;line-height:1.35;border-collapse:collapse}
 #dialog .report :is(th,td) {padding:10px 4px;border-bottom:1px solid var(--d-line);text-align:end;vertical-align:middle}
 #dialog .report th {font-weight:550}
 #dialog .report tr>:first-child {text-align:start;padding-inline-start:0}
-#dialog .report tr>:last-child {color:var(--d-accent);padding-inline-end:0;font-weight:600}
-#dialog .report td {font-variant-numeric:tabular-nums;color:var(--d-ink)}
+#dialog .report tr>:last-child {padding-inline-end:0}
+#dialog .report td {font-variant-numeric:tabular-nums;color:var(--d-ink);white-space:nowrap}
+#dialog .report .single tr>:last-child {color:var(--d-accent);font-weight:600}
 #dialog .report .footnote {font-size:.875rem;margin-top:12px}
 
 /* The drawing and its keyboard equivalent share one set of points. */
@@ -241,7 +269,9 @@ md-dialog#dialog.provider-dialog {width:596px}
   md-dialog#dialog:is(.reading,.drawing,.provider-dialog,:has(.editor-code)) .dialog-head {padding-top:max(10px,env(safe-area-inset-top))}
   md-dialog#dialog:is(.reading,.drawing,.provider-dialog,:has(.editor-code)) .dialog-footer {padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #dialog .editor-code {height:46dvh}
-  #dialog .guide pre {margin-inline-start:-44px}
+  #dialog .report summary {grid-template-columns:1fr 22px;row-gap:2px}
+  #dialog .report summary b {grid-row:2;font-size:.875rem}
+  #dialog .report summary svg {grid-row:1/3;grid-column:2}
   #dialog .report :is(th,td) {padding-inline:2px}
   #dialog .bars>div {grid-template-columns:minmax(0,34%) 1fr 7ch;gap:8px}
 }

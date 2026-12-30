@@ -1,4 +1,6 @@
 import type {Frame, Policy} from '../contract'
+import {isPractice} from '../policy/practice'
+import type {Fit} from '../sim/learn'
 import type {Experiment, Evaluation} from '../lab/experiment'
 import { t } from '../i18n'
 import { policyDiff, policySource } from '../policy'
@@ -9,7 +11,7 @@ import {timing,sensorPanel,sensors} from './timing'
 
 export type Origin='Starter'|'AI patch'|'On device'|'Local patch'|'Your model'|'Edited'|'Shared'
 export interface Trial { spec:Experiment; frames:Frame[]; title:string; origin:Origin; no:number }
-export interface Patch { previous:Trial; candidate:Policy; explanation:string; eval:Evaluation; origin:Origin }
+export interface Patch { previous:Trial; candidate:Policy; explanation:string; eval:Evaluation; origin:Origin; fit?:Fit }
 
 const action=(name:string,label:string,symbol?:Glyph)=>
   `<md-text-button data-action="${name}">${symbol?icon(symbol,'icon'):''}${t(label)}</md-text-button>`
@@ -24,6 +26,20 @@ const explanation:Record<Origin,string>={
   Edited:'You changed this controller in the JSON editor.',
 }
 
+function fitDetail(f:Fit){
+  const winner=f.forecasts[f.chosen]
+  const errors=t('Forecast error fell from {a} to {b} mm on {n} windows of the same run.',{
+    a:f.forecasts[0].rmseMm.toFixed(1),b:winner.rmseMm.toFixed(1),n:f.windows})
+  return `<p>${esc(errors)}</p>
+    <details class="fit-report"><summary>${t('How the rule was chosen')}</summary>
+      <p>${esc(t('The first {n} readings used for the fit gave a travel amplitude of {a} mm. Vertical launch speed was {v} m/s.',
+        {n:f.observations,a:(f.amplitude*1000).toFixed(1),v:f.launchVz.toFixed(3)}))}</p>
+      <p>${t('Later measurements test each forecast. An extra term must improve RMS error by more than 1 mm.')}</p>
+      <table><thead><tr><th>${t('Forecast')}</th><th>${t('RMS error')}</th></tr></thead>
+        <tbody>${f.forecasts.map((r,i)=>`<tr${i===f.chosen?' data-chosen':''}><td>${i===0?t('Before'):t('Order {n}',{n:r.order})}${i===f.chosen?' · '+t('Selected'):''}</td><td>${r.rmseMm.toFixed(2)} mm</td></tr>`).join('')}</tbody>
+      </table></details>`
+}
+
 export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:boolean,player:Player) {
   const diff=useDiff&&patch
   const display=diff?policyDiff(patch.previous.spec.policy,patch.candidate):policySource(p)
@@ -33,8 +49,10 @@ export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:bo
     <p class="support">${t(p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>
     ${patch?.eval.accepted?timing(patch.previous.frames,player.frames):sensorPanel()}
     ${patch?`<div class="patch-summary ${patch.eval.accepted?'ok':'bad'}">
-      <h3>${icon(patch.eval.accepted?'CircleCheck':'CircleX')} ${t(patch.eval.accepted?'Patch accepted':'Patch rejected')}</h3>
+      <h3>${icon(patch.eval.accepted?'CircleCheck':'CircleX')} ${t(patch.eval.accepted?'Repaired this miss':'Patch rejected')}</h3>
+      ${patch.eval.accepted?`<p>${esc(t('Caught in {n} of 6 tests. No earlier catch was lost.',{n:patch.eval.pairs.filter(p=>p.after.success).length}))}</p>`:''}
       <p>${esc(t(patch.explanation))}</p>
+      ${patch.fit?fitDetail(patch.fit):''}
     </div>`:''}
     <div class="space code-head">
       <span class="mono">${t(diff?'Changes':'Program')} · ${bytes} B</span>
@@ -91,7 +109,8 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
     const line=result.error!=null?
       t(caught?'Held for 0.5 s. The ball crossed the rim {mm} from center.':'The ball crossed the rim {mm} from center.',{mm:mm(result.error)}):
       t(caught?'Held in the cup for 0.5 s.':result.reason)
-    const detail=caught?'':t(model?'Ask your model to repair the miss.':
+    const detail=caught?(patch?.fit&&patch.eval.accepted?t('Keep the new rule and try it with both balls.'):''):t(model?'Ask your model to repair the miss.':
+      isPractice(spec.policy)&&result.reason==='Missed cup'?'Use this flight to predict when the cup will arrive.':
       origin==='Starter'&&result.reason==='Missed cup'?'Test the saved AI patch on this miss and five more scenes.':
       'Try a local rule change against six scenarios.')
     html('insight',`<div class="space"><h3 class="result-title ${caught?'win':'loss'}">${icon(caught?'CircleCheck':'CircleX')} ${t(caught?'Caught':'Missed')}</h3><span class="mono">${time(player.frames.at(-1)!.t)}</span></div>
@@ -104,6 +123,10 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
     return tip('Can it handle a speed change?','At 2.82 s the cup speeds up from 0.50 to 0.55 m/s. Watch when the fingers open.')
   }
   if(result)return tip('Replay','Scrub the timeline to inspect the drop.',action('code','View controller','CodeXml'))
+  if(isPractice(spec.policy))return tip('Teach the throw',
+    'Start with an estimate. If the ball misses, use the flight to revise the program.',action('code','View controller','CodeXml'))
+  if(origin==='Local patch'&&spec.policy.steps.length===2&&spec.policy.steps.some(s=>s.motion==='toss'))return tip('Same rule, two balls',
+    'The program from the last throw now has to handle a slip, a wall and a reversal.',action('code','View controller','CodeXml'))
   if(spec.policy.steps.some(s=>s.motion==='toss'))return tip('Trick shot',
     'The arm swings the red ball toward the white cup. Reverse the cups after release to make it miss.',action('code','View controller','CodeXml'))
   if(player.hasStarted)return tip(player.playing?'Try to throw it off':'Trial paused',

@@ -97,7 +97,7 @@ export class Lens {
     this.dual=next
     if(this.view==='main') this.set('main',0)
   }
-  set(view:View,duration=560,cup?:Vec3) {
+  set(view:View,duration=560,cup?:Vec3,thrown?:Vec3) {
     this.view=view
     this.fixed=false
     this.camera.fov=29
@@ -105,6 +105,18 @@ export class Lens {
     this.final=view==='main' && this.dual ? dualViews[this.dual] : views[view]
     if(view==='top' && this.dual==='moving')this.final={az:77,el:73,target:[.446,0,.115],extent:.99}
     if(view==='rim' && cup) this.final={...views.rim,target:[cup[0],cup[1]*.83,.09]}
+    // After follow-through the wrist sits over the white cup from the default
+    // angle. Look down the lane instead. For a miss, show the resting ball too.
+    if(thrown&&cup){
+      if(view==='top')this.final={az:-5,el:68,target:[.343,-.049,.085],extent:.95}
+      if(view==='rim'){
+        const dx=thrown[0]-cup[0],dy=thrown[1]-cup[1]
+        const gap=Math.hypot(dx,dy)
+        const weight=Math.min(.5,.24/Math.max(.01,gap))
+        this.final={az:4,el:gap>.24?82:57,target:[cup[0]+dx*weight,cup[1]+dy*weight-.018,.08],
+          extent:clamp(.4+gap*.72,.44,.91)}
+      }
+    }
     this.duration=duration
     this.start=performance.now()
     this.tick()

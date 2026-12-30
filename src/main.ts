@@ -5,6 +5,8 @@ import { challenge, initialScenario, type Scenario, type Track } from './lab/tra
 import { requestPolicy, type Provider } from './lab/provider'
 import { pack,unpack } from './lab/share'
 import { proposeRepair } from './sim/recover'
+import { isPractice } from './policy/practice'
+import { dualTransfer } from './lab/transfer'
 import { localPolicy, localSamples, parsePolicy } from './policy'
 import { Player } from './ui/player'
 import { el,button,esc,html,text,icon,toast,show,tab,tabIds,views,initUI,taskEl,menuItem,type ViewName,type Tab } from './ui/ui'
@@ -18,7 +20,7 @@ import {gallery} from './ui/challenges'
 import {appearanceUI,dark} from './ui/ui'
 import {Lesson} from './ui/lesson'
 
-type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'
+type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'|'learn'|'transfer'
 const starter=parsePolicy(learning.request.previous)
 const saved=parsePolicy(learning.repair.policy)
 const task=taskEl
@@ -156,14 +158,16 @@ function changeTrack(track:Track,sketch?:number[]) {
 }
 function randomize(){
   const seed=crypto.getRandomValues(new Uint32Array(1))[0]
-  resetScene(challenge(seed))
+  const scene=challenge(seed)
+  if(current.scenario.twin)scene.twin=true
+  resetScene(scene)
   announce('New positions and motion')
 }
 function presetOrigin(id:Challenge):Origin{
-  return id==='clock'?'Starter':['duet','trick','gauntlet'].includes(id)?'On device':'AI patch'
+  return id==='clock'?'Starter':['duet','trick','gauntlet','learn'].includes(id)?'On device':'AI patch'
 }
 function presetName(id:Challenge){
-  if(id==='gauntlet'||id==='trick')return describe(preset(id,lang()).policy)
+  if(id==='gauntlet'||id==='trick'||id==='learn')return describe(preset(id,lang()).policy)
   return localSamples(lang())[id==='duet'?5:0]
 }
 function startPreset(id:Challenge){
@@ -175,6 +179,19 @@ function startPreset(id:Challenge){
   setTab('setup')
   mobileFocus()
   announce(id==='speed'?'Cup speeds up at 2.82 s':challenges[id][0])
+}
+/** Take the actual learned expressions into a different mission. The preset
+ * supplies the scene and task list only. Do not substitute its controller. */
+function transfer(){
+  if(!patch?.fit||!patch.eval.accepted)return
+  const trial=dualTransfer(current.policy)
+  player.speed=1
+  text('rate','1×')
+  select(trial,'Local patch',describe(trial.policy),true)
+  player.camera('main',0)
+  setTab('setup')
+  mobileFocus()
+  announce('Same rule, two balls')
 }
 function wallRaised(){
   const event=current.scenario.events.findLast(e=>e.kind==='barrier'&&e.tick<=player.index)
@@ -217,7 +234,7 @@ function renderUI() {
   const locked=!!busy||!player.ready
   el('rate').setAttribute('aria-label',t('Playback speed')+' '+el('rate').textContent)
   task.disabled=locked||active
-  speed.disabled=locked||player.comparing||!!player.result&&player.playing||(!s.twin&&!current.policy.steps.some(v=>v.cup==='blue'))
+  speed.disabled=locked||player.comparing||active&&s.track==='still'||!!player.result&&player.playing||(!s.twin&&!current.policy.steps.some(v=>v.cup==='blue'))
   updateInputs()
   text('source-text',t(own?'Key · this tab':edited()?'Local commands':origin==='AI patch'?'Saved AI patch':origin==='Starter'||origin==='On device'?'On device · No key needed':origin))
   button('reverse').innerHTML=icon('ArrowLeftRight','icon')+t(s.twin?'Reverse cups':'Reverse cup')
@@ -228,23 +245,24 @@ function renderUI() {
     b.setAttribute('aria-pressed',String((s.track==='still'?'line':s.track)===b.dataset.track))
   }
   for(const name of ['examples','shuffle']) button(name).disabled=locked||active
-  for(const name of ['reverse','barrier']) button(name).disabled=locked||player.comparing||!!player.result||(name==='reverse'&&speed.disabled)
+  for(const name of ['reverse','barrier']) button(name).disabled=locked||player.comparing||!!player.result||(name==='reverse'&&(speed.disabled||s.track==='still'))
   for(const name of ['rewind','transport','share']) button(name).disabled=locked
   button('reset').disabled=locked
   html('history-tab', icon('History','icon')+t('Trials')+(no?' <span class="count">'+no+'</span>':''))
   updatePanel()
-  const next=origin==='AI patch'&&patch?.eval.accepted?'trap':'again'
+  const next=origin==='AI patch'&&patch?.eval.accepted?'trap':patch?.fit&&patch.eval.accepted?'transfer':
+    origin==='On device'&&current.policy.steps.some(v=>v.motion==='toss')&&s.twin&&!own?'learn':'again'
   action=abort?'cancel':busy?'busy':player.playing?'pause':active?'resume':edited()?'compile':
     player.result?(player.result.success?next:'repair'):own&&origin!=='Your model'?'compile':'run'
   if (player.result && !player.finished && !player.playing && !busy && !edited()) action='replay'
   if (player.error) action='reset'
   const titles:Record<Command,string>={
     run:'Run trial',compile:own?'Generate & run':'Build & run',pause:'Pause',resume:'Resume',reset:'Reload',
-    repair:own?'Repair with my model':origin==='Starter'&&player.result?.reason==='Missed cup'?'Test AI patch':'Test local repair',
-    trap:'Try the speed change',
+    repair:own?'Repair with my model':isPractice(current.policy)&&player.result?.reason==='Missed cup'?'Learn from this miss':player.result?.reason==='Blocked path'?'Test a detour':origin==='Starter'&&player.result?.reason==='Missed cup'?'Test AI patch':'Test local repair',
+    trap:'Try the speed change',learn:'Teach the throw',transfer:'Try with two balls',
     busy:'Testing patch',cancel:'Cancel request',again:'New challenge',replay:'Resume replay'
   }
-  const symbols={run:'Play',compile:own?'Sparkles':'Play',repair:'WandSparkles',pause:'Pause',resume:'Play',replay:'Play',again:'Shuffle',trap:'ArrowRight',busy:'LoaderCircle',cancel:'X',reset:'RefreshCw'} as const
+  const symbols={run:'Play',compile:own?'CodeXml':'Play',repair:'ChartNoAxesCombined',learn:'ArrowRight',transfer:'ArrowRight',pause:'Pause',resume:'Play',replay:'Play',again:'Shuffle',trap:'ArrowRight',busy:'LoaderCircle',cancel:'X',reset:'RefreshCw'} as const
   mainButton.disabled=(!player.ready&&!player.error)||action==='busy'
   mainButton.innerHTML=icon(symbols[action],'icon')+t(titles[action])
   text('notice',t(notice))
@@ -275,7 +293,7 @@ async function compile() {
 async function repair() {
   const previous:Trial={spec:structuredClone(current),origin,title,frames:player.frames,no}
   if(!player.result||player.result.success||previous.frames.length<2) return
-  let candidate:Policy, explanation:string, candidateOrigin:Origin
+  let candidate:Policy, explanation:string, candidateOrigin:Origin, fit:Patch['fit']
   player.pause()
   notice=''
   if(own){
@@ -292,7 +310,7 @@ async function repair() {
       renderUI()
       return
     }
-    candidate=local.policy;explanation=local.explanation;candidateOrigin='Local patch'
+    candidate=local.policy;explanation=local.explanation;fit=local.fit;candidateOrigin='Local patch'
   }
   progress=0
   busy='Checking 1 of 6'
@@ -301,7 +319,7 @@ async function repair() {
     progress++
     updatePanel()
   })
-  patch={previous,candidate,origin:candidateOrigin,explanation,eval:evaluation}
+  patch={previous,candidate,origin:candidateOrigin,explanation,fit,eval:evaluation}
   useDiff=true
   if (!evaluation.accepted) {
     busy=''
@@ -353,6 +371,8 @@ async function primary(){
     case 'repair':await repair();break
     case 'again':gallery();break
     case 'trap':startPreset('speed');break
+    case 'learn':startPreset('learn');break
+    case 'transfer':transfer();break
     case 'reset':location.reload();break
     case 'cancel':abort?.abort();break
   }

@@ -1,11 +1,19 @@
 import * as T from 'three'
 
-/** Load rigid link-local geometry. Metadata and packing live in tools/scene/build.mjs. */
+// Keep the CPU-side bytes for the second camera even after a loss of network.
+// Each renderer owns its materials, transforms and disposable GPU objects.
+let source:Promise<ArrayBuffer>|undefined
 export async function loadPanda() {
+  source??=fetchGeometry().catch(error=>{source=undefined;throw error})
+  return decodePanda(await source)
+}
+
+/** Load rigid link-local geometry. Metadata and packing live in tools/scene/build.mjs. */
+async function fetchGeometry(){
   const response = await fetch('/models/panda.bin')
   if (!response.ok || !response.body) throw Error('Panda model unavailable')
   const packed = response.body.pipeThrough(new DecompressionStream('gzip'))
-  return decodePanda(await new Response(packed).arrayBuffer())
+  return new Response(packed).arrayBuffer()
 }
 
 export function decodePanda(bytes:ArrayBuffer) {

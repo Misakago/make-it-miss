@@ -166,43 +166,95 @@ export function providers(current:Provider|undefined,onChoice:(v?:Provider)=>voi
 export function guide(){
   const patch=policyDiff(parsePolicy(learning.request.previous),parsePolicy(learning.repair.policy))
   modal(t('How it learns'),`<article class="guide">
-    <p class="lede">${t('The ball takes about a quarter of a second to fall. By then, the cup has moved.')}</p>
+    <p class="lede">${t('When should the arm start its swing?')}</p>
     <ol class="steps">
-      <li><h3>${t('Make it miss')}</h3><p>${t('The starter opens the gripper when the cup passes underneath. Run a trial and watch the replay in slow motion. Try changing the path, reversing the cup or raising a wall.')}</p></li>
-      <li><h3>${t('Turn a miss into a test')}</h3><p>${t('During development, we sent the recorded miss to Qwen3.8-27B. It wrote this patch to predict where the cup will be when the ball reaches the rim.')}</p>
-        ${diffBlock(patch)}
-      </li>
-      <li><h3>${t('Run both controllers')}</h3><p>${t('Your browser runs both programs with identical inputs. A patch must fix the miss and keep every previous success across five more tests. Then try a new layout.')}</p></li>
-      <li><h3>${t('Give it another problem')}</h3><p>${t('Local commands support five languages. Choose between two balls and two cups, set the drop height or add obstacles. Local rules can adjust timing after a miss. Connect your own model to generate new code with AI.')}</p></li>
+      <li><h3>${t('Teach the throw')}</h3><p>${t('On the first throw, the red ball passes 122.4 mm from the white cup’s center at rim height.')}</p></li>
+      <li><h3>${t('Learn from this miss')}</h3><p>${t('With no model connected, your browser estimates launch speed and cup travel, then compares six forecasts of cup position.')}</p></li>
+      <li><h3>${t('Try with two balls')}</h3><p>${t('The rule must fix this miss and keep every prior catch in five more tests. Then try it with a slip, a wall and a reversal.')}</p></li>
     </ol>
-    <p>${t('MuJoCo simulates positions, velocities and contacts. The controller runs at 100 Hz without calling a model. It cannot see the future path, so abrupt reversals can still cause a miss.')}</p>
+    <details>
+      <summary>${t('What can the robot see?')}${icon('ChevronDown')}</summary>
+      <p>${t('The controller reads simulated motion 100 times a second. It cannot see the future path. Once the swing starts, a sudden reversal can put the cup out of reach.')}</p>
+    </details>
+    <details>
+      <summary>${t('Where does the AI patch come in?')}${icon('ChevronDown')}</summary>
+      <p>${t('For the vertical drop, we gave Qwen3.8-27B a miss and asked it to predict cup motion during the fall. You can replay its saved patch.')}</p>
+      ${diffBlock(patch)}
+      <md-text-button data-preset="clock" trailing-icon>${t('Run the experiment')} ${icon('ArrowRight','icon')}</md-text-button>
+    </details>
     <a class="more" href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener">${t('Inspired by Jiayi Weng’s Heuristic Learning')} ${icon('ArrowUpRight')}</a>
     <div class="dialog-footer">
       <md-text-button data-action="results">${t('See results')}</md-text-button>
-      <md-filled-button data-action="demo" trailing-icon>${t('Run the experiment')} ${icon('ArrowRight','icon')}</md-filled-button>
+      <md-filled-button data-preset="learn" trailing-icon>${t('Teach the throw')} ${icon('ArrowRight','icon')}</md-filled-button>
     </div>
   </article>`,'reading')
 }
 
 export function results(){
+  // Copy only the published aggregates into the UI. Raw trials stay in the repository.
+  // experiments/transfer/trial/summary.json → primary.stats (catches, mean rim distance in mm)
+  const throws=[
+    ['Original rule',86,32.600],
+    ['Fitted rule',96,8.722],
+    ['Handwritten',96,8.272],
+  ] as const
+  // experiments/holdout/summary.json → primary and groups.stress (both balls retained)
+  const both=[
+    ['Fixed time',3,0],
+    ['Constant velocity',53,10],
+    ['Constant acceleration',74,5],
+    ['Trick shot',89,5],
+  ] as const
+  // experiments/paired/results.json → summary (single drops)
   const totals=[['Fixed time',34],['Current cup',30],['AI patch',233]] as const
   const rows=[['Straight',5,4,48],['Wave',7,5,48],['Arc',7,9,41],['Wall',9,7,48],['Reverse',6,5,48]] as const
-  modal(t('240 paired trials'),`<article class="report">
-    <p class="lede">${t('The starter caught 30 balls. The AI-patched controller caught 233.')}</p>
-    <p>${t('We froze the code before testing 240 new scenarios. Each row covers 48 starts. All three controllers received the same motion and external inputs.')}</p>
-    <div class="bars">${totals.map(([label,n])=>`<div><b>${t(label)}</b><span aria-hidden="true"><i style="width:${n/240*100}%"></i></span><strong>${n}/240</strong></div>`).join('')}</div>
-    <table aria-label="${t('Successes out of 48 starts per scene')}">
-      <thead><tr>${['Scene','Fixed','Current','Patched'].map(key=>`<th scope="col">${t(key)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([scene,a,b,c])=>`<tr><th scope="row">${t(scene)}${scene==='Reverse'?'¹':''}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody>
-    </table>
-    <p class="footnote">¹ ${t('Reversals were scheduled at random and could happen after release or after the trial ended. All three programs shared the same arm, gripper and safety checks.')}</p>
-    <h3>${t('Where did it fail?')}</h3>
-    <p>${t('All seven misses were on the arc. A narrow release threshold can leave the arm waiting for an alignment that never comes.')}</p>
-    <p>${t('These results apply to one simulated timing task. They do not establish a general advantage over learned policies. A neural network trained faster in our separate small prediction test.')}</p>
-    <a class="more" href="${repo}/tree/main/experiments" target="_blank" rel="noopener">${t('Raw results & reproduction')} ${icon('ArrowUpRight')}</a>
+  const source=(path:string)=>`<a class="more" href="${repo}/blob/main/${path}" target="_blank" rel="noopener">${t('Raw results & reproduction')} ${icon('ArrowUpRight')}</a>`
+  const header=(...labels:string[])=>`<thead><tr>${labels.map(key=>`<th scope="col">${t(key)}</th>`).join('')}</tr></thead>`
+  modal(t('Results'),`<article class="report">
+    <details open>
+      <summary><span>${t('Throw timing')}</span><b>${throws[0][1]}/96 → ${throws[1][1]}/96</b>${icon('ChevronDown')}</summary>
+      <p>${t('We fitted one rule to a single miss and tested it on 96 new throws. All ten extra catches came in the fastest speed range.')}</p>
+      <table aria-label="${t('Throw timing')}">
+        ${header('Program','Catches','Mean offset')}
+        <tbody>${throws.map(([label,n,offset])=>`<tr><th scope="row">${t(label)}</th><td>${n}/96</td><td>${offset.toFixed(3)} mm</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="footnote">${t('At rim height, we measured horizontal distance from the cup center, including misses. The handwritten rule tied on catches and landed slightly closer.')}</p>
+      <p class="footnote">${t('The swing and six candidate formulas were supplied. The target followed the same sinusoidal motion on a straight rail, with no sudden reversals.')}</p>
+      ${source('tools/transfer/README.md')}
+    </details>
+    <details>
+      <summary><span>${t('Two moving cups')}</span><b>${t('Main test')} ${both[3][1]}/96 · ${t('Stress replays')} ${both[3][2]}/24</b>${icon('ChevronDown')}</summary>
+      <p>${t('Both balls had to stay in their cups for the final 0.5 s. The trick shot uses the saved AI rule for the drop and a handwritten rule for the throw.')}</p>
+      <table aria-label="${t('Two moving cups')}">
+        ${header('Program','Main test','Stress replays')}
+        <tbody>${both.map(([label,main,stress])=>`<tr><th scope="row">${t(label)}</th><td>${main}/96</td><td>${stress}/24</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="footnote">${t('In 96 new scenes, the trick shot missed six drop windows and one throw. Of 24 reversal requests, 18 came before the swing decision, three after it and three in runs with no swing.')}</p>
+      <p class="footnote">${t('Stress replays reused 24 starts. We targeted the trick shot’s timing. Motion changed after its decision in 23 runs. One had no swing. Other programs faced the same schedule at different stages.')}</p>
+      <div class="report-actions">
+        ${source('tools/holdout/README.md')}
+        <md-text-button data-preset="trick" trailing-icon>${t('Trick shot')} ${icon('ArrowRight','icon')}</md-text-button>
+      </div>
+    </details>
+    <details>
+      <summary><span>${t('Vertical drop')}</span><b>${totals[1][1]}/240 → ${totals[2][1]}/240</b>${icon('ChevronDown')}</summary>
+      <p>${t('We tested three rules on the same 240 scenes, 48 per row. The starter opens above the cup. The saved AI patch predicts where the cup will be at arrival.')}</p>
+      <div class="bars">${totals.map(([label,n])=>`<div><b>${t(label)}</b><span aria-hidden="true"><i style="width:${n/240*100}%"></i></span><strong>${n}/240</strong></div>`).join('')}</div>
+      <table class="single" aria-label="${t('Successes out of 48 starts per scene')}">
+        ${header('Scene','Fixed','Current','Patched')}
+        <tbody>${rows.map(([scene,a,b,c])=>`<tr><th scope="row">${t(scene)}${scene==='Reverse'?'¹':''}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="footnote">¹ ${t('Reversals were scheduled at random and could happen after release or after the trial ended. All three programs shared the same arm, gripper and safety checks.')}</p>
+      <p class="footnote">${t('All seven misses were on the arc. A narrow release threshold can leave the arm waiting for an alignment that never comes.')}</p>
+      <div class="report-actions">
+        ${source('docs/experiment.md')}
+        <md-text-button data-action="failure" trailing-icon>${t('Try a failed case')} ${icon('ArrowRight','icon')}</md-text-button>
+      </div>
+    </details>
+    <p class="footnote">${t('These tests cover specific tasks in MuJoCo. They do not establish an advantage over trained policies or performance on real robots.')}</p>
     <div class="dialog-footer">
       <md-text-button data-action="guide">${t('How it works')}</md-text-button>
-      <md-filled-button data-action="failure" trailing-icon>${t('Try a failed case')} ${icon('ArrowRight','icon')}</md-filled-button>
+      <md-filled-button data-preset="learn" trailing-icon>${t('Teach the throw')} ${icon('ArrowRight','icon')}</md-filled-button>
     </div>
   </article>`,'reading')
 }
