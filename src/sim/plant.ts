@@ -35,11 +35,18 @@ function ring(n: number, inner: number, outer: number, z: number, height: number
   }).join('\n')
 }
 
-function buildXML(panda: string) {
+function buildXML(panda: string, twin:boolean) {
   // A compound open cup: a floor and separate convex wall segments, never
   // a single convex hull across the mouth. The tray drive is independent.
   const cup = `<geom type="cylinder" size="${G.cupRadius} .004" pos="0 0 .004" contype="2" conaffinity="1"/>
       ${ring(28, G.clearance + G.ballRadius, G.cupRadius, 0, G.rim)}`
+  const white = twin
+    ? `<body name="white" pos="${G.white[0]} 0 0">
+      <inertial pos="0 0 .06" mass="10" diaginertia=".1 .1 .1"/>
+      <joint type="slide" axis="0 1 0" name="whiteY"/>
+      ${cup}
+    </body>`
+    : `<body name="white" mocap="true" pos="${G.white.join(' ')} 0">${cup}</body>`
   const [bx,by,bz] = G.barrierSize
   const station = `
     <geom name="table" type="plane" size="0 0 .05" contype="2" conaffinity="1"/>
@@ -49,7 +56,7 @@ function buildXML(panda: string) {
       <joint type="slide" axis="0 1 0" name="driveY"/>
       ${cup}
     </body>
-    <body name="white" mocap="true" pos="${G.white.join(' ')} 0">${cup}</body>
+    ${white}
     <body name="barrier" gravcomp="1" pos="${G.barrier.join(' ')} ${-bz/2}">
       <joint type="slide" axis="0 0 1" name="slide" range="0 ${bz}"/>
       <inertial mass=".1" pos="0 0 0" diaginertia=".00062 .00053 .00011"/>
@@ -76,7 +83,7 @@ function buildXML(panda: string) {
 async function load() {
   if (typeof location === 'undefined') {
     const fs = await import(/* @vite-ignore */ 'node:fs/promises')
-    return { mj: await loadMujoco(), xml: buildXML(await fs.readFile('public/physics/panda.xml','utf8')) }
+    return { mj: await loadMujoco(), xml: await fs.readFile('public/physics/panda.xml','utf8') }
   }
   const [wasm, response] = await Promise.all([
     import('@mujoco/mujoco/mujoco.wasm?url'), fetch(new URL('/physics/panda.xml',location.origin))
@@ -85,7 +92,7 @@ async function load() {
   const [mj, panda] = await Promise.all([
     loadMujoco({ locateFile: () => new URL(wasm.default,location.origin).href }), response.text(),
   ])
-  return { mj, xml: buildXML(panda) }
+  return { mj, xml:panda }
 }
 let library: ReturnType<typeof load> | undefined
 
@@ -93,13 +100,18 @@ const vec = (a: Float64Array, i: number): Vec3 => [a[i],a[i+1],a[i+2]]
 const names = ['link0','link1','link2','link3','link4','link5','link6','link7',
   'hand','left_finger','right_finger','blue','white','barrier','orange','red','orangeStand','redStand']
 
+type World = { twin:boolean; m:MjModel; d:MjData }
+
 export class Plant {
   static async create() {
     const { mj, xml } = await (library ??= load())
-    return new Plant(mj, mj.MjModel.from_xml_string(xml))
+    return new Plant(mj, xml)
   }
 
-  readonly d: MjData
+  private readonly worlds = new Map<boolean,World>()
+  private world!:World
+  get m() { return this.world.m }
+  get d() { return this.world.d }
   readonly ids: Record<string,number> = {}
   private readonly v: Record<string,number> = {}
   private readonly q: Record<string,number> = {}
@@ -110,8 +122,22 @@ export class Plant {
   private slideTarget = 0
   private push?: { axis:number; remaining:number }
 
-  private constructor(readonly mj: MainModule, readonly m: MjModel) {
-    this.d = new mj.MjData(m)
+  private constructor(readonly mj: MainModule, private readonly xml:string) {
+    this.selectWorld(false)
+  }
+
+  // Keep the original number of degrees of freedom for single-drive runs.
+  // Compile the second rail lazily and reset every state on a mode change.
+  private selectWorld(twin:boolean) {
+    if (this.world?.twin === twin) return
+    let world = this.worlds.get(twin)
+    if (!world) {
+      const m = this.mj.MjModel.from_xml_string(buildXML(this.xml,twin))
+      world = {twin,m,d:new this.mj.MjData(m)}
+      this.worlds.set(twin,world)
+    }
+    this.world = world
+    const {m} = world
     for (const name of names) {
       const body = m.body(name)
       this.ids[name] = body.id
@@ -126,11 +152,15 @@ export class Plant {
   }
 
   dispose() {
-    this.d.delete()
-    this.m.delete()
+    for (const {m,d} of this.worlds.values()) {
+      d.delete()
+      m.delete()
+    }
+    this.worlds.clear()
   }
 
   reset(config: SimConfig, start: Vec3) {
+    this.selectWorld(!!config.twin)
     const {mj,m,d} = this
     mj.mj_resetData(m,d)
     this.push = undefined
@@ -143,7 +173,9 @@ export class Plant {
     this.hidden.clear()
     // Park unused equipment outside the table at reset. Render filtering
     // alone would leave invisible colliders in the way of a missed throw.
-    if (!config.steps.some(s => s.cup === 'white')) {
+    if (this.world.twin) {
+      d.qpos[this.q.white] = -this.cup[1]
+    } else if (!config.steps.some(s => s.cup === 'white')) {
       this.hidden.add('white')
       d.mocap_pos[this.mocap.white] = 3
     }
@@ -172,6 +204,9 @@ export class Plant {
   get blue(): Vec2 {
     const q = this.q.blue
     return [this.d.qpos[q],this.d.qpos[q+1]]
+  }
+  get white(): Vec2 {
+    return this.world.twin ? [G.white[0],this.d.qpos[this.q.white]] : G.white
   }
 
   /** One force pulse at the ball's center of mass per world reset.
@@ -222,6 +257,7 @@ export class Plant {
       ctrl[7] = closed ? 0 : 255
       qvel[vp] = dx
       qvel[vp+1] = dy
+      if (this.world.twin) qvel[this.v.white] = -dy
       this.slideTarget = clamp(this.slideTarget + (raise ? .9 : -.9)*dt, 0, G.barrierSize[2])
       ctrl[8] = this.slideTarget
       mj.mj_step(m,d)
@@ -230,6 +266,7 @@ export class Plant {
       // recoil so both controllers see the same prescribed path at every tick.
       qpos[qp] = j===substeps-1 ? cup[0] : this.cup[0] + (t+dt)*dx
       qpos[qp+1] = j===substeps-1 ? cup[1] : this.cup[1] + (t+dt)*dy
+      if (this.world.twin) qpos[this.q.white] = -qpos[qp+1]
       sample?.(t + dt)
     }
     this.previous = target

@@ -1,22 +1,43 @@
 // Shared navigation and track names live in lab.ts. Provider validation uses physics.ts.
 export const dialogs:Record<string, [string,string,string,string]> = {
   'Use your own model':['使用自己的模型','使用自己的模型','自分のモデルを使う','내 모델 사용'],
-  'The lab works without a key. To write a new controller or repair a miss with AI, connect a provider that supports Chat Completions.':[
-    '无需密钥即可使用实验室。若要让 AI 编写控制程序或修复投球失误，请连接支持 Chat Completions 的服务。',
-    '無需金鑰即可使用實驗室。若要讓 AI 撰寫控制程式或修正投球失誤，請連線至支援 Chat Completions 的服務。',
-    'キーがなくても実験できます。AI で制御プログラムを作成したり、失敗をもとに修正したりするには、Chat Completions 対応のサービスに接続してください。',
-    '키 없이도 실험할 수 있습니다. AI로 제어 프로그램을 작성하거나 실패한 시도를 바탕으로 수정하려면 Chat Completions를 지원하는 서비스에 연결하세요.',
+  'All presets, paths and local repairs work without a key.':[
+    '所有预设任务、运动轨迹和本地修复都无需密钥。',
+    '所有預設任務、移動路徑和本機修正都不需要金鑰。',
+    'すべてのプリセットと経路、端末内での修正はキーなしで使えます。',
+    '모든 기본 과제와 경로, 기기 내 수정 기능은 키 없이 사용할 수 있어요.',
   ],
+  'Try a custom release rule':['试试自定义松爪条件','試試自訂鬆爪條件','ボールを放す条件を指定する','공을 놓을 조건 지정하기'],
+  'Drop the orange ball into the blue cup only when the cup moves in the +Y direction.':[
+    '把橙球投进蓝杯，只有当蓝杯沿 Y 轴正方向移动时才松爪。',
+    '把橘色球放進藍杯，只有藍杯沿著 Y 軸正向移動時才能鬆開夾爪。',
+    '青いカップが Y 軸の正方向に動いているときだけ、オレンジのボールをカップに落として。',
+    '파란 컵이 Y축의 양의 방향으로 움직일 때만 주황색 공을 컵에 떨어뜨려 줘.',
+  ],
+  'Drop the red ball into the blue cup only if two consecutive cup speed readings differ by less than 0.02 m/s.':[
+    '把红球投进蓝杯，只有连续两次测得的杯速相差不到 0.02 米/秒时才松爪。',
+    '把紅球放進藍杯，只有連續兩次量到的杯速相差不到每秒 0.02 公尺時才鬆開夾爪。',
+    '青いカップの速さを続けて測り、前回との差が 0.02 m/s 未満のときだけ赤いボールをカップに落として。',
+    '파란 컵의 속력을 연속으로 두 번 측정해서 차이가 0.02 m/s 미만일 때만 빨간 공을 컵에 떨어뜨려 줘.',
+  ],
+  'Choose a draft or write your own. A model can time the available moves and revise its program from a failed run. Each repair faces six local tests.':[
+    '可选用上面的草稿，也可自己写任务。模型能为已有动作设定时机，还能根据失败记录修改程序。每次修复都要在本地验证六个场景。',
+    '可以選用上面的草稿，也可以自己寫任務。模型能設定現有動作的執行時機，並依失敗紀錄修改程式。每次修正都要在本機驗證六個情境。',
+    '例を選ぶか、自分でタスクを入力できます。モデルは用意された動作のタイミングを決め、失敗の記録をもとにプログラムを修正できます。修正案は端末上で 6 通りの条件で検証します。',
+    '예시를 선택하거나 직접 과제를 작성하세요. 모델은 지원하는 동작의 시점을 정하고 실패 기록을 바탕으로 프로그램을 수정할 수 있어요. 수정안은 기기에서 여섯 가지 상황으로 검증해요.',
+  ],
+  'Chat Completions provider':['兼容 Chat Completions 的服务','支援 Chat Completions 的服務','Chat Completions 対応サービス','Chat Completions 지원 서비스'],
+  'Use this draft':['使用这份草稿','使用這份草稿','この例を使う','이 예시 사용'],
   'API base URL':['API 基础地址','API 基底網址','API ベース URL','API 기본 URL'],
   'Model ID':['模型 ID','模型 ID','モデル ID','모델 ID'],
   'Model name from your provider':['服务商提供的模型名称','服務商提供的模型名稱','サービスで指定されたモデル名','서비스에서 제공하는 모델 이름'],
   'API key':['API 密钥','API 金鑰','API キー','API 키'],
   'Temporary or restricted key':['临时或权限受限的密钥','臨時或權限受限的金鑰','一時キーまたは権限を制限したキー','임시 키 또는 권한이 제한된 키'],
-  'This tab keeps your key until you disconnect or reload. Each request sends your key and task directly to the provider above. Repairs also send the program and failure trace. Use a trusted service that accepts browser requests. Fees may apply.':[
-    '密钥仅保存在当前标签页中，断开连接或刷新后即清除。每次请求都会将密钥和任务直接发送给上述服务商。修复时还会发送程序和失败记录。请使用可信且允许浏览器请求的服务，服务商可能收费。',
-    '金鑰僅保留在目前的分頁中，直到中斷連線或重新載入。每次請求都會將金鑰和任務直接傳給上述服務商。修正時也會傳送程式和失敗紀錄。請使用可信且允許瀏覽器請求的服務，服務商可能收費。',
-    'キーは接続を解除するかページを再読み込みするまで、このタブにのみ保持されます。リクエストごとにキーとタスクを上記のサービスへ直接送信します。修正時はプログラムと失敗時の記録も送ります。ブラウザから利用できる信頼済みのサービスを選んでください。料金が発生する場合があります。',
-    '키는 연결을 끊거나 새로고침할 때까지 이 탭에만 보관됩니다. 요청할 때마다 위 서비스로 키와 작업을 직접 전송합니다. 수정할 때는 프로그램과 실패 기록도 전송합니다. 브라우저 요청을 허용하는 신뢰할 수 있는 서비스를 사용하세요. 요금이 부과될 수 있습니다.',
+  'Setup sends nothing. Generate & run sends the task and key directly to your provider. A model repair also sends the program and failure log. Use a trusted provider that allows browser requests. Fees may apply. Disconnect or reload to clear the key.':[
+    '设置时不会发送数据。点击「生成并运行」后，任务和密钥会直接发给服务商。使用模型修复时还会发送程序和失败记录。请选择允许浏览器请求的可信服务，可能产生费用。断开或刷新页面即可清除密钥。',
+    '設定時不會傳送資料。點選「產生並執行」後，任務和金鑰會直接傳給服務商。使用模型修正時也會傳送程式和失敗紀錄。請選擇允許瀏覽器請求的可信服務，可能會產生費用。中斷連線或重新載入即可清除金鑰。',
+    '設定時には送信しません。「生成して実行」を選ぶと、タスクとキーをサービスに直接送ります。モデルで修正するときはプログラムと失敗の記録も送ります。ブラウザからの利用に対応した信頼できるサービスを選んでください。料金がかかる場合があります。接続の解除または再読み込みでキーを消去できます。',
+    '설정 중에는 아무것도 전송하지 않아요. 생성 및 실행을 누르면 과제와 키를 제공업체에 직접 보내요. 모델로 수정할 때는 프로그램과 실패 기록도 보냅니다. 브라우저 요청을 허용하는 신뢰할 수 있는 서비스를 선택하세요. 요금이 발생할 수 있어요. 연결을 끊거나 새로고침하면 키가 삭제됩니다.',
   ],
   'Disconnect':['断开连接','中斷連線','接続を解除','연결 해제'],
   'Stay local':['继续本地运行','繼續在本機執行','ローカルで続ける','로컬에서 계속'],

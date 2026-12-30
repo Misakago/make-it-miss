@@ -44,6 +44,9 @@ export class Player {
   private comparisonId=0
   private manual=false
   private autoRate=false
+  private preview?:{ from:number; rate:number; autoplay:boolean }
+  private throwTime?:number
+  private reduced=matchMedia('(prefers-reduced-motion: reduce)')
   private readonly events:Listeners
   frames:Frame[]=[]
   index=0
@@ -73,7 +76,7 @@ export class Player {
     createScene(el<HTMLCanvasElement>('stage'),dark()).then(s=>{
       this.stage=s
       s.setDark(dark())
-      if (this.spec) s.setPath(pathPoints(this.spec.scenario))
+      if (this.spec) s.setPath(pathPoints(this.spec.scenario),this.spec.scenario.twin)
       this.tryBoot()
       this.redraw=true
     }).catch(()=>this.fail('WebGL 2 could not start. Enable hardware acceleration and reload.'))
@@ -102,6 +105,21 @@ export class Player {
       case 'evaluated':this.evaluation?.resolve(message); this.evaluation=undefined;break
       case 'frames':{
         const initial=!this.frames.length
+        if (this.preview) {
+          const {from,rate,autoplay}=this.preview
+          this.preview=undefined
+          this.frames=message.frames
+          this.throwTime=this.frames.flatMap(f=>f.events).find(e=>e.type==='release')?.t
+          this.index=clamp(from,0,this.frames.length-1)
+          this.speed=rate
+          this.playing=autoplay&&!document.hidden
+          this.redraw=true
+          this.setRateLabel()
+          this.transport()
+          this.tryBoot()
+          this.events.state()
+          return
+        }
         const prior=this.index
         this.outstanding=0
         if (!message.frames.length) return
@@ -151,6 +169,7 @@ export class Player {
     if (this.redraw || this.stage.moving || this.left?.moving) this.render()
   }
   private changes(prior:number){
+    if(document.body.classList.contains('learning'))return
     const input=this.spec.scenario.events.find(e=>e.tick>prior&&e.tick<=this.index)
     if(input){
       this.events.inputs()
@@ -165,9 +184,9 @@ export class Player {
     const events=frames.flatMap(f=>f.events)
     const cue=events.findLast(e=>cues[e.type])
     if(cue)this.events.feedback(cues[cue.type])
-    else if(events.some(e=>e.type==='grasp')&&this.frames.slice(0,prior+1).some(f=>f.events.some(e=>e.type==='retry'))){
+    else if(events.some(e=>e.type==='grasp'&&this.frames.slice(0,prior+1).some(f=>f.events.some(r=>r.type==='retry'&&r.step===e.step)))){
       this.events.feedback('Grasp recovered')
-    }
+    }else if(events.some(e=>e.type==='caught'&&e.step===0)&&this.spec.policy.steps.length>1)this.events.feedback('First catch')
   }
   private render(){
     if (!this.stage || !this.current) return
@@ -175,6 +194,9 @@ export class Player {
     if (this.redraw) {
       if(!el('program').hidden)sensors(frame)
       this.stage.setFrame(frame)
+      if(this.throwTime!==undefined&&!this.manual&&!this.reduced.matches){
+        this.stage.lesson(frame.t-this.throwTime,frame.bodies.white.p,frame.bodies.red.p)
+      }
       if (this.left && this.before){
         const prior=this.before[Math.min(this.index,this.before.length-1)]
         this.left.setFrame(prior)
@@ -199,9 +221,8 @@ export class Player {
       this.stepSlider.value=this.index
       this.stepSlider.valueLabel=frame.t.toFixed(2)+' s'
       this.stepSlider.disabled=!this.result
-      const labels:Record<string,string>={approach:'Approaching',grasp:'Gripping',lift:'Lifting',carry:'Moving',avoid:'Avoiding wall',hover:'Aiming',release:'Releasing',flight:'In flight',settle:'Checking catch',success:'Caught',failure:frame.result?.reason||'Missed'}
-      text('status',t(this.finished?labels[frame.phase]:this.playing?labels[frame.phase]||'Running':this.index===0?'Ready':'Paused'))
-      el('arena').style.setProperty('--state',this.finished&&!this.result?.success?'#f2661f':this.playing?'#1547ef':'#0b9d63')
+      const labels:Record<string,string>={approach:'Approaching',grasp:'Gripping',lift:'Lifting',carry:'Moving',avoid:'Avoiding wall',hover:'Aiming',swing:'Swinging',release:'Releasing',flight:'In flight',settle:'Checking catch',success:'Caught',failure:frame.result?.reason||'Missed'}
+      text('status',t(this.finished?labels[frame.phase]:this.playing?labels[frame.phase]||'Running':this.index===0?'':'Paused'))
     }
     this.stage.render()
     this.left?.render()
@@ -268,13 +289,18 @@ export class Player {
   }
   private reveal(){
     this.clearRate()
-    if (this.result?.success && !this.manual && this.comparing) this.camera('rim',740)
+    if (!this.result?.success||this.manual)return
+    if(this.comparing)this.camera('rim',740)
+    else if(this.spec.scenario.twin && this.throwTime===undefined){
+      this.camera('top',630)
+      this.manual=false
+    }
   }
   private clearRate(){
     if(!this.autoRate) return
     this.autoRate=false
     this.speed=1
-    text('rate','1×')
+    this.setRateLabel()
   }
   /** Show the verified drop at quarter speed. The full synchronized run remains on the timeline. */
   drop(){
@@ -283,11 +309,11 @@ export class Player {
     const previous=this.before?.findLastIndex(frame=>frame.events.some(e=>e.type==='release'))??-1
     const first=previous>0?Math.min(previous,release):release
     this.index=Math.max(0,(first>0?first:this.frames.length-1)-42)
-    this.camera('close',0)
+    this.camera(this.spec.policy.steps.at(-1)?.motion?'main':'close',0)
     this.manual=false
     this.autoRate=true
     this.speed=.25
-    text('rate','0.25×')
+    this.setRateLabel()
     this.play()
   }
   async compare(frames:Frame[]){
@@ -304,7 +330,7 @@ export class Player {
     this.before=frames;this.left=left
     left.setDark(dark())
     this.resize()
-    left.setPath(pathPoints(this.spec.scenario))
+    left.setPath(pathPoints(this.spec.scenario),this.spec.scenario.twin)
     this.camera('close',0)
   }
   single(){
@@ -315,25 +341,42 @@ export class Player {
     this.before=this.left=undefined
     el('reference-view')?.remove();show('after-label',false)
     el('arena').classList.remove('split')
-    if(active){this.resize();this.camera('main',0)}
+    if(active)this.resize()
+    if(active||(!this.manual && this.view!=='main'))this.camera('main',0)
   }
   load(spec: Experiment,autoplay=false,keepCompare=false){
+    this.preview=undefined
+    this.throwTime=undefined
     if (!keepCompare) this.single()
     this.live=true;this.spec=spec
     this.id++;this.frames=[];this.index=0
     this.pending=[];this.outstanding=this.due=0
     this.playing=autoplay
-    this.stage?.setPath(pathPoints(spec.scenario))
+    this.stage?.setPath(pathPoints(spec.scenario),spec.scenario.twin)
     this.send({id:this.id,kind:'load',spec})
     this.transport()
   }
 
+  /** Compute a fresh on-device trial, then let the visitor scrub any moment of it. */
+  example(spec:Experiment,from:number,rate:number,autoplay=true){
+    this.single()
+    this.preview={from,rate,autoplay}
+    this.live=false;this.spec=spec;this.id++
+    this.pending=[];this.outstanding=this.due=0
+    this.frames=[];this.index=0;this.playing=false
+    this.stage?.setPath(pathPoints(spec.scenario),spec.scenario.twin)
+    this.send({id:this.id,kind:'record',spec})
+    this.transport()
+  }
+
   playArchive(spec:Experiment,frames:Frame[],autoplay=true,keepComparison=false) {
+    this.preview=undefined
+    this.throwTime=undefined
     if(!keepComparison)this.single()
     this.live=false;this.spec=spec;this.id++
     this.pending=[];this.outstanding=this.due=0
     this.frames=frames;this.index=0
-    this.stage?.setPath(pathPoints(spec.scenario))
+    this.stage?.setPath(pathPoints(spec.scenario),spec.scenario.twin)
     this.playing=autoplay
     this.transport()
   }
@@ -369,12 +412,14 @@ export class Player {
     if(this.finished) {
       this.index=0
       if(this.comparing){this.camera('close',0);this.manual=false}
+      else if(this.view==='top'&&!this.manual)this.camera('main',0)
     }
     this.playing=true
     this.transport();this.events.state()
   }
   seek(index:number){
     this.playing=false
+    if(this.view==='top'&&!this.manual&&index<this.frames.length-1)this.camera('main',0)
     if(this.comparing&&this.view==='rim'&&index<this.frames.length-1){this.camera('close',0);this.manual=false}
     this.index=clamp(index,0,Math.max(0,this.frames.length-1))
     this.transport();this.events.state()
@@ -382,6 +427,9 @@ export class Player {
   rate(){
     this.autoRate=false
     this.speed=this.speed===1?.5:this.speed===.5?.25:this.speed===.25?2:1
+    this.setRateLabel()
+  }
+  private setRateLabel(){
     text('rate',this.speed+'×')
     el('rate').setAttribute('aria-label',t('Playback speed')+' '+this.speed+'×')
   }

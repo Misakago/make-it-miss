@@ -5,7 +5,7 @@ const sensors = [
   'cupX', 'cupY', 'vx', 'vy', 'ax', 'ay',
   'ballX', 'ballY', 'ballZ', 'ballVx', 'ballVy', 'ballVz',
   'anchorX', 'anchorY', 'rim', 'g', 'delay', 'clearance',
-  'ready', 'blocked', 'elapsed', 'attempt', 'step',
+  'ready', 'blocked', 'elapsed', 'attempt', 'step', 'swing',
 ] as const satisfies readonly (keyof Observation)[]
 
 function check(condition: unknown, message: string): asserts condition {
@@ -56,9 +56,13 @@ function normalize(input: unknown): Policy {
   const doc = decode(input)
   check(Array.isArray(doc.steps) && [1, 2].includes(doc.steps.length), 'Use one or two transfers')
   const steps: MissionStep[] = doc.steps.map((value: unknown) => {
-    const { ball, cup } = record(value, 'step', ['ball', 'cup'])
+    const { ball, cup, motion } = record(value, 'step', ['ball', 'cup', 'motion'])
     check(ball === 'orange' || ball === 'red', 'Unknown ball')
     check(cup === 'blue' || cup === 'white', 'Unknown cup')
+    if (motion!==undefined) {
+      check(motion==='toss' && ball==='red' && cup==='white','A toss requires the red ball and white cup.')
+      return { ball, cup, motion }
+    }
     return { ball, cup }
   })
   check(new Set(steps.map(s => s.ball)).size === steps.length, 'Each ball can be used only once')
@@ -115,7 +119,7 @@ function compile(program: Policy): Controller {
     elapsed = obs.elapsed
     const vars: Record<string, number | boolean> = {}
     try {
-      for (let i = 0; i < sensors.length; i++) registers[i] = +obs[sensors[i]]
+      for (let i = 0; i < sensors.length; i++) registers[i] = +(obs[sensors[i]]??0)
       for (const s of states) vars[s.name] = registers[s.index]
       for (const local of locals) vars[local.name] = registers[local.index] = local.read(registers)
       const aimX = x(registers), aimY = y(registers)

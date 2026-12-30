@@ -22,16 +22,14 @@ export function guidePath(parent:T.Scene) {
   c.setTransform(1000,0,0,-1000,512-1000*GEOMETRY.blue[0],512)
   c.lineCap=c.lineJoin='round'
   let current:Vec2[]=[]
-  function setPath(points:Vec2[]) {
-    current=points
-    sheet.visible=!!points.length
-    if (!points.length) return
-    c.clearRect(-.1,-.54,1.1,1.08)
+  let paired=false
+  let dark=false
+  function trace(points:Vec2[],secondary=false) {
     if (points.length>1) {
       c.beginPath()
       points.forEach(([x,y],i)=>i ? c.lineTo(x,y) : c.moveTo(x,y))
-      c.lineWidth=.0045
-      c.setLineDash([.013,.011])
+      c.lineWidth=secondary ? .005 : .0045
+      c.setLineDash(secondary ? [.005,.011] : [.013,.011])
       c.stroke()
       c.setLineDash([])
     }
@@ -44,13 +42,29 @@ export function guidePath(parent:T.Scene) {
       c.arc(x,y,.0035,0,Math.PI*2)
       c.fill()
     }
+  }
+  function setPath(points:Vec2[],twin=false) {
+    current=points
+    paired=twin
+    sheet.visible=!!points.length
+    if (!points.length) return
+    c.clearRect(-.1,-.54,1.1,1.08)
+    c.strokeStyle=c.fillStyle=dark?'#89baff':'#174eda'
+    trace(points)
+    if(twin) {
+      // The white shuttle reverses Y and stays on its own straight rail.
+      // A shorter dash distinguishes it even without color.
+      c.strokeStyle=c.fillStyle=dark?'#e4e9f1':'#58616c'
+      trace(points.map(([,y])=>[GEOMETRY.white[0],-y]),true)
+    }
     texture.needsUpdate=true
   }
   return {
     setPath,
-    setDark(dark:boolean) {
-      c.strokeStyle=c.fillStyle=dark?'#89baff':'#174eda'
-      setPath(current)
+    get twin() {return paired},
+    setDark(enabled:boolean) {
+      dark=enabled
+      setPath(current,paired)
     },
   }
 }

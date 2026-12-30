@@ -16,6 +16,7 @@ import { drawCode,drawHistory,drawInsight,drawOutcome,type Trial,type Patch,type
 import { challenges, preset, isChallenge, type Challenge } from './lab/challenges'
 import {gallery} from './ui/challenges'
 import {appearanceUI,dark} from './ui/ui'
+import {Lesson} from './ui/lesson'
 
 type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'
 const starter=parsePolicy(learning.request.previous)
@@ -37,12 +38,14 @@ let action:Command='run'
 let useDiff=false
 let no=0
 const history:Trial[]=[]
+const lesson=new Lesson()
 let targetTab:Tab='setup'
 const edited=()=>task.value.trim()!==title.trim()
 function describe(policy:Policy) {
   const balls={orange:t('orange ball'),red:t('red ball')}
   const cups={white:t('white cup'),blue:t('blue cup')}
-  return policy.steps.map(s=>t('Drop the {ball} into the {cup}.',{ball:balls[s.ball],cup:cups[s.cup]})).join(' ')
+  return policy.steps.map(s=>s.motion==='toss'?t('Toss the red ball into the white cup.'):
+    t('Drop the {ball} into the {cup}.',{ball:balls[s.ball],cup:cups[s.cup]})).join(' ')
 }
 function localize(next:Locale){
   const oldExamples=localSamples(lang())
@@ -88,6 +91,9 @@ const player=new Player({
     el('arena').classList.remove('loading')
     show('loader',false)
     renderUI()
+    const q=new URLSearchParams(location.search)
+    if(!lesson.active && !document.hidden && q.get('play')==='1' && !location.hash &&
+      isChallenge(q.get('challenge')) && !matchMedia('(prefers-reduced-motion: reduce)').matches)player.play()
   },
   state(){ renderUI() },
   feedback(message){
@@ -113,11 +119,13 @@ function setTab(name:Tab){targetTab=name;tab(name);updatePanel()}
 function setLocation(id?:Challenge){
   const url=new URL(location.href)
   url.hash=''
+  url.searchParams.delete('play')
   if(id)url.searchParams.set('challenge',id)
   else url.searchParams.delete('challenge')
   if(url.href!==location.href) window.history.replaceState(null,'',url)
 }
 function select(spec:Experiment, selected:Origin, name:string, run=false,id?:Challenge){
+  lesson.leave(player)
   patch=undefined
   useDiff=false
   setLocation(id)
@@ -152,9 +160,10 @@ function randomize(){
   announce('New positions and motion')
 }
 function presetOrigin(id:Challenge):Origin{
-  return id==='clock'?'Starter':id==='duet'?'On device':'AI patch'
+  return id==='clock'?'Starter':['duet','trick','gauntlet'].includes(id)?'On device':'AI patch'
 }
 function presetName(id:Challenge){
+  if(id==='gauntlet'||id==='trick')return describe(preset(id,lang()).policy)
   return localSamples(lang())[id==='duet'?5:0]
 }
 function startPreset(id:Challenge){
@@ -202,14 +211,16 @@ function updateInputs(){
   button('barrier').innerHTML=icon('BrickWall','icon')+t(wallRaised()?'Lower wall':'Raise wall')
 }
 function renderUI() {
+  if(lesson.active){lesson.render(player);return}
   const s=current.scenario
   const active=player.hasStarted&&(!player.result||player.playing)
   const locked=!!busy||!player.ready
   el('rate').setAttribute('aria-label',t('Playback speed')+' '+el('rate').textContent)
   task.disabled=locked||active
-  speed.disabled=locked||player.comparing||!!player.result&&player.playing||!current.policy.steps.some(v=>v.cup==='blue')
+  speed.disabled=locked||player.comparing||!!player.result&&player.playing||(!s.twin&&!current.policy.steps.some(v=>v.cup==='blue'))
   updateInputs()
-  text('source-text',t(own?'Key · this tab':edited()?'Local commands':origin==='AI patch'?'Saved AI patch':origin==='Starter'?'Starter program':origin))
+  text('source-text',t(own?'Key · this tab':edited()?'Local commands':origin==='AI patch'?'Saved AI patch':origin==='Starter'||origin==='On device'?'On device · No key needed':origin))
+  button('reverse').innerHTML=icon('ArrowLeftRight','icon')+t(s.twin?'Reverse cups':'Reverse cup')
   button('provider').disabled=locked||active
   button('provider').innerHTML=icon('KeyRound','icon')+t(own?'Model settings':'Use my model')
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-track]')) {
@@ -246,7 +257,7 @@ async function generate(input:{task:string;previous?:Policy;failure?:unknown}) {
   busy='Waiting for your model'
   notice=''
   renderUI()
-  try {return await requestPolicy(own,input,abort.signal)}
+  try {return await requestPolicy(own,{...input,twin:current.scenario.twin},abort.signal)}
   finally {
     window.clearTimeout(timer)
     busy='';abort=undefined
@@ -255,7 +266,7 @@ async function generate(input:{task:string;previous?:Policy;failure?:unknown}) {
 async function compile() {
   const name=task.value.trim()
   if(!name) throw Error('Describe a task first, or choose an example.')
-  const policy=own?await generate({task:name}):localPolicy(name)
+  const policy=own?await generate({task:name}):localPolicy(name,current.scenario.twin)
   const changed={...current.scenario,events:[]}
   select({scenario:changed,policy},own?'Your model':'On device',name,true)
   mobileFocus()
@@ -388,6 +399,30 @@ function expand() {
 }
 
 async function doAction(name:string){
+  if(name==='tour'&&!busy&&!lesson.active){
+    if(dialog.open)dialog.close()
+    lesson.begin(player)
+    mobileFocus()
+    el('lesson-next').focus()
+    return
+  }
+  if(lesson.active){
+    if(name==='lesson'&&player.error){location.reload();return}
+    if(name==='lesson'&&lesson.finished){startPreset('trick');return}
+    if(name==='lesson'){lesson.advance(player);return}
+    if(name==='leave'){
+      lesson.leave(player)
+      player.load(current)
+      setTab('setup')
+      renderUI()
+      mainButton.focus({preventScroll:true})
+      return
+    }
+    if(name==='rewind'){player.seek(0);return}
+    if(name==='transport'){if(player.playing)player.pause();else player.play();return}
+    if(name==='rate'){player.rate();return}
+    if(['gallery','guide','results'].includes(name))player.pause()
+  }
   if (busy && !['primary','close','expand','camera','zoom-in','zoom-out','recenter','theme','language'].includes(name)) return
   if (name==='primary') { await primary();return }
   switch(name){
@@ -451,7 +486,7 @@ document.addEventListener('click',e=>{
   if(data.example!=null){
     task.value=localSamples(lang())[+data.example]
     if(task.value===title&&!own){
-      try{ select({scenario:current.scenario,policy:localPolicy(title)},'On device',title) }
+      try{ select({scenario:current.scenario,policy:localPolicy(title,current.scenario.twin)},'On device',title) }
       catch(err){report(err)}
     }
     renderUI()
@@ -474,6 +509,14 @@ document.addEventListener('click',e=>{
   }
 })
 task.addEventListener('input',()=>{notice='';renderUI()})
+document.addEventListener('advancedtask',event=>{
+  const draft=(event as CustomEvent<string>).detail
+  if(typeof draft!=='string'||!own||busy)return
+  task.value=draft
+  setTab('setup')
+  notice=''
+  renderUI()
+})
 speed.addEventListener('input',()=>{
   text('speed-val',((speed.value??0)/100).toFixed(2)+' m/s')
   speed.valueLabel=((speed.value??0)/100).toFixed(2)+' m/s'
@@ -511,5 +554,6 @@ window.addEventListener('pagehide',()=>{
 })
 window.addEventListener('pageshow',e=>{if(e.persisted)renderUI()})
 window.addEventListener('appearancechange',()=>{appearanceUI();player.theme(dark())})
-player.load(current)
+if(lesson.active)lesson.begin(player)
+else player.load(current)
 renderUI()

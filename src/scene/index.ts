@@ -11,9 +11,10 @@ export interface Stage {
   render():void
   resize():void
   dispose():void
-  setPath(points:Vec2[]):void
+  setPath(points:Vec2[],twin?:boolean):void
   setDark(enabled:boolean):void
   setCamera(name:View,durationMs?:number,cup?:Vec3):void
+  lesson(time:number,cup:Vec3,ball:Vec3):void
   setShot(eye:Vec3,target:Vec3,fov?:number):void
   screenToTable(clientX:number,clientY:number):Vec2|null
   project(world:Vec3):Vec2
@@ -79,7 +80,10 @@ export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<S
 
   const stage:Stage={
     resize,
-    setPath:path.setPath,
+    setPath(points,twin=false) {
+      path.setPath(points,twin)
+      lens.setDual(bodies.white.visible,twin)
+    },
     setDark(enabled) {
       if(palette.dark.value===enabled) return
       appearance(enabled)
@@ -97,7 +101,7 @@ export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<S
         }
       }
       focus.setFrame(frame)
-      lens.setDual(!!frame.bodies.white)
+      lens.setDual(bodies.white.visible,path.twin)
       dirty=true
     },
     render() {
@@ -109,6 +113,7 @@ export async function createScene(canvas:HTMLCanvasElement,dark=false):Promise<S
       renderer.render(scene,lens.camera)
     },
     setCamera:(view,duration,cup)=>lens.set(view,duration,cup),
+    lesson:(time,cup,ball)=>lens.lesson(time,cup,ball),
     setShot:(eye,point,fov)=>lens.shot(eye,point,fov),
     orbit:(dx,dy)=>lens.orbit(dx,dy),
     zoom:factor=>lens.zoom(factor),

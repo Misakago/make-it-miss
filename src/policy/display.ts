@@ -3,13 +3,13 @@ import type { Policy } from '../contract'
 /** Display the exact expressions sent to the interpreter and its non-overridable guard. */
 export function policySource(program: Policy): string {
   return [
-    ...program.steps.map(({ ball, cup }) => `move ${ball} -> ${cup}`),
+    ...program.steps.map(({ ball, cup, motion }) => `${motion??'move'} ${ball} -> ${cup}`),
     `height ${program.height ?? 0.4} m`,
     `on block ${program.onBlocked ?? 'reroute'}`,
     `retries ${program.retries ?? 1}`,
     ...Object.entries(program.let).map(([name, expr]) => `${name} = ${expr}`),
     `aim (${program.aim.join(', ')})`,
-    `release if ready && !blocked && (${program.release})`,
+    `${program.steps.some(s=>s.motion==='toss')?'drop or start swing':'release'} if ready && !blocked && (${program.release})`,
     ...Object.entries(program.state ?? {}).map(([name, expr]) => `next ${name} = ${expr}`),
   ].join('\n')
 }

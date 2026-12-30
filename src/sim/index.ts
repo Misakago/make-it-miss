@@ -1,8 +1,9 @@
 import {
-  GEOMETRY as G, type Controller, type Decision, type Frame, type Observation,
+  GEOMETRY as G, type Controller, type Decision, type Frame, type MissionStep, type Observation,
   type Phase, type SimConfig, type SimEvent, type Simulation, type StepInput, type Vec2, type Vec3,
 } from '../contract'
 import { Plant, clamp, dt } from './plant'
+import { swingArc } from './swing'
 
 // Measured time to first contact-free substep with the 50 mm sphere.
 const initialSeparationDelay = .003
@@ -69,9 +70,15 @@ export class Episode implements Simulation {
   private get t() { return this.ticks/100 }
   private get age() { return this.ticks - this.since }
   private get ball() { return this.plant.ball(this.task.ball) }
-  private get fixed() { return this.task.cup === 'white' }
-  private get cup() { return this.fixed ? G.white : this.plant.blue }
+  private get white() { return this.task.cup === 'white' }
+  private get cup() { return this.plant[this.task.cup] }
+  private get anchor(): Vec2 {
+    if (!this.white) return this.config.anchor
+    return this.config.twin ? [G.white[0],-this.config.anchor[1]] : G.white
+  }
   private get height() { return clamp(this.config.height, .21, .44) }
+  private get toss() { return this.task.motion==='toss' }
+  private get arc() { return swingArc(this.decision?.aim[1]??this.anchor[1]) }
 
   reset(config: SimConfig, controller: Controller) {
     this.config = config
@@ -139,10 +146,11 @@ export class Episode implements Simulation {
   }
 
   private get aim(): Vec3 {
-    const anchor = this.fixed ? G.white : this.config.anchor
+    if (this.toss) return this.arc.from
+    const anchor = this.anchor
     const [x,y] = this.decision?.aim ?? anchor
     if (!Number.isFinite(x+y)) return [...anchor,this.height]
-    return this.fixed
+    return this.white
       ? [clamp(x,anchor[0]-.04,anchor[0]+.04),clamp(y,anchor[1]-.04,anchor[1]+.04),this.height]
       : [clamp(x,G.xMin,G.xMax),clamp(y,G.yMin,G.yMax),this.height]
   }
@@ -153,7 +161,7 @@ export class Episode implements Simulation {
     const goal = this.aim
     // Start down the clear transfer lane before crossing the cup's swept area.
     if (y < G.barrier[1] && goal[1] > G.barrier[1]) this.move([x, G.barrier[1], .198],40)
-    this.move(goal,52)
+    this.move(goal,this.toss?45:52)
   }
 
   private watchObstacle(input: StepInput) {
@@ -182,29 +190,44 @@ export class Episode implements Simulation {
   private observe(input: StepInput) {
     const [ballX,ballY,ballZ] = this.ball
     const [ballVx,ballVy,ballVz] = this.plant.velocity(this.task.ball)
-    const [anchorX,anchorY] = this.fixed ? G.white : this.config.anchor
+    const [anchorX,anchorY] = this.anchor
     const [cupX,cupY] = this.cup
-    const [vx,vy] = this.fixed ? [0,0] : input.velocity
-    const [ax,ay] = this.fixed ? [0,0] : input.acceleration
+    const [vx,vy] = this.white ? [0,this.config.twin ? -input.velocity[1] : 0] : input.velocity
+    const [ax,ay] = this.white ? [0,this.config.twin ? -input.acceleration[1] : 0] : input.acceleration
     const ready = this.phase === 'hover' && this.age >= 10 &&
-      this.lost === 0 && Math.abs(ballZ-this.height)<.008
+      this.lost === 0 && (this.toss ? distance(this.ball,this.aim)<.008 : Math.abs(ballZ-this.height)<.008)
     this.observation = {
       cupX,cupY,vx,vy,ax,ay,ballX,ballY,ballZ,ballVx,ballVy,ballVz,anchorX,anchorY,
       rim:G.rim, clearance:G.clearance, g:9.81, delay:this.detachment, ready,
       blocked:this.blocked, elapsed:(this.ticks-this.started)/100, step:this.index, attempt:this.attempt,
+      ...(this.toss?{swing:this.arc.ticks/200}:{}),
     }
     // Keep the actual command and its prediction on screen after opening.
     // No policy evaluation can influence the motion of the falling ball.
     if (this.phase === 'flight' || this.phase === 'release' || this.phase === 'settle') return
+    if (this.phase==='swing') {
+      if (this.age===this.arc.ticks/2) this.release()
+      return
+    }
     this.decision = this.controller(this.observation)
     if (ready && this.decision.release) {
-      this.phaseTo('release')
-      this.closed = false
-      this.releaseAt = this.t
-      this.previousBall = this.ball
-      this.previousCup = this.cup
-      this.event('release',this.task.ball)
+      if (!this.toss) return this.release()
+      // The expression commits a throw. The hand follows through while the
+      // ball flies. No velocity or force is written to the ball on release.
+      const {to,ticks}=this.arc
+      this.route.push({from:this.setpoint,to,ticks,k:0})
+      this.phaseTo('swing')
+      this.event('swing',this.task.ball)
     }
+  }
+
+  private release() {
+    this.phaseTo('release')
+    this.closed = false
+    this.releaseAt = this.t
+    this.previousBall = this.ball
+    this.previousCup = this.cup
+    this.event('release',this.task.ball)
   }
 
   private goodGrip() {
@@ -277,7 +300,7 @@ export class Episode implements Simulation {
   private earlierBallEscaped() {
     for (let i=0; i<this.index; i++) {
       const { ball, cup } = this.config.steps[i]
-      const [x,y] = cup === 'white' ? G.white : this.plant.blue
+      const [x,y] = this.plant[cup]
       const p = this.plant.ball(ball)
       if (Math.hypot(p[0]-x,p[1]-y) > G.cupRadius + G.ballRadius) return true
     }
@@ -306,11 +329,20 @@ export class Episode implements Simulation {
     this.previousCup = c
   }
 
+  private retained({ball,cup}:MissionStep) {
+    const [x,y,z] = this.plant.ball(ball)
+    const [cx,cy] = this.plant[cup]
+    return Math.hypot(x-cx,y-cy) <= G.clearance+.002 &&
+      z >= G.ballRadius && z < G.rim-G.ballRadius && Math.abs(this.plant.velocity(ball)[2]) < .18
+  }
+
   private settle() {
-    const [x,y,z] = this.ball
-    const [cx,cy] = this.cup
-    const inCup = Math.hypot(x-cx,y-cy) <= G.clearance+.002 &&
-      z >= G.ballRadius && z < G.rim-G.ballRadius && Math.abs(this.plant.velocity(this.task.ball)[2]) < .18
+    // For the moving pair both catches must remain secure throughout the
+    // final 0.5 seconds. The first ball is still a free body on its drive.
+    let inCup = this.retained(this.task)
+    if (this.config.twin) {
+      for (let i=0; i<this.index; i++) inCup = inCup && this.retained(this.config.steps[i])
+    }
     this.stable = inCup ? this.stable + 1 : 0
     if (this.stable >= 51 && this.entryError! < G.clearance+G.ballRadius) {
       this.event('caught',this.task.cup,this.entryError)
@@ -321,8 +353,10 @@ export class Episode implements Simulation {
         this.index++
         this.begin()
       }
-    } else if (this.age > 145 || (this.age >= 40 && Math.hypot(x-cx,y-cy)>.11)) {
-      this.fail('Missed cup')
+    } else if (this.age >= 40) {
+      const [x,y] = this.ball
+      const [cx,cy] = this.cup
+      if (this.age > 145 || Math.hypot(x-cx,y-cy)>.11) this.fail('Missed cup')
     }
   }
 

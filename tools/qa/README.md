@@ -1,6 +1,8 @@
 # Browser regression test
 
-[The script](browser.mjs) launches an isolated headless Chrome profile with Playwright, an English US locale and `?lang=en`. It runs the actual WebGL renderer, physics worker and Material controls. The only mocked response is a Chat Completions message carrying the [archived controller](../../experiments/learning.json).
+[The lab test](browser.mjs) launches an isolated headless Chrome profile with Playwright, an English US locale and `?lang=en&tour=0`. It runs the actual WebGL renderer, physics worker and Material controls. The only mocked response is a Chat Completions message carrying the [archived controller](../../experiments/learning.json).
+
+[The onboarding test](welcome.mjs) starts from a new profile, exercises the interactive throw in desktop and touch layouts, checks skip and replay, and continues into the hardest two-ball challenge. Both scripts support the same `PAGE_URL` setting.
 
 ## Run locally
 
@@ -15,6 +17,7 @@ Run the test in another terminal. Keep the app sources unchanged during the run,
 
 ```sh
 node tools/qa/browser.mjs
+node tools/qa/welcome.mjs
 ```
 
 The default target is `http://127.0.0.1:38905/`. To test a production build, run `npm run build` followed by `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Then use the applicable command below.

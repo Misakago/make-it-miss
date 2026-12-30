@@ -15,7 +15,7 @@ export class Run {
     const {scenario:s, policy:p} = spec
     this.drive=new Drive(s)
     const config:SimConfig={
-      anchor:at(s,0), start:this.drive.start(), steps:p.steps, height:p.height??.4,
+      anchor:at(s,0), start:this.drive.start(), steps:p.steps, height:p.height??.4, twin:s.twin,
       seed:s.seed, onBlocked:p.onBlocked??'reroute', retries:p.retries??1,
       offset:{ orange:s.stands[0],red:s.stands[1] },
     }
@@ -43,6 +43,7 @@ export function validateScenes(s:Scenario):[string,Scenario][] {
   const straight = challenge((s.seed^0xa98d)>>>0,'line')
   const bend = challenge((s.seed^0xc23b)>>>0,'bend')
   const blocked = challenge((s.seed^0x776a)>>>0,'line')
+  if(s.twin) straight.twin=bend.twin=blocked.twin=true
   blocked.events=[{tick:99,kind:'barrier',up:true},{tick:198,kind:'barrier',up:false}]
   return [
     ['Same input',s], ['Stationary',{...straight,track:'still'}],

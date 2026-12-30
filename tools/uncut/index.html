@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Make It Miss · Trick shot · Continuous trial</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face{font-family:Inter;src:url(/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);font-weight:100 900}
+  @font-face{font-family:Plex;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+  body{margin:0;background:#0d1016}
+  #stage{position:fixed;left:100vw;top:0}
+  #output{display:block;width:min(100vw,100vh);margin:auto}
+</style>
+<canvas id="stage"></canvas>
+<canvas id="output" width="1080" height="1080"></canvas>
+<script type="module">
+  import { setup } from './trial.ts'
+  const options = new URLSearchParams(location.search)
+  window.uncut = await setup(options.has('draft'))
+  window.uncut.draw(Number(options.get('frame')) || 0)
+</script>
+</html>

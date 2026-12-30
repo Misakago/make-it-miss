@@ -13,18 +13,20 @@ const expected = [
   ['orange-blue', 0.4, 'wait', 1],
   ['orange-white', 0.4, 'retreat', 2],
   ['red-white,orange-blue', 0.4, 'reroute', 1],
+  ['red-white', 0.4, 'reroute', 1],
 ]
 function describe(task: string) {
   const p = localPolicy(task)
   return [p.steps.map(s => s.ball + '-' + s.cup).join(','), p.height, p.onBlocked, p.retries]
 }
 
-test('all five menus express the same six tasks and callers cannot edit the samples in place', () => {
+test('all five menus express the same seven tasks and callers cannot edit the samples in place', () => {
   for (const language of languages) {
     const examples = localSamples(language)
     assert.deepEqual(examples.map(describe), expected, language)
+    assert.equal(localPolicy(examples[6]).steps[0].motion,'toss')
     examples.length = 0
-    assert.equal(localSamples(language).length, 6)
+    assert.equal(localSamples(language).length, 7)
   }
 })
 
@@ -58,7 +60,7 @@ test('localized commands reject unavailable equipment, reversed object roles and
   ]) assert.throws(() => localPolicy(task), PolicyError, task)
 })
 
-test('all 30 localized examples complete the default MuJoCo trial, including wait and retreat with the gate raised', async () => {
+test('all 35 localized examples complete the default MuJoCo trial, including a throw and two wall actions', async () => {
   const sim = await createSim()
   try {
     for (const lang of languages) {
@@ -74,6 +76,7 @@ test('all 30 localized examples complete the default MuJoCo trial, including wai
         while (!run.frame.result) events.push(...run.next().events.map(e => e.type))
         assert.equal(run.frame.result.success, true, task + ' ' + run.frame.result.reason)
         assert.equal(events.filter(e => e === 'caught').length, policy.steps.length)
+        if(index===6)assert.ok(events.includes('swing'))
         if (gate) assert.ok(events.includes('blocked') && events.includes('clear'), task)
       }
     }

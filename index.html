@@ -22,7 +22,8 @@
   <header class="site">
     <a class="brand" href="/"><img src="/favicon.svg" width="36" height="36" alt="">Make It Miss</a>
     <nav data-label="Explore">
-      <md-filled-tonal-button data-action="gallery" data-i="Challenges"></md-filled-tonal-button>
+      <md-text-button data-action="gallery" data-i="Challenges"></md-text-button>
+      <md-text-button data-action="tour" data-i="Quick start"></md-text-button>
       <md-text-button data-action="guide" data-i="How it learns"></md-text-button>
       <md-text-button data-action="results" data-i="Results"></md-text-button>
     </nav>
@@ -38,6 +39,19 @@
     </div>
   </header>
   <main id="lab">
+    <section id="lesson" hidden aria-labelledby="lesson-title">
+      <div class="lesson-body">
+        <p id="chapter"></p>
+        <div aria-live="polite" aria-atomic="true">
+          <h1 id="lesson-title"></h1>
+          <p id="lesson-note"></p>
+        </div>
+        <div class="lesson-actions">
+          <md-filled-button id="lesson-next" data-action="lesson" disabled></md-filled-button>
+          <md-text-button id="lesson-exit" data-action="leave"></md-text-button>
+        </div>
+      </div>
+    </section>
     <section id="arena" data-label="Robot simulator" class="loading">
       <div id="views">
         <div class="view" id="primary-view">
@@ -46,7 +60,7 @@
         </div>
       </div>
       <div class="stage-top">
-        <div class="sim-badge"><span class="status-dot"></span><span id="status" role="status">Loading</span></div>
+        <span id="status" class="sr-only" role="status"></span>
         <div class="camera-tools glass">
           <md-text-button id="camera" data-action="camera" aria-haspopup="menu" trailing-icon>
             <span id="camera-label">Perspective</span>

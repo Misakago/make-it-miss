@@ -63,6 +63,6 @@ export async function requestPolicy(settings:Provider, input:PolicyRequest, sign
   try {
     program=JSON.parse(content+dec.decode()).choices[0].message.content
   } catch { throw Error('Expected a Chat Completions response.') }
-  try { return parseModelPolicy(program,input.previous) }
+  try { return parseModelPolicy(program,input.previous,input.twin === true) }
   catch { throw Error('This model response failed the controller checks. Try a different task or model.') }
 }

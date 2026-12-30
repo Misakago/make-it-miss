@@ -97,7 +97,41 @@ md-dialog#dialog .dialog-footer {
 #dialog :focus-visible:is(summary,a) {outline:3px solid var(--d-accent);outline-offset:3px;border-radius:4px}
 
 /* Provider, code and link fields */
-#dialog #provider-form {display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+md-dialog#dialog.provider-dialog {width:596px}
+#dialog .model-intro {display:grid;gap:10px;font-size:.9375rem;line-height:1.45}
+#dialog .model-intro h3 {margin-top:6px}
+#dialog .model-drafts {display:grid;gap:6px}
+#dialog .model-drafts button {
+  display:grid;
+  grid-template-columns:20px minmax(0,1fr) 20px;
+  align-items:center;
+  width:100%;
+  min-height:48px;
+  gap:12px;
+  padding:10px 14px;
+  border:1px solid transparent;
+  border-radius:14px;
+  color:var(--d-ink);
+  background:var(--md-sys-color-surface);
+  font:470 .9375rem/1.4 var(--font);
+  text-align:start;
+  text-wrap:pretty;
+  cursor:pointer;
+}
+#dialog .model-drafts svg {width:20px;height:20px;color:var(--d-accent)}
+#dialog .model-drafts [aria-pressed=false] svg:last-child {visibility:hidden}
+#dialog .model-drafts [aria-pressed=true] {background:var(--d-tint);border-color:var(--d-accent)}
+#dialog .model-drafts button:focus-visible {outline:3px solid var(--d-accent);outline-offset:2px}
+@media (hover:hover) {
+  #dialog .model-drafts button:hover {background:var(--d-tint)}
+}
+#dialog #provider-title {margin:18px 0 14px}
+#dialog #provider-form {display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+#dialog #provider-form :is(#host-field,.privacy) {grid-column:1/-1}
+@media (max-width:540px) {
+  #dialog #provider-form {grid-template-columns:minmax(0,1fr)}
+  #dialog .model-drafts button {gap:8px;padding-inline:10px}
+}
 #dialog .privacy {display:flex;align-items:flex-start;gap:10px;font:400 .875rem/1.52 var(--font);color:var(--d-muted)}
 #dialog .privacy svg {width:18px;height:18px;margin-top:2px;flex:none}
 #dialog #form-info:not(:empty) {font-size:.875rem;line-height:1.5;color:var(--md-sys-color-error);margin-top:12px}

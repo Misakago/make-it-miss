@@ -1,12 +1,13 @@
 // npm run dev, then node tools/scene/challenges.mjs from the repository root.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
 const origin=process.env.ORIGIN ?? 'http://127.0.0.1:38905'
-const evidence=JSON.parse(await readFile('experiments/learning.json','utf8'))
 // [trial, tick, azimuth, elevation, camera target, vertical extent, lens FOV]
 const shots=[
+  ['trick', 923, 16, 20, [0.41, 0.14, 0.23], 0.58, 23],
+  ['gauntlet', 957, 66, 42, [0.33, 0, 0.13], 0.50, 25],
   ['clock', 337, 15, 27, [0.46, 0.064, 0.18], 0.453, 26],
   ['speed', 305, 39, 53, [0.46, -0.061, 0.068], 0.274, 36],
   ['nudge', 131, -108, 52, [0.62, -0.206, 0.078], 0.179, 28],
@@ -24,11 +25,11 @@ try{
   page.on('pageerror',error=>console.error(error))
   await page.goto(origin+'/tools/scene/preview.html')
   await page.waitForFunction(()=>!!window.stage)
-  const images=await page.evaluate(async({evidence,shots})=>{
+  const images=await page.evaluate(async({shots})=>{
     const {createSim}=await import('/src/sim/index.ts')
     const {Run}=await import('/src/lab/experiment.ts')
-    const {initialScenario,challenge,pathPoints}=await import('/src/lab/track.ts')
-    const {localPolicy,localSamples,parsePolicy}=await import('/src/policy/index.ts')
+    const {pathPoints}=await import('/src/lab/track.ts')
+    const {preset}=await import('/src/lab/challenges.ts')
     const sim=await createSim()
     const stage=window.stage
     const canvas=document.querySelector('canvas')
@@ -36,25 +37,17 @@ try{
     out.width=288;out.height=192
     const ctx=out.getContext('2d',{alpha:false})
     ctx.imageSmoothingQuality='high'
-    const events={
-      speed:[{kind:'speed',tick:282,speed:.55}],
-      nudge:[{kind:'nudge',tick:15}],
-      slip:[{kind:'slip',tick:95},{kind:'barrier',tick:99,up:true}],
-    }
-    const starter=parsePolicy(evidence.request.previous)
-    const patch=parsePolicy(evidence.repair.policy,starter)
-    const duet=localPolicy(localSamples('en')[5])
     const results=[]
     for (const [name,tick,az,el,target,extent,fov] of shots) {
-      const scenario=name==='bend'?challenge(2008889042,'bend'):{...initialScenario(),events:events[name]??[]}
-      const policy=name==='clock'?starter:name==='duet'?duet:patch
+      const {scenario,policy}=preset(name,'en')
       const run=new Run(sim,{scenario,policy})
       for (let i=0;i<tick;i++) run.next()
       const frame=run.frame
       if (Math.abs(frame.t-tick/100)>1e-6) throw Error(name+' ended before the requested frame')
       if (name==='slip'&&frame.bodies.barrier.p[2]<.124) throw Error('Barrier did not rise')
       if (name==='duet'&&!['red','orange','white','blue'].every(id=>frame.bodies[id])) throw Error('Expected both cups and balls')
-      stage.setPath(pathPoints(scenario))
+      stage.setDark(name==='trick')
+      stage.setPath(pathPoints(scenario),scenario.twin)
       // Keep every simulated pose. Hide only the optional orange aim overlay.
       stage.setFrame({...frame,decision:undefined})
       const a=az*Math.PI/180,b=el*Math.PI/180
@@ -70,7 +63,7 @@ try{
     }
     sim.dispose()
     return results
-  },{evidence,shots})
+  },{shots})
   await mkdir('public/challenges',{recursive:true})
   for(const [name,encoded] of images){
     const data=Buffer.from(encoded,'base64')

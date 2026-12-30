@@ -78,6 +78,7 @@ export function initUI(){
   html('tracks',tracks())
   html('more-menu',[
     menuItem(t('Challenges'),'data-action="gallery"'),
+    menuItem(t('Quick start'),'data-action="tour"'),
     menuItem(t('How it learns'),'data-action="guide"'),
     menuItem(t('Results'),'data-action="results"'),
     menuItem('GitHub','href="https://github.com/Misakago/make-it-miss" target="_blank"'),

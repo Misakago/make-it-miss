@@ -2,6 +2,7 @@ import learning from '../../experiments/learning.json'
 import type { BallId, BlockedAction, CupId, MissionStep, Policy } from '../contract'
 import { PolicyError } from './expression'
 import { parsePolicy } from './program'
+import { tossPolicy } from './toss'
 
 /** Offline task grammar + archived controllers. No inference or remote calls. */
 export const localExamples = [
@@ -22,6 +23,7 @@ const samples: Record<TaskLanguage, string[]> = {
     'Orange to blue. Wait if the wall rises.',
     'Orange to white. Back up if blocked. Retry twice.',
     'Red to white, then orange to blue. Go around the wall.',
+    'Toss the red ball into the white cup.',
   ],
   'zh-CN': [
     '把橙球投进移动的蓝杯。',
@@ -30,6 +32,7 @@ const samples: Record<TaskLanguage, string[]> = {
     '橙球进蓝杯，挡板升起时先等它降下。',
     '把橙球放进白杯，遇阻后退，抓空最多重试两次。',
     '先把红球放进白杯，再把橙球投进蓝杯，遇到挡板就绕行。',
+    '挥臂把红球抛进白杯。',
   ],
   'zh-TW': [
     '把橘色球放進移動中的藍色杯子。',
@@ -38,6 +41,7 @@ const samples: Record<TaskLanguage, string[]> = {
     '橘球放進藍杯，碰到擋板就等它降下來。',
     '橘球放進白杯，遇到障礙先後退，沒夾到最多重試兩次。',
     '先把紅球放進白杯，再把橘球放進藍杯，遇到擋板就繞過去。',
+    '揮臂將紅球拋進白杯。',
   ],
   ja: [
     'オレンジ色のボールを動いている青いカップに入れて。',
@@ -46,6 +50,7 @@ const samples: Record<TaskLanguage, string[]> = {
     'オレンジのボールを青いカップへ。壁が上がったら待って。',
     'オレンジのボールを白いカップへ。壁があれば後退して、つかめなければ2回までやり直して。',
     '赤いボールは白いカップに、次にオレンジのボールは青いカップに入れて。壁は迂回して。',
+    '腕を振って投げ、赤いボールを白いカップに入れて。',
   ],
   ko: [
     '주황색 공을 움직이는 파란 컵에 넣어 줘.',
@@ -54,6 +59,7 @@ const samples: Record<TaskLanguage, string[]> = {
     '주황색 공을 파란 컵에 넣어 줘. 벽이 올라오면 기다려.',
     '주황색 공을 흰 컵에 넣어 줘. 막히면 뒤로 물러나고, 놓치면 두 번까지 다시 시도해.',
     '빨간 공은 흰 컵에 먼저 넣고, 주황색 공은 파란 컵에 넣어 줘. 벽은 피해 가.',
+    '팔을 휘둘러 빨간 공을 흰 컵에 던져 넣어 줘.',
   ],
 }
 
@@ -187,7 +193,7 @@ function transfers(text: string): MissionStep[] {
   return steps
 }
 
-export function localPolicy(task: string): Policy {
+export function localPolicy(task: string,twin=false): Policy {
   if (typeof task !== 'string' || task.length > 600) unsupported()
   const text = numberWords(taskWords(task))
   if (/\b(?:three|four|[3-9]) balls\b|[三四五六七八九3-9](?:[个颗]|つの)球|(?:세|네|[3-9])\s*(?:개의\s*)?球/.test(text) ||
@@ -195,7 +201,13 @@ export function localPolicy(task: string): Policy {
       /蘋果|轉筆|綠|緑|黒|黃|方塊|程式碼|りんご|リンゴ|ペン|ピンク|キューブ|積み|回転|[球杯]を回して|プロンプト|사과|펜|초록|녹색|노란|노랑|보라|분홍|검은|검정|큐브|회전|쌓아|프롬프트/.test(text) ||
       /\b(?:red|orange) cups?\b|\b(?:blue|white) balls?\b|[蓝白]色?球|[红橙橘]色?杯|[{}`<>]/.test(text)) unsupported()
   const steps = transfers(text)
-  const base = steps.some(s => s.cup === 'blue') ? moving : stationary
+  if (/\btoss\b|挥臂|揮臂|抛射|拋射|振って投げ|휘둘러/.test(text)) {
+    const red=steps.find(s=>s.ball==='red'&&s.cup==='white')
+    if (!red) throw new PolicyError('A toss requires the red ball and white cup.')
+    red.motion='toss'
+    return tossPolicy(steps,{height:height(text),retries:retries(text),onBlocked:obstruction(text)})
+  }
+  const base = twin || steps.some(s => s.cup === 'blue') ? moving : stationary
   return parsePolicy({
     ...base, steps, height: height(text), retries: retries(text), onBlocked: obstruction(text),
   })

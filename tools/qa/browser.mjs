@@ -7,7 +7,7 @@ import { chromium } from 'playwright'
 const app = new URL(process.env.PAGE_URL || 'http://127.0.0.1:38905/')
 assert(['http:', 'https:'].includes(app.protocol) && !app.username && !app.password,
   'PAGE_URL must be a web page without credentials')
-app.search = '?lang=en'
+app.search = '?lang=en&tour=0'
 app.hash = ''
 const fixture = JSON.parse(await readFile(new URL('../../experiments/learning.json', import.meta.url), 'utf8'))
 const provider = 'https://example.invalid/v1'

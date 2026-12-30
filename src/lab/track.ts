@@ -8,6 +8,8 @@ export const isDisturbance = (e:Intervention):e is Disturbance => e.kind==='nudg
 export interface Scenario {
   seed: number
   track: Track
+  /** In two-lane mode the white cup moves oppositely on a parallel rail. */
+  twin?: boolean
   /** Peak speed along Y in m/s, before interventions. */
   speed: number
   /** Initial phase of the shuttle, in radians. */

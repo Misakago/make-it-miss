@@ -11,13 +11,19 @@ const views:Record<View,Angle> = {
   close:{ az:49, el:17, target:[.472,0,.207], extent:.654 },
   rim:{ az:65, el:65, target:[.46,0,.09], extent:.52 },
 }
+// The moving white cup draws the elbow farther left. Keep both lanes
+// and that extra reach in frame, including on square mobile canvases.
+const dualViews:Record<'stationary'|'moving',Angle> = {
+  stationary:{...views.main,az:-18,el:30},
+  moving:{az:-13,el:29,target:[.203,-.03,.256],extent:1.23},
+}
 const rad = Math.PI / 180
 const mix = T.MathUtils.lerp
 const clamp = T.MathUtils.clamp
 
 export class Lens {
   camera = new T.PerspectiveCamera(29,1,.02,26)
-  private dual = false
+  private dual:keyof typeof dualViews|null = null
   private view:View|null = 'main'
   private state = views.main
   private initial = this.state
@@ -63,10 +69,32 @@ export class Lens {
     this.camera.fov=fov
     this.place(new T.Vector3(...eye),target)
   }
+  /** Frame the actual release and cup in the guide. Scrubbing is deterministic,
+   * and any manual orbit can take over directly from the displayed angle. */
+  lesson(time:number,cup:Vec3,ball:Vec3) {
+    const ease=(x:number)=>{const p=clamp(x,0,1);return p*p*(3-2*p)}
+    const shot=ease((time+1.35)/1.35)
+    const land=ease((time-.12)/.66)
+    const start=dualViews.moving
+    const span=clamp(Math.hypot(cup[0]-ball[0],cup[1]-ball[1])-.06,0,.48)
+    this.fixed=false;this.view=null;this.duration=0
+    this.state={
+      az:mix(mix(start.az,6,shot),-5+11*ease(span/.35),land),
+      el:mix(mix(start.el,19,shot),68,land),
+      extent:mix(mix(start.extent,.744,shot),.365+span*1.08,land),
+      target:[
+        mix(mix(start.target[0],.422,shot),(ball[0]+cup[0])*.5,land),
+        mix(mix(start.target[1],.08,shot),(ball[1]+cup[1])*.5,land),
+        mix(mix(start.target[2],.26,shot),.093,land),
+      ],
+    }
+    this.update()
+  }
   /** A second cup sits behind the shoulder in the normal three-quarter view. */
-  setDual(enabled:boolean) {
-    if (this.dual===enabled) return
-    this.dual=enabled
+  setDual(enabled:boolean,twin=false) {
+    const next=enabled ? (twin ? 'moving':'stationary') : null
+    if (this.dual===next) return
+    this.dual=next
     if(this.view==='main') this.set('main',0)
   }
   set(view:View,duration=560,cup?:Vec3) {
@@ -74,7 +102,8 @@ export class Lens {
     this.fixed=false
     this.camera.fov=29
     this.initial=this.state
-    this.final=view==='main' && this.dual ? {...views.main,az:-18,el:30}:views[view]
+    this.final=view==='main' && this.dual ? dualViews[this.dual] : views[view]
+    if(view==='top' && this.dual==='moving')this.final={az:77,el:73,target:[.446,0,.115],extent:.99}
     if(view==='rim' && cup) this.final={...views.rim,target:[cup[0],cup[1]*.83,.09]}
     this.duration=duration
     this.start=performance.now()

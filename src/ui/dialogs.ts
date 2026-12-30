@@ -74,13 +74,27 @@ export function modal(title:string,content:string,extra='') {
 }
 
 export function providers(current:Provider|undefined,onChoice:(v?:Provider)=>void) {
+  const drafts=[
+    t('Drop the orange ball into the blue cup only when the cup moves in the +Y direction.'),
+    t('Drop the red ball into the blue cup only if two consecutive cup speed readings differ by less than 0.02 m/s.'),
+  ]
   modal(t('Use your own model'),`
-    <p class="bodytext">${t('The lab works without a key. To write a new controller or repair a miss with AI, connect a provider that supports Chat Completions.')}</p>
-    <form id="provider-form" autocomplete="off" novalidate>
+    <div class="model-intro">
+      <p>${t('All presets, paths and local repairs work without a key.')}</p>
+      <h3 id="draft-title">${t('Try a custom release rule')}</h3>
+      <div class="model-drafts" role="group" aria-labelledby="draft-title">
+        ${drafts.map((draft,i)=>`<button type="button" data-advanced="${i}" aria-pressed="false">
+          ${icon(i?'Clock3':'ArrowUp')}<span>${esc(draft)}</span>${icon('Check')}
+        </button>`).join('')}
+      </div>
+      <p>${t('Choose a draft or write your own. A model can time the available moves and revise its program from a failed run. Each repair faces six local tests.')}</p>
+    </div>
+    <h3 id="provider-title">${t('Chat Completions provider')}</h3>
+    <form id="provider-form" aria-labelledby="provider-title" autocomplete="off" novalidate>
+      <p class="privacy">${icon('LockKeyhole')}<span>${t('Setup sends nothing. Generate & run sends the task and key directly to your provider. A model repair also sends the program and failure log. Use a trusted provider that allows browser requests. Fees may apply. Disconnect or reload to clear the key.')}</span></p>
       <md-outlined-text-field id="host-field" label="${t('API base URL')}" autocomplete="off" autocapitalize="off" spellcheck="false" required type="url" inputmode="url" placeholder="https://your-provider.com/v1"></md-outlined-text-field>
       <md-outlined-text-field id="model-field" label="${t('Model ID')}" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="${t('Model name from your provider')}" maxlength="160"></md-outlined-text-field>
       <md-outlined-text-field id="key-field" label="${t('API key')}" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" required placeholder="${t('Temporary or restricted key')}"></md-outlined-text-field>
-      <p class="privacy">${icon('LockKeyhole')}<span>${t('This tab keeps your key until you disconnect or reload. Each request sends your key and task directly to the provider above. Repairs also send the program and failure trace. Use a trusted service that accepts browser requests. Fees may apply.')}</span></p>
     </form>
     <div class="dialog-footer">
       <md-text-button type="button" id="disconnect">${current?t('Disconnect'):t('Stay local')}</md-text-button>
@@ -92,9 +106,30 @@ export function providers(current:Provider|undefined,onChoice:(v?:Provider)=>voi
   const key=el<MdOutlinedTextField>('key-field')
   host.value=current?.endpoint.replace(/\/chat\/completions$/,'')??''
   model.value=current?.model??''
+  const submit=dialog.querySelector<HTMLElement>('[form="provider-form"]')!
+  let draft:string|undefined
+  let changed=false
+  const reuse=()=>!!current && !changed
+  const label=()=>{submit.textContent=t(reuse()?(draft?'Use this draft':'Close'):'Enable for this tab')}
+  label()
+  const publishDraft=()=>{
+    if(draft) document.dispatchEvent(new CustomEvent('advancedtask',{detail:draft}))
+  }
+  const examples=dialog.querySelectorAll<HTMLButtonElement>('[data-advanced]')
+  examples.forEach((item,i)=>{
+    item.onclick=()=>{
+      draft=draft===drafts[i]?undefined:drafts[i]
+      examples.forEach((el,k)=>el.setAttribute('aria-pressed',String(draft===drafts[k])))
+      label()
+    }
+  })
   el('disconnect').onclick=()=>{key.value='';onChoice();void close();toast(t('Local controls enabled'))}
   host.oninput=()=>{key.value=''}
-  form.oninput=()=>{for (const field of [host,model,key]) field.error=false}
+  form.oninput=()=>{
+    changed=true
+    label()
+    for (const field of [host,model,key]) field.error=false
+  }
   // The text fields' native inputs live in separate shadow trees.
   form.onkeydown=e=>{
     if(e.key==='Enter'&&!e.isComposing&&!e.defaultPrevented){
@@ -104,6 +139,11 @@ export function providers(current:Provider|undefined,onChoice:(v?:Provider)=>voi
   }
   form.onsubmit=e=>{
     e.preventDefault()
+    if(reuse()){
+      publishDraft()
+      void close()
+      return
+    }
     let setting:Provider
     try {
       setting=configure(host.value,key.value,model.value)
@@ -117,6 +157,7 @@ export function providers(current:Provider|undefined,onChoice:(v?:Provider)=>voi
     }
     key.value=''
     onChoice(setting)
+    publishDraft()
     void close()
     toast(t('Ready to use {host}',{host:new URL(setting.endpoint).hostname}))
   }

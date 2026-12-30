@@ -18,7 +18,8 @@ function checkEvent(e:Intervention){
 
 export function validScene(s:Scenario) {
   if (!s || !int(s.seed,0,4294967295) || !['line','wave','bend','draw','still'].includes(s.track)) return false
-  if (!only(s,['seed','track','speed','phase','direction','sketch','center','stands','events'])) return false
+  if (!only(s,['seed','track','speed','phase','direction','sketch','center','stands','events','twin'])) return false
+  if (s.twin!==undefined && typeof s.twin!=='boolean') return false
   if (!Number.isFinite(s.speed)||s.speed<0||s.speed>.65||Math.abs(s.phase)>7||!Number.isFinite(s.phase)||![1,-1].includes(s.direction)) return false
   if (!point(s.center,.45,.47,-.03,.03)|| !Array.isArray(s.stands)||s.stands.length!==2||!s.stands.every(v=>point(v,-.001,.012,-.015,.015))) return false
   if (s.track==='draw'&&!s.sketch) return false
@@ -35,8 +36,8 @@ export function validScene(s:Scenario) {
 export function pack(spec:Experiment):string {
   if (!validScene(spec.scenario)) throw Error('This trial has too many changes to share. Try a shorter run.')
   // An explicit allowlist keeps raw task text, transient UI state and credentials out.
-  const {seed,track,speed,phase,direction,sketch,center,stands,events}=spec.scenario
-  const data=JSON.stringify([1,{seed,track,speed,phase,direction,sketch,center,stands,events},parsePolicy(spec.policy)])
+  const {seed,track,speed,phase,direction,sketch,center,stands,events,twin}=spec.scenario
+  const data=JSON.stringify([1,{seed,track,speed,phase,direction,sketch,center,stands,events,twin},parsePolicy(spec.policy)])
   if (data.length>14000) throw Error('Trial too large to share.')
   return '#m1.'+btoa(String.fromCharCode(...deflateSync(strToU8(data)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 }

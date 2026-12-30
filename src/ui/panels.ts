@@ -30,7 +30,7 @@ export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:bo
   const bytes=new TextEncoder().encode(JSON.stringify(diff?patch.candidate:p)).length
   const active=diff?patch.origin:origin
   html('program',`<div class="space"><h2>${t(active)}</h2><span class="tag">100 Hz</span></div>
-    <p class="support">${t(explanation[active])}</p>
+    <p class="support">${t(p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>
     ${patch?.eval.accepted?timing(patch.previous.frames,player.frames):sensorPanel()}
     ${patch?`<div class="patch-summary ${patch.eval.accepted?'ok':'bad'}">
       <h3>${icon(patch.eval.accepted?'CircleCheck':'CircleX')} ${t(patch.eval.accepted?'Patch accepted':'Patch rejected')}</h3>
@@ -45,7 +45,7 @@ export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:bo
     ${patch?`<table><thead><tr><th>${t('Replay test')}</th><th>${t('Before')}</th><th>${t('After')}</th></tr></thead>
       <tbody>${patch.eval.pairs.map(q=>`<tr><td>${esc(t(q.name))}</td><td>${t(q.before.success?'Pass':'Miss')}</td><td>${t(q.after.success?'Pass':'Miss')}</td></tr>`).join('')}</tbody></table>`:''}
     <div class="block"><h3>${t('What can the code see?')}</h3>
-      <p class="support">${t('It reads simulated positions, speed, acceleration, grip and time. The future path is hidden. Size counts only the JSON controller.')}</p></div>`)
+      <p class="support">${t('The program reads simulated motion, timing and readiness. It cannot see the future path. Size counts only the JSON controller.')}</p></div>`)
   sensors(player.current)
 }
 
@@ -104,6 +104,8 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
     return tip('Can it handle a speed change?','At 2.82 s the cup speeds up from 0.50 to 0.55 m/s. Watch when the fingers open.')
   }
   if(result)return tip('Replay','Scrub the timeline to inspect the drop.',action('code','View controller','CodeXml'))
+  if(spec.policy.steps.some(s=>s.motion==='toss'))return tip('Trick shot',
+    'The arm swings the red ball toward the white cup. Reverse the cups after release to make it miss.',action('code','View controller','CodeXml'))
   if(player.hasStarted)return tip(player.playing?'Try to throw it off':'Trial paused',
     'Reverse the cup or raise the wall. The controller reacts without calling a model.',action('code','View controller','CodeXml'))
   if(origin==='Starter')return tip('Can you make it miss?',

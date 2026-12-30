@@ -6,7 +6,7 @@ export type Pose = { p: Vec3; q: Quat }
 export type BallId = 'orange' | 'red'
 export type CupId = 'blue' | 'white'
 export type BlockedAction = 'reroute' | 'retreat' | 'wait'
-export type MissionStep = { ball: BallId; cup: CupId }
+export type MissionStep = { ball: BallId; cup: CupId; motion?: 'toss' }
 
 export interface Policy {
   steps: MissionStep[]
@@ -30,6 +30,8 @@ export interface Observation {
   clearance: number
   ready: boolean; blocked: boolean
   elapsed: number; attempt: number; step: number
+  /** Lead time from starting a throw to opening the jaws. Zero on a vertical drop. */
+  swing?: number
 }
 export interface Decision {
   aim: Vec2
@@ -49,6 +51,8 @@ export interface SimConfig {
   retries: number
   /** Initial blue cup pose, in the same range as StepInput. */
   start: Vec2
+  /** Drive the white cup on its own Y rail opposite the blue cup. */
+  twin?: boolean
   /** Optional small offset of each ball stand, for paired trials. */
   offset?: Partial<Record<BallId,Vec2>>
 }
@@ -68,7 +72,7 @@ export interface SimEvent {
   value?: number
   step?: number
 }
-export type Phase = 'idle' | 'approach' | 'grasp' | 'lift' | 'carry' | 'avoid' | 'hover' | 'release' | 'flight' | 'settle' | 'success' | 'failure'
+export type Phase = 'idle' | 'approach' | 'grasp' | 'lift' | 'carry' | 'avoid' | 'hover' | 'swing' | 'release' | 'flight' | 'settle' | 'success' | 'failure'
 export interface Frame {
   /** Seconds of simulated time since reset. */
   t: number
