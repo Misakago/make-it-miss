@@ -1,0 +1,5514 @@
+{
+  "namespace": "film-transfer-v1/03e5777c57e99a2ba29372ddfda066fc9953a4905a25c2d319ab7b0df1d4636b/",
+  "node": "v22.24.0",
+  "sha256": {
+    "experiments/paired/manifest.json": "14b12bb3bb3efbe47d612ae04d08004a53a818a081adf58b85ab61ef9af73f2e",
+    "experiments/holdout/manifest.json": "0cfe644218765506aaa9cb439bf372f1c600bb466acf1b9da9a744fb22f199f0",
+    "experiments/learning.json": "53bf030f616d10bbae227135efefebc327c362b9db075f76bac2f0552fd59e42",
+    "package.json": "f63cdccdfbcc5f750dc81536123db9dfcadd4471f814e03b48b0038e18d82f0a",
+    "package-lock.json": "483169047e162536a37aa4ffad8d734cc310a378661b1ea538492343e8f2dfb3",
+    "tsconfig.json": "fdba68363c9c7156a7dc82e198aebb0e7b4cfd68c0c7db24b61fef386c43063b",
+    "public/physics/panda.xml": "1add0705986290c591cd2d1b967991c096910d0acc0db32932e376237b4dc19f",
+    "src/contract.ts": "556af9411f55b6596a5d3fe87f8a8a8a5c0d4f3b9eb68390de0cb126646ac60c",
+    "src/lab/challenges.ts": "834023ab7007b8689b9c47ebdedbec8400542308277998491002055dbf278f21",
+    "src/lab/experiment.ts": "71ceb8f30a7b31c93789ce3be8771e99ed7b6c649f6b51ab50043487a6a99e5e",
+    "src/lab/share.ts": "5c9f60ecb3c86ad4ab8d5a5cd5446487464ad65014ef8d4d5ae9eca05a136c90",
+    "src/lab/track.ts": "58a2be9ac69d64d6a76157561c2b1997f0b0a1ada9e7cb5e9c38ea63f3b8c424",
+    "src/sim/index.ts": "0888055aca071d2ee9c6d7e9164a584c2ede5e50bd79f1a2a9c1b7976ac14cce",
+    "src/sim/plant.ts": "054152d65cd3ae4b0684df06da8a84a9aeba61142edcb0e9fcf1798573bcd366",
+    "src/sim/swing.ts": "86a1a2307febe4ae9d0228f1a05ebf50ef87d1d9fa3895c10550cf6829042ba2",
+    "src/policy/cases.ts": "4375d5615ce62b31050f288ff2b78ce47d8ccf427f0dae20604700c130e52cba",
+    "src/policy/display.ts": "16f70f11ca7a9ffcbcd232968f026650e0205803f0d9c2b46508efe9236bc5a5",
+    "src/policy/examples.ts": "599e00854e2e75b89efc70a0c1ba420165e7087da3e7ac42c0795dad1c3bd212",
+    "src/policy/expression.ts": "fdeea8b307dc75810a40812184004566d821e5c31427f9b6371df1b7af8af2c9",
+    "src/policy/index.ts": "9e645f5b1ae01175725566543280e32497e197a16f968d41a8f7e13ce1c59180",
+    "src/policy/local.ts": "0646cab1dc2744cc6b86a5edb080fd1f1b52cd3ccfdc8841b7dd943797abca63",
+    "src/policy/model.ts": "5b001229f089266980c560d2144c7c22fbd03bb0adada27840748eb37d30c5c5",
+    "src/policy/practice.ts": "ba3c2b44ecf99d5633c55849448d5398fe9e3921c416126dec60f3ec25258898",
+    "src/policy/program.ts": "6241be1a89c551bef985e7325021825f73df8ed09420e6c3eb5855f969a6f8fe",
+    "src/policy/prompts.ts": "3024fb848020684e367e24a7d9b20dfdc723a33498eeda53db534f8ef17753f1",
+    "src/policy/toss.ts": "0e4dec65866ad7e34fdd8df9d8d50809bf252ac87c898deb7066579ea4b2ddcf",
+    "experiments/transfer/manifest.json": "1f62ec365d27e83ecfb1a14bba42909836cd1da12467a879db841aaeef51e908",
+    "tools/policy/results/paired.ndjson": "99ffe9e83deaaca5a90de759ebaad83ab6d8565e314f8d539d12a684a62d05c1",
+    "experiments/transfer/trial/frozen.json": "03e5777c57e99a2ba29372ddfda066fc9953a4905a25c2d319ab7b0df1d4636b",
+    "src/lab/transfer.ts": "b1fbf28066eadbe447ccb45e0156b129c469994fb57d6c77e9ba70748fa5196a",
+    "tools/film-test/run.ts": "75a874090bdf1738169008fdf7b4ab6d69f79b9eeb875b1bbbafc46777f1a3ae",
+    "tools/film-test/protocol.md": "50946c8da9452708b51e8ad3b01d6d7623d14a7a570d5a7ab5f9c7435cae704d"
+  },
+  "runtime": {
+    "node_modules/@mujoco/mujoco/mujoco.js": "1568ac2412e411a05a0f769dccefd7dead4bfaf50346bd04d654965a9d4daa14",
+    "node_modules/@mujoco/mujoco/mujoco.wasm": "669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a",
+    "node_modules/fflate/esm/index.mjs": "bbf9aea1da4313c2cdba6d808881f180adb8a9e41b9e21c03572496275106ff5"
+  },
+  "policies": {
+    "before": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        },
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.12",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.36 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    },
+    "after": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        },
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.221",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.3512 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "w2": "(vy * vy - ay * (cupY - anchorY)) / (0.295 * 0.295)",
+        "drift": "w2 * t * t * t * (vy / 6 + ay * t / 24)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t - (swing ? drift : 0)",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    },
+    "hand": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        },
+        {
+          "ball": "red",
+          "cup": "white",
+          "motion": "toss"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "line": "swing ? max(0.20,anchorY) : anchorY",
+        "vz0": "1.21",
+        "flight": "(vz0 + sqrt(vz0 * vz0 + 2 * g * (0.353 - rim))) / g",
+        "t": "swing ? swing + delay + flight : delay + sqrt(2.0 * h / g)",
+        "w2": "(vy * vy - ay * (cupY - anchorY)) / (0.295 * 0.295)",
+        "drift": "w2 * t * t * t * (vy / 6 + ay * t / 24)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t - (swing ? drift : 0)",
+        "miss": "swing ? abs(line - y) : hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "line"
+      ],
+      "release": "miss <= 0.01 && (!swing || abs(ay) < 1.7)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "001",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 3293115983,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.367737,
+        "phase": 0.036221,
+        "center": [
+          0.45483,
+          0.004179
+        ],
+        "stands": [
+          [
+            0.000784,
+            -0.014049
+          ],
+          [
+            0.001635,
+            -0.000564
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "002",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 850576765,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.315302,
+        "phase": 1.989744,
+        "center": [
+          0.458507,
+          -0.004463
+        ],
+        "stands": [
+          [
+            0.009931,
+            -0.005266
+          ],
+          [
+            0.000199,
+            -0.01387
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "003",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 3189980253,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.377408,
+        "phase": 3.713172,
+        "center": [
+          0.456024,
+          0.009525
+        ],
+        "stands": [
+          [
+            0.006706,
+            0.003615
+          ],
+          [
+            0.005507,
+            0.009066
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "004",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 2976720666,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.319514,
+        "phase": 3.842688,
+        "center": [
+          0.460335,
+          -0.006246
+        ],
+        "stands": [
+          [
+            0.002125,
+            -0.01076
+          ],
+          [
+            0.011813,
+            0.001163
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "005",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 1101436114,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.360382,
+        "phase": 5.063604,
+        "center": [
+          0.464494,
+          0.003029
+        ],
+        "stands": [
+          [
+            0.006843,
+            -0.014169
+          ],
+          [
+            0.004307,
+            -0.012253
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "006",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 198528139,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.525789,
+        "phase": 0.771812,
+        "center": [
+          0.460638,
+          -0.008397
+        ],
+        "stands": [
+          [
+            -0.000331,
+            0.011454
+          ],
+          [
+            -0.000492,
+            -0.010967
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "007",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 4109539635,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.42839,
+        "phase": 2.062945,
+        "center": [
+          0.465965,
+          -0.010931
+        ],
+        "stands": [
+          [
+            0.001761,
+            -0.010864
+          ],
+          [
+            0.009778,
+            -0.003137
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "008",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 503807127,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.434519,
+        "phase": 2.789426,
+        "center": [
+          0.467705,
+          -0.001386
+        ],
+        "stands": [
+          [
+            -0.0007,
+            0.010325
+          ],
+          [
+            0.002594,
+            0.006605
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "009",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 274022915,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.49622,
+        "phase": 4.313203,
+        "center": [
+          0.45246,
+          0.018855
+        ],
+        "stands": [
+          [
+            -0.000371,
+            0.011303
+          ],
+          [
+            0.009994,
+            -0.000427
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "010",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 1375497004,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.524453,
+        "phase": 5.042665,
+        "center": [
+          0.453842,
+          -0.018953
+        ],
+        "stands": [
+          [
+            0.002879,
+            0.002408
+          ],
+          [
+            0.005856,
+            0.013139
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "011",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 1268514531,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.640537,
+        "phase": 0.734873,
+        "center": [
+          0.456378,
+          0.025697
+        ],
+        "stands": [
+          [
+            -0.000803,
+            0.007173
+          ],
+          [
+            -0.000531,
+            0.007519
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "012",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 736253795,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.630442,
+        "phase": 1.745599,
+        "center": [
+          0.45434,
+          -0.025576
+        ],
+        "stands": [
+          [
+            0.000959,
+            -0.001844
+          ],
+          [
+            0.000591,
+            0.00146
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "013",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 943278388,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.595465,
+        "phase": 2.970589,
+        "center": [
+          0.46804,
+          -0.014275
+        ],
+        "stands": [
+          [
+            0.005482,
+            -0.009215
+          ],
+          [
+            0.006786,
+            -0.001383
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "014",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 877508354,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.630305,
+        "phase": 4.442958,
+        "center": [
+          0.454319,
+          -0.011993
+        ],
+        "stands": [
+          [
+            0.007741,
+            -0.007048
+          ],
+          [
+            0.005124,
+            0.005057
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "015",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1266520283,
+        "track": "line",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.544257,
+        "phase": 5.523131,
+        "center": [
+          0.461973,
+          -0.025135
+        ],
+        "stands": [
+          [
+            0.006233,
+            -0.007407
+          ],
+          [
+            0.011845,
+            -0.012196
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "016",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 550821630,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.399352,
+        "phase": 1.066339,
+        "center": [
+          0.454413,
+          0.018784
+        ],
+        "stands": [
+          [
+            0.007682,
+            0.010632
+          ],
+          [
+            0.011095,
+            0.01411
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "017",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 3455589092,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.307622,
+        "phase": 2.242732,
+        "center": [
+          0.454458,
+          0.007937
+        ],
+        "stands": [
+          [
+            0.008047,
+            -0.011353
+          ],
+          [
+            0.005558,
+            -0.011702
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "018",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 470301365,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.392006,
+        "phase": 3.269041,
+        "center": [
+          0.452841,
+          -0.006541
+        ],
+        "stands": [
+          [
+            0.006225,
+            0.007026
+          ],
+          [
+            0.007614,
+            0.001346
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "019",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 3381843338,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.377895,
+        "phase": 4.234284,
+        "center": [
+          0.460167,
+          -0.01706
+        ],
+        "stands": [
+          [
+            0.006245,
+            -0.002489
+          ],
+          [
+            0.010494,
+            -0.004024
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "020",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 3919718589,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.413708,
+        "phase": 6.023377,
+        "center": [
+          0.456203,
+          -0.002163
+        ],
+        "stands": [
+          [
+            0.007101,
+            0.011238
+          ],
+          [
+            -0.000157,
+            0.01371
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "021",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 410382014,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.509591,
+        "phase": 0.40048,
+        "center": [
+          0.460432,
+          0.01193
+        ],
+        "stands": [
+          [
+            0.010903,
+            0.004073
+          ],
+          [
+            0.005724,
+            -0.004031
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "022",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 1873140851,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.462045,
+        "phase": 1.319286,
+        "center": [
+          0.457701,
+          -0.017393
+        ],
+        "stands": [
+          [
+            -0.000061,
+            -0.005973
+          ],
+          [
+            0.000248,
+            -0.008969
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "023",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 2404003377,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.523292,
+        "phase": 2.856674,
+        "center": [
+          0.451504,
+          0.005204
+        ],
+        "stands": [
+          [
+            0.011047,
+            0.00847
+          ],
+          [
+            0.004785,
+            -0.012277
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "024",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 2080507958,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.494638,
+        "phase": 4.599592,
+        "center": [
+          0.461753,
+          0.014978
+        ],
+        "stands": [
+          [
+            0.009044,
+            -0.012564
+          ],
+          [
+            0.003353,
+            0.001983
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "025",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 2258424132,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.443764,
+        "phase": 5.368495,
+        "center": [
+          0.465797,
+          0.020016
+        ],
+        "stands": [
+          [
+            0.009745,
+            -0.014792
+          ],
+          [
+            0.003328,
+            0.008269
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "026",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 580010874,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.620138,
+        "phase": 1.208291,
+        "center": [
+          0.451921,
+          -0.010463
+        ],
+        "stands": [
+          [
+            0.005651,
+            0.011549
+          ],
+          [
+            0.005716,
+            0.006514
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "027",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 3676631043,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.578425,
+        "phase": 1.824295,
+        "center": [
+          0.468128,
+          0.02274
+        ],
+        "stands": [
+          [
+            0.00772,
+            0.006806
+          ],
+          [
+            0.010142,
+            -0.010382
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "028",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 168240027,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.588525,
+        "phase": 3.410003,
+        "center": [
+          0.468417,
+          0.020024
+        ],
+        "stands": [
+          [
+            0.001748,
+            0.010428
+          ],
+          [
+            0.00789,
+            -0.007809
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "029",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 862579825,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.550603,
+        "phase": 4.640248,
+        "center": [
+          0.459006,
+          0.001669
+        ],
+        "stands": [
+          [
+            0.011557,
+            -0.00407
+          ],
+          [
+            0.006902,
+            -0.000185
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "030",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 2765453621,
+        "track": "line",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.54736,
+        "phase": 5.211036,
+        "center": [
+          0.452876,
+          0.014451
+        ],
+        "stands": [
+          [
+            0.001795,
+            -0.002432
+          ],
+          [
+            0.011105,
+            0.009688
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "031",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 67927833,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.300955,
+        "phase": 0.433544,
+        "center": [
+          0.46396,
+          -0.014412
+        ],
+        "stands": [
+          [
+            0.003021,
+            -0.011588
+          ],
+          [
+            0.001677,
+            -0.012137
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "032",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 139508658,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.310445,
+        "phase": 1.765734,
+        "center": [
+          0.454321,
+          -0.015518
+        ],
+        "stands": [
+          [
+            0.007646,
+            -0.005761
+          ],
+          [
+            0.009945,
+            -0.008825
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "033",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 1293042130,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.318333,
+        "phase": 3.462136,
+        "center": [
+          0.456004,
+          -0.004175
+        ],
+        "stands": [
+          [
+            0.00889,
+            0.005025
+          ],
+          [
+            0.007438,
+            -0.006838
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "034",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 1898721616,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.400226,
+        "phase": 4.398519,
+        "center": [
+          0.462936,
+          0.006315
+        ],
+        "stands": [
+          [
+            0.00432,
+            0.011783
+          ],
+          [
+            0.009276,
+            0.003713
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "035",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 1215832416,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.32586,
+        "phase": 5.532483,
+        "center": [
+          0.457541,
+          -0.025929
+        ],
+        "stands": [
+          [
+            0.010418,
+            -0.010213
+          ],
+          [
+            -0.000045,
+            -0.000793
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "036",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 2985736940,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.490458,
+        "phase": 0.704312,
+        "center": [
+          0.46388,
+          -0.015338
+        ],
+        "stands": [
+          [
+            0.000265,
+            0.013683
+          ],
+          [
+            0.006697,
+            -0.010188
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "037",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 1017639234,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.508424,
+        "phase": 1.304019,
+        "center": [
+          0.455975,
+          0.020037
+        ],
+        "stands": [
+          [
+            0.010535,
+            -0.004786
+          ],
+          [
+            0.002582,
+            -0.012822
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "038",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 63046881,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.500946,
+        "phase": 2.581101,
+        "center": [
+          0.458866,
+          0.026987
+        ],
+        "stands": [
+          [
+            0.002252,
+            0.014506
+          ],
+          [
+            0.008904,
+            0.004348
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "039",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 1792278167,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.460119,
+        "phase": 4.701756,
+        "center": [
+          0.461865,
+          -0.011581
+        ],
+        "stands": [
+          [
+            0.004694,
+            -0.001864
+          ],
+          [
+            0.005481,
+            0.004764
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "040",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 2666370240,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.476668,
+        "phase": 5.91351,
+        "center": [
+          0.465606,
+          -0.001622
+        ],
+        "stands": [
+          [
+            0.002878,
+            -0.002696
+          ],
+          [
+            0.004136,
+            0.000314
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "041",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 3630857553,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.596667,
+        "phase": 1.10125,
+        "center": [
+          0.461894,
+          -0.008035
+        ],
+        "stands": [
+          [
+            0.004814,
+            -0.001615
+          ],
+          [
+            0.001453,
+            0.012736
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "042",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1414203374,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.601053,
+        "phase": 1.308602,
+        "center": [
+          0.456185,
+          -0.009686
+        ],
+        "stands": [
+          [
+            0.000359,
+            0.004164
+          ],
+          [
+            0.009744,
+            0.003174
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "043",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 2333960817,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.598788,
+        "phase": 2.95332,
+        "center": [
+          0.459296,
+          -0.014358
+        ],
+        "stands": [
+          [
+            0.00523,
+            0.009884
+          ],
+          [
+            0.000255,
+            -0.008291
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "044",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 2696787158,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.549967,
+        "phase": 4.539706,
+        "center": [
+          0.451133,
+          0.025686
+        ],
+        "stands": [
+          [
+            0.008817,
+            -0.005535
+          ],
+          [
+            0.009254,
+            -0.008228
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "045",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 2518483283,
+        "track": "wave",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.545536,
+        "phase": 6.073122,
+        "center": [
+          0.455344,
+          0.002459
+        ],
+        "stands": [
+          [
+            0.004111,
+            -0.009776
+          ],
+          [
+            0.000464,
+            0.001287
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "046",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 21307318,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.30642,
+        "phase": 1.117146,
+        "center": [
+          0.459398,
+          -0.011727
+        ],
+        "stands": [
+          [
+            0.009021,
+            -0.003829
+          ],
+          [
+            0.001724,
+            -0.00394
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "047",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 207611332,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.328858,
+        "phase": 2.192075,
+        "center": [
+          0.468078,
+          0.009126
+        ],
+        "stands": [
+          [
+            -0.000979,
+            0.003894
+          ],
+          [
+            0.011857,
+            -0.005037
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "048",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 2406138271,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.388261,
+        "phase": 3.521639,
+        "center": [
+          0.467647,
+          0.001116
+        ],
+        "stands": [
+          [
+            0.008439,
+            -0.000686
+          ],
+          [
+            0.009495,
+            -0.002295
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "049",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 699906044,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.311745,
+        "phase": 4.231174,
+        "center": [
+          0.452927,
+          0.003896
+        ],
+        "stands": [
+          [
+            0.005643,
+            0.002776
+          ],
+          [
+            0.011291,
+            0.013418
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "050",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 2057506438,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.331739,
+        "phase": 5.932404,
+        "center": [
+          0.466439,
+          -0.024589
+        ],
+        "stands": [
+          [
+            0.008004,
+            -0.011916
+          ],
+          [
+            0.004492,
+            0.010432
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "051",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 4145393384,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.511324,
+        "phase": 0.15514,
+        "center": [
+          0.453764,
+          0.011871
+        ],
+        "stands": [
+          [
+            0.009355,
+            -0.00168
+          ],
+          [
+            0.008733,
+            0.012655
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "052",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 791435899,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.424504,
+        "phase": 1.419483,
+        "center": [
+          0.466991,
+          0.009076
+        ],
+        "stands": [
+          [
+            0.009306,
+            0.011886
+          ],
+          [
+            0.008305,
+            -0.009382
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "053",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 1128787033,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.457577,
+        "phase": 2.655673,
+        "center": [
+          0.462876,
+          0.019796
+        ],
+        "stands": [
+          [
+            0.00825,
+            0.00053
+          ],
+          [
+            0.00736,
+            0.003451
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "054",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 1693121279,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.438742,
+        "phase": 4.201837,
+        "center": [
+          0.45141,
+          -0.021906
+        ],
+        "stands": [
+          [
+            0.003214,
+            -0.013446
+          ],
+          [
+            0.010114,
+            -0.007612
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "055",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 185524926,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.475861,
+        "phase": 5.968795,
+        "center": [
+          0.462162,
+          -0.001691
+        ],
+        "stands": [
+          [
+            0.001285,
+            0.001392
+          ],
+          [
+            0.00789,
+            0.010708
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "056",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 1046123556,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.622303,
+        "phase": 0.054933,
+        "center": [
+          0.466903,
+          0.020186
+        ],
+        "stands": [
+          [
+            0.008534,
+            0.003917
+          ],
+          [
+            0.009912,
+            0.007934
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "057",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 2256961613,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.606448,
+        "phase": 1.315129,
+        "center": [
+          0.453946,
+          -0.011336
+        ],
+        "stands": [
+          [
+            0.010259,
+            -0.003103
+          ],
+          [
+            0.00779,
+            -0.014865
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "058",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 2261196148,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.570154,
+        "phase": 2.628465,
+        "center": [
+          0.462613,
+          -0.016671
+        ],
+        "stands": [
+          [
+            0.007796,
+            -0.009922
+          ],
+          [
+            0.006874,
+            -0.014389
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "059",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 3313040388,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.602524,
+        "phase": 4.22991,
+        "center": [
+          0.462899,
+          -0.002859
+        ],
+        "stands": [
+          [
+            0.003182,
+            -0.004017
+          ],
+          [
+            0.008818,
+            0.008947
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "060",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 714987333,
+        "track": "wave",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.552044,
+        "phase": 5.677902,
+        "center": [
+          0.464218,
+          -0.016806
+        ],
+        "stands": [
+          [
+            0.009229,
+            0.00438
+          ],
+          [
+            0.000077,
+            0.003575
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "061",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 1320000545,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.393617,
+        "phase": 0.599034,
+        "center": [
+          0.46036,
+          -0.020956
+        ],
+        "stands": [
+          [
+            0.00389,
+            -0.011656
+          ],
+          [
+            0.00654,
+            0.013822
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "062",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 2742520319,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.407924,
+        "phase": 2.35066,
+        "center": [
+          0.464163,
+          -0.002323
+        ],
+        "stands": [
+          [
+            0.004835,
+            -0.002094
+          ],
+          [
+            0.005861,
+            0.004613
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "063",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 1954271471,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.378932,
+        "phase": 2.740516,
+        "center": [
+          0.45336,
+          0.00501
+        ],
+        "stands": [
+          [
+            0.011246,
+            0.008016
+          ],
+          [
+            0.006715,
+            -0.013501
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "064",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 3584895786,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.357138,
+        "phase": 4.201803,
+        "center": [
+          0.454126,
+          -0.012477
+        ],
+        "stands": [
+          [
+            0.007262,
+            0.013572
+          ],
+          [
+            0.003355,
+            0.008607
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "065",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 1494355385,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.325579,
+        "phase": 5.388806,
+        "center": [
+          0.45333,
+          -0.021729
+        ],
+        "stands": [
+          [
+            0.010957,
+            -0.001992
+          ],
+          [
+            0.001028,
+            -0.004029
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "066",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 239755928,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.417209,
+        "phase": 0.074798,
+        "center": [
+          0.461643,
+          -0.008617
+        ],
+        "stands": [
+          [
+            0.000796,
+            0.005764
+          ],
+          [
+            0.002338,
+            0.014035
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "067",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 559748648,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.529562,
+        "phase": 2.350693,
+        "center": [
+          0.459776,
+          0.018946
+        ],
+        "stands": [
+          [
+            0.000966,
+            -0.009988
+          ],
+          [
+            0.004617,
+            0.001729
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "068",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 364524877,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.437859,
+        "phase": 2.933819,
+        "center": [
+          0.460246,
+          -0.003836
+        ],
+        "stands": [
+          [
+            0.005398,
+            0.004072
+          ],
+          [
+            0.001874,
+            0.006363
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "069",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 1180486997,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.430207,
+        "phase": 4.140683,
+        "center": [
+          0.458631,
+          -0.008281
+        ],
+        "stands": [
+          [
+            0.005191,
+            0.004644
+          ],
+          [
+            0.008795,
+            -0.008352
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "070",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 1809735629,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.456543,
+        "phase": 5.102955,
+        "center": [
+          0.467332,
+          -0.020786
+        ],
+        "stands": [
+          [
+            0.008851,
+            -0.013354
+          ],
+          [
+            0.010941,
+            -0.011787
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "071",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 3022463017,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.646372,
+        "phase": 0.159166,
+        "center": [
+          0.467342,
+          -0.023308
+        ],
+        "stands": [
+          [
+            0.010374,
+            -0.004992
+          ],
+          [
+            0.001716,
+            0.013865
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "072",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1690035537,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.628693,
+        "phase": 2.476184,
+        "center": [
+          0.455752,
+          0.010692
+        ],
+        "stands": [
+          [
+            -0.000898,
+            0.007722
+          ],
+          [
+            -0.000012,
+            -0.003663
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "073",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 1265583240,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.589216,
+        "phase": 2.851604,
+        "center": [
+          0.465342,
+          -0.021726
+        ],
+        "stands": [
+          [
+            0.004911,
+            -0.000829
+          ],
+          [
+            0.000859,
+            -0.006997
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "074",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 223075654,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.619698,
+        "phase": 4.640679,
+        "center": [
+          0.454504,
+          0.016484
+        ],
+        "stands": [
+          [
+            0.005674,
+            -0.014983
+          ],
+          [
+            -0.000055,
+            0.013196
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "075",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 3203956732,
+        "track": "bend",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.589507,
+        "phase": 5.798765,
+        "center": [
+          0.468736,
+          0.018524
+        ],
+        "stands": [
+          [
+            0.008716,
+            -0.001888
+          ],
+          [
+            0.005913,
+            -0.004672
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "076",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 1445666359,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.34779,
+        "phase": 0.260158,
+        "center": [
+          0.459536,
+          0.019302
+        ],
+        "stands": [
+          [
+            0.007841,
+            -0.014714
+          ],
+          [
+            0.009684,
+            0.013335
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "077",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 4164514875,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.307289,
+        "phase": 1.751005,
+        "center": [
+          0.460082,
+          0.005178
+        ],
+        "stands": [
+          [
+            0.005229,
+            -0.014128
+          ],
+          [
+            0.008734,
+            0.004681
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "078",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 3787965101,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.366844,
+        "phase": 3.22238,
+        "center": [
+          0.458691,
+          -0.004822
+        ],
+        "stands": [
+          [
+            0.003945,
+            -0.011951
+          ],
+          [
+            0.007538,
+            -0.005925
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "079",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 922565431,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.354957,
+        "phase": 4.014067,
+        "center": [
+          0.467006,
+          0.004039
+        ],
+        "stands": [
+          [
+            0.004043,
+            -0.009496
+          ],
+          [
+            0.008276,
+            0.001142
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "080",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 2437252792,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.405595,
+        "phase": 5.617871,
+        "center": [
+          0.457208,
+          -0.000441
+        ],
+        "stands": [
+          [
+            0.003081,
+            0.009807
+          ],
+          [
+            -0.000616,
+            0.011606
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "081",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 399232954,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.486904,
+        "phase": 0.637022,
+        "center": [
+          0.455223,
+          -0.016798
+        ],
+        "stands": [
+          [
+            0.011655,
+            0.014461
+          ],
+          [
+            0.004215,
+            0.007019
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "082",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 3190768353,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.513306,
+        "phase": 2.355003,
+        "center": [
+          0.452251,
+          -0.002712
+        ],
+        "stands": [
+          [
+            0.011502,
+            0.00505
+          ],
+          [
+            0.007283,
+            -0.001145
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "083",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 1134718315,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.464236,
+        "phase": 3.720596,
+        "center": [
+          0.464828,
+          0.000855
+        ],
+        "stands": [
+          [
+            0.010569,
+            0.004733
+          ],
+          [
+            0.001723,
+            -0.010937
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "084",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 3614444697,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.476197,
+        "phase": 4.376929,
+        "center": [
+          0.451446,
+          -0.010155
+        ],
+        "stands": [
+          [
+            0.00452,
+            0.003881
+          ],
+          [
+            0.00852,
+            0.004448
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "085",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 4092306226,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.518859,
+        "phase": 5.508673,
+        "center": [
+          0.464282,
+          0.013706
+        ],
+        "stands": [
+          [
+            0.006635,
+            0.006583
+          ],
+          [
+            0.005229,
+            0.006139
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "086",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 1222237872,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.580743,
+        "phase": 0.66989,
+        "center": [
+          0.455395,
+          0.018448
+        ],
+        "stands": [
+          [
+            -0.000007,
+            -0.003373
+          ],
+          [
+            0.008517,
+            -0.002796
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "087",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 2521850196,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.581303,
+        "phase": 2.437915,
+        "center": [
+          0.456546,
+          -0.00096
+        ],
+        "stands": [
+          [
+            0.001622,
+            0.00836
+          ],
+          [
+            0.011897,
+            0.00803
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "088",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 1285522087,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.576103,
+        "phase": 3.037356,
+        "center": [
+          0.45961,
+          -0.016708
+        ],
+        "stands": [
+          [
+            0.003114,
+            -0.014021
+          ],
+          [
+            0.009088,
+            0.014295
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "089",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 2176800263,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.645154,
+        "phase": 4.194534,
+        "center": [
+          0.455325,
+          -0.010299
+        ],
+        "stands": [
+          [
+            0.005971,
+            0.001832
+          ],
+          [
+            0.008649,
+            -0.014396
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "090",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1441480808,
+        "track": "bend",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.56472,
+        "phase": 5.357732,
+        "center": [
+          0.45267,
+          -0.021136
+        ],
+        "stands": [
+          [
+            -0.000659,
+            0.008314
+          ],
+          [
+            0.00289,
+            0.011189
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ]
+      }
+    },
+    {
+      "id": "091",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 1264402488,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.32248,
+        "phase": 0.780247,
+        "center": [
+          0.468624,
+          -0.021182
+        ],
+        "stands": [
+          [
+            0.006973,
+            -0.005848
+          ],
+          [
+            -0.000393,
+            0.005309
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -19,
+          -1,
+          17,
+          19,
+          11,
+          2,
+          -9,
+          -20,
+          -19
+        ]
+      }
+    },
+    {
+      "id": "092",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 2327105391,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.300051,
+        "phase": 1.531181,
+        "center": [
+          0.46876,
+          0.025976
+        ],
+        "stands": [
+          [
+            0.005754,
+            0.012822
+          ],
+          [
+            -0.000645,
+            -0.007582
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          0,
+          -17,
+          -19,
+          -11,
+          -2,
+          10,
+          21,
+          19,
+          0
+        ]
+      }
+    },
+    {
+      "id": "093",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 3184743570,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.386146,
+        "phase": 3.499459,
+        "center": [
+          0.465874,
+          -0.012485
+        ],
+        "stands": [
+          [
+            0.009307,
+            0.013526
+          ],
+          [
+            0.000657,
+            -0.013377
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -13,
+          -4,
+          12,
+          24,
+          16,
+          -3,
+          -15,
+          -16,
+          -13
+        ]
+      }
+    },
+    {
+      "id": "094",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 602949077,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.348644,
+        "phase": 3.930334,
+        "center": [
+          0.464427,
+          0.018813
+        ],
+        "stands": [
+          [
+            0.005739,
+            -0.000898
+          ],
+          [
+            0.000259,
+            -0.006282
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          7,
+          18,
+          16,
+          9,
+          0,
+          -14,
+          -23,
+          -13,
+          7
+        ]
+      }
+    },
+    {
+      "id": "095",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 3485265059,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.327,
+        "phase": 5.500509,
+        "center": [
+          0.4593,
+          -0.026939
+        ],
+        "stands": [
+          [
+            0.003816,
+            0.008483
+          ],
+          [
+            0.005372,
+            0.014441
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -17,
+          1,
+          13,
+          16,
+          15,
+          7,
+          -11,
+          -24,
+          -17
+        ]
+      }
+    },
+    {
+      "id": "096",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 3458550714,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.448338,
+        "phase": 1.051284,
+        "center": [
+          0.462119,
+          -0.018357
+        ],
+        "stands": [
+          [
+            0.001488,
+            -0.000052
+          ],
+          [
+            -0.000755,
+            -0.003939
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          5,
+          -6,
+          -14,
+          -20,
+          -13,
+          7,
+          22,
+          18,
+          5
+        ]
+      }
+    },
+    {
+      "id": "097",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 4272084986,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.478938,
+        "phase": 1.789969,
+        "center": [
+          0.466139,
+          -0.016103
+        ],
+        "stands": [
+          [
+            0.001684,
+            -0.010401
+          ],
+          [
+            0.003273,
+            0.005173
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          23,
+          19,
+          3,
+          -8,
+          -15,
+          -18,
+          -11,
+          8,
+          23
+        ]
+      }
+    },
+    {
+      "id": "098",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 1657274667,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.486613,
+        "phase": 3.231442,
+        "center": [
+          0.453259,
+          0.005949
+        ],
+        "stands": [
+          [
+            0.01187,
+            -0.012977
+          ],
+          [
+            0.009292,
+            0.013621
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -12,
+          -18,
+          -14,
+          -8,
+          4,
+          20,
+          22,
+          6,
+          -12
+        ]
+      }
+    },
+    {
+      "id": "099",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 32603205,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.481447,
+        "phase": 4.346506,
+        "center": [
+          0.464914,
+          0.009591
+        ],
+        "stands": [
+          [
+            -0.000851,
+            0.000098
+          ],
+          [
+            0.010973,
+            0.007289
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -5,
+          10,
+          15,
+          16,
+          11,
+          -5,
+          -21,
+          -21,
+          -5
+        ]
+      }
+    },
+    {
+      "id": "100",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 4206889385,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.527141,
+        "phase": 6.277743,
+        "center": [
+          0.455856,
+          0.00338
+        ],
+        "stands": [
+          [
+            0.003117,
+            0.003083
+          ],
+          [
+            0.006703,
+            -0.001424
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -3,
+          -17,
+          -23,
+          -10,
+          11,
+          19,
+          15,
+          7,
+          -3
+        ]
+      }
+    },
+    {
+      "id": "101",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 2789078540,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.648362,
+        "phase": 0.799247,
+        "center": [
+          0.467592,
+          -0.021756
+        ],
+        "stands": [
+          [
+            0.011093,
+            0.001018
+          ],
+          [
+            0.011505,
+            0.004633
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          10,
+          0,
+          -10,
+          -20,
+          -18,
+          0,
+          18,
+          20,
+          10
+        ]
+      }
+    },
+    {
+      "id": "102",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1183781992,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.546353,
+        "phase": 1.966769,
+        "center": [
+          0.461014,
+          -0.026408
+        ],
+        "stands": [
+          [
+            0.008817,
+            0.003684
+          ],
+          [
+            0.000987,
+            -0.008842
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -19,
+          -9,
+          12,
+          23,
+          16,
+          1,
+          -8,
+          -16,
+          -19
+        ]
+      }
+    },
+    {
+      "id": "103",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 86246076,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.536904,
+        "phase": 3.475338,
+        "center": [
+          0.462832,
+          -0.004203
+        ],
+        "stands": [
+          [
+            0.001041,
+            -0.005451
+          ],
+          [
+            0.003247,
+            0.014579
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          7,
+          -3,
+          -15,
+          -22,
+          -12,
+          8,
+          20,
+          16,
+          7
+        ]
+      }
+    },
+    {
+      "id": "104",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 3029279637,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.597148,
+        "phase": 4.168345,
+        "center": [
+          0.465631,
+          0.012315
+        ],
+        "stands": [
+          [
+            0.011111,
+            -0.000372
+          ],
+          [
+            0.003256,
+            0.01411
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          11,
+          21,
+          15,
+          5,
+          -4,
+          -16,
+          -22,
+          -10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "105",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1741800534,
+        "track": "draw",
+        "twin": true,
+        "direction": -1,
+        "speed": 0.61314,
+        "phase": 5.24079,
+        "center": [
+          0.462891,
+          0.006554
+        ],
+        "stands": [
+          [
+            0.011236,
+            -0.014928
+          ],
+          [
+            0.000211,
+            -0.013485
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -19,
+          -1,
+          18,
+          20,
+          11,
+          1,
+          -10,
+          -20,
+          -19
+        ]
+      }
+    },
+    {
+      "id": "106",
+      "band": 0,
+      "sector": 0,
+      "scenario": {
+        "seed": 156675188,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.392536,
+        "phase": 1.11117,
+        "center": [
+          0.468549,
+          -0.001035
+        ],
+        "stands": [
+          [
+            0.001153,
+            0.001441
+          ],
+          [
+            0.006858,
+            -0.001446
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          1,
+          19,
+          20,
+          9,
+          -2,
+          -11,
+          -20,
+          -17,
+          1
+        ]
+      }
+    },
+    {
+      "id": "107",
+      "band": 0,
+      "sector": 1,
+      "scenario": {
+        "seed": 2567947547,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.310239,
+        "phase": 1.467648,
+        "center": [
+          0.455125,
+          -0.010778
+        ],
+        "stands": [
+          [
+            0.009315,
+            -0.014697
+          ],
+          [
+            0.007121,
+            -0.006199
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -13,
+          -22,
+          -14,
+          -3,
+          7,
+          17,
+          21,
+          8,
+          -13
+        ]
+      }
+    },
+    {
+      "id": "108",
+      "band": 0,
+      "sector": 2,
+      "scenario": {
+        "seed": 1335946806,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.416008,
+        "phase": 2.771823,
+        "center": [
+          0.451696,
+          0.008824
+        ],
+        "stands": [
+          [
+            0.000165,
+            0.007818
+          ],
+          [
+            0.00703,
+            -0.009386
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -7,
+          -16,
+          -16,
+          -12,
+          -1,
+          16,
+          24,
+          12,
+          -7
+        ]
+      }
+    },
+    {
+      "id": "109",
+      "band": 0,
+      "sector": 3,
+      "scenario": {
+        "seed": 1589158507,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.321797,
+        "phase": 4.831867,
+        "center": [
+          0.461746,
+          -0.008576
+        ],
+        "stands": [
+          [
+            0.00836,
+            0.013242
+          ],
+          [
+            0.010062,
+            0.006463
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          18,
+          1,
+          -11,
+          -16,
+          -16,
+          -9,
+          10,
+          23,
+          18
+        ]
+      }
+    },
+    {
+      "id": "110",
+      "band": 0,
+      "sector": 4,
+      "scenario": {
+        "seed": 2000632433,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.394263,
+        "phase": 5.101681,
+        "center": [
+          0.461612,
+          -0.01087
+        ],
+        "stands": [
+          [
+            0.007767,
+            0.009893
+          ],
+          [
+            0.00216,
+            -0.010823
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          23,
+          19,
+          1,
+          -14,
+          -17,
+          -14,
+          -7,
+          9,
+          23
+        ]
+      }
+    },
+    {
+      "id": "111",
+      "band": 1,
+      "sector": 0,
+      "scenario": {
+        "seed": 2500727227,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.469756,
+        "phase": 0.4108,
+        "center": [
+          0.457597,
+          0.022547
+        ],
+        "stands": [
+          [
+            0.002124,
+            0.009074
+          ],
+          [
+            0.000624,
+            -0.008479
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -16,
+          2,
+          20,
+          21,
+          8,
+          -3,
+          -12,
+          -19,
+          -16
+        ]
+      }
+    },
+    {
+      "id": "112",
+      "band": 1,
+      "sector": 1,
+      "scenario": {
+        "seed": 3464815077,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.504808,
+        "phase": 1.905053,
+        "center": [
+          0.456512,
+          -0.007205
+        ],
+        "stands": [
+          [
+            0.003605,
+            0.004466
+          ],
+          [
+            0.005671,
+            0.000969
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -14,
+          -23,
+          -14,
+          6,
+          18,
+          17,
+          10,
+          0,
+          -14
+        ]
+      }
+    },
+    {
+      "id": "113",
+      "band": 1,
+      "sector": 2,
+      "scenario": {
+        "seed": 3933090020,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.456406,
+        "phase": 3.176375,
+        "center": [
+          0.460827,
+          0.020515
+        ],
+        "stands": [
+          [
+            0.000339,
+            0.007135
+          ],
+          [
+            0.003212,
+            0.000372
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          10,
+          16,
+          16,
+          10,
+          -5,
+          -21,
+          -21,
+          -5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "114",
+      "band": 1,
+      "sector": 3,
+      "scenario": {
+        "seed": 3205090870,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.486222,
+        "phase": 4.932911,
+        "center": [
+          0.45781,
+          0.00128
+        ],
+        "stands": [
+          [
+            0.002453,
+            0.001629
+          ],
+          [
+            0.008921,
+            0.006899
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -8,
+          -23,
+          -19,
+          -3,
+          9,
+          15,
+          17,
+          11,
+          -8
+        ]
+      }
+    },
+    {
+      "id": "115",
+      "band": 1,
+      "sector": 4,
+      "scenario": {
+        "seed": 3581628763,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.441982,
+        "phase": 5.416222,
+        "center": [
+          0.464044,
+          0.016666
+        ],
+        "stands": [
+          [
+            0.008425,
+            0.002554
+          ],
+          [
+            0.006477,
+            -0.01144
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          14,
+          23,
+          14,
+          -6,
+          -17,
+          -16,
+          -11,
+          -1,
+          14
+        ]
+      }
+    },
+    {
+      "id": "116",
+      "band": 2,
+      "sector": 0,
+      "scenario": {
+        "seed": 1925750092,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.559836,
+        "phase": 1.067748,
+        "center": [
+          0.468209,
+          -0.020653
+        ],
+        "stands": [
+          [
+            0.002599,
+            0.014425
+          ],
+          [
+            0.004754,
+            -0.007177
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -22,
+          -7,
+          13,
+          20,
+          14,
+          5,
+          -5,
+          -18,
+          -22
+        ]
+      }
+    },
+    {
+      "id": "117",
+      "band": 2,
+      "sector": 1,
+      "scenario": {
+        "seed": 1370653761,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.595241,
+        "phase": 2.270962,
+        "center": [
+          0.456081,
+          0.004151
+        ],
+        "stands": [
+          [
+            0.000538,
+            -0.001444
+          ],
+          [
+            0.008768,
+            -0.003125
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          -5,
+          10,
+          15,
+          16,
+          11,
+          -5,
+          -22,
+          -21,
+          -5
+        ]
+      }
+    },
+    {
+      "id": "118",
+      "band": 2,
+      "sector": 2,
+      "scenario": {
+        "seed": 2133494614,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.61619,
+        "phase": 3.350936,
+        "center": [
+          0.456947,
+          0.004783
+        ],
+        "stands": [
+          [
+            0.004067,
+            -0.00204
+          ],
+          [
+            0.003102,
+            -0.009154
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          10,
+          18,
+          15,
+          8,
+          -3,
+          -17,
+          -23,
+          -9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "119",
+      "band": 2,
+      "sector": 3,
+      "scenario": {
+        "seed": 122436247,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.558119,
+        "phase": 4.634533,
+        "center": [
+          0.459558,
+          0.00586
+        ],
+        "stands": [
+          [
+            0.010481,
+            0.002872
+          ],
+          [
+            0.001888,
+            0.009636
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          18,
+          4,
+          -16,
+          -22,
+          -12,
+          1,
+          10,
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "id": "120",
+      "band": 2,
+      "sector": 4,
+      "scenario": {
+        "seed": 1700918849,
+        "track": "draw",
+        "twin": true,
+        "direction": 1,
+        "speed": 0.537439,
+        "phase": 5.430753,
+        "center": [
+          0.463143,
+          -0.012263
+        ],
+        "stands": [
+          [
+            0.006735,
+            -0.011137
+          ],
+          [
+            0.005806,
+            0.003163
+          ]
+        ],
+        "events": [
+          {
+            "kind": "slip",
+            "tick": 95
+          },
+          {
+            "kind": "barrier",
+            "tick": 313,
+            "up": true
+          },
+          {
+            "kind": "reverse",
+            "tick": 844
+          }
+        ],
+        "sketch": [
+          15,
+          6,
+          -12,
+          -24,
+          -16,
+          2,
+          13,
+          16,
+          15
+        ]
+      }
+    }
+  ]
+}
