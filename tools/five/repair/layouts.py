@@ -1,7 +1,7 @@
 """Post hoc XY strata for every published shifted start. No simulation or rescore.
 
 Run from the repository root with the registered NumPy version.
-    python -B tools/five/repair/layouts.py [--revision] [--write]
+    python -B tools/five/repair/layouts.py [--revision | --frontier] [--write]
 The default checks the existing report byte for byte. --write creates it.
 """
 import argparse
@@ -28,6 +28,8 @@ PINS = {
                  '96419d96c361574d19679cef54220733b17623517724abacd9c0634253c67ba1'),
     'revision': ('0d25a5768b31e85f015ae0dd1043bb367e1f7cfc2a1b889134b36b941ebc8e84',
                  'b1e6136c05969affecf21b96af4b45ee0cc4cb329053c5996d475d05ddf038b6'),
+    'frontier': ('ffd83462b491662b794f3b449ae4663b9c5974090ffae708d661a8420573eb12',
+                 '1ac20ea1f968f29411ece240f991c39de3c8227f4958ff8ff802f1b69f7c2f38'),
 }
 # Standard horizontal bounds for each top-level scene body, in millimetres.
 # Buds swap sides. Their bounds use |x| with one centre required on each side.
@@ -44,7 +46,7 @@ GROUPS = ('within', 'spacing_only', 'outside_centres')
 
 
 def inputs(version):
-    src = FIVE if version == 'original' else FIVE/'next'
+    src = {'original': FIVE, 'revision': FIVE/'next', 'frontier': FIVE/'frontier'}[version]
     root = src/'evidence/primary'
     reg_sha, pulse = PINS[version]
     raw = (src/'registration.json').read_bytes()
@@ -65,7 +67,7 @@ def inputs(version):
     check((root/'seed.json').read_bytes() == encode(receipt), 'Schedule mismatch')
     summary = (root/'summary.json').read_bytes()
     seal = json.loads((root.parent/'check.json').read_bytes())
-    if version == 'revision':
+    if version != 'original':
         seal = seal['primary']
     check(digest(summary) == seal['summary_sha256'], 'Unsealed summary')
     if version == 'original':
@@ -142,10 +144,12 @@ def analyse(root, cell, ids, meta, policy):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--revision', action='store_true', help='Read the second published draw')
+    versions = p.add_mutually_exclusive_group()
+    versions.add_argument('--revision', action='store_true', help='Read the second published draw')
+    versions.add_argument('--frontier', action='store_true', help='Read the third published draw')
     p.add_argument('--write', action='store_true', help='Create the report if absent')
     args = p.parse_args()
-    version = 'revision' if args.revision else 'original'
+    version = 'frontier' if args.frontier else 'revision' if args.revision else 'original'
     root, seeds, summary, sha = inputs(version)
     policy = summary['policy_sha256']
     cells = {k:analyse(root,k,ids,summary['cells'][k],policy)

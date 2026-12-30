@@ -58,7 +58,7 @@ class Audit(unittest.TestCase):
         packed = [struct.pack('<B7d', *m) for m in moves]
         events = b''.join(b'S'+struct.pack('<II',768,1040)+raw[i]+b'M'+packed[i] for i in range(2))
         case = 'cube-standard-0000'
-        doc = dict(views=[0,.25], actions=[[i*.25,*m] for i,m in enumerate(moves)])
+        doc = dict(frames_s=[0,.25], actions=[[i*.25,*m] for i,m in enumerate(moves)])
         row = dict(views=2,moves=2,seconds=.5,trace_sha256=seal.digest(events),
                    rgb_sha256=seal.digest(raw[0]+raw[1]), action_sha256=seal.digest(b''.join(packed)))
         buf = BytesIO()

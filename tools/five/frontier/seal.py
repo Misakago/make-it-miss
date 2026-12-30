@@ -29,7 +29,7 @@ EARLIER_PROGRAMS = {
 }
 PINNED = {
     'frontier/assemble.py': '600b55f243b28e22918bedf11bfca4a20cc5c05f025f26a6e2dd6d5ef45db8b8',
-    'repair/seal.py': 'da50a0774e7e59ab582a5da283416ca73ae1061a08c6702545fa6ef8bd4ecf1d',
+    'repair/seal.py': 'f6751fa00dfc1a0e43ad0504302e234f72ace3ebfd1e26369b09aeec2e94531e',
     'crosscheck.py': 'bf7ac5d2d0569b42a7f5fa08b911c6673ea747f2a97f7acc1a2073c57c192462',
 }
 

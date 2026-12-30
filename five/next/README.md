@@ -2,6 +2,44 @@
 
 [4,050-byte original](../policy.py) · [4,405-byte revision](policy.py) · [New registration](registration.json) · [First test results](../evidence/primary/summary.json)
 
+## Second draw
+
+[See the failure that led to this edit](https://make-it-miss.togetherconsider.workers.dev/five/miss/) · [Inspect the ten groups](https://make-it-miss.togetherconsider.workers.dev/five/?v=2&results=1) · [Raw results](evidence/primary/) · [Reproduce the checks](evidence/REPLICATION.md)
+
+**49,999 / 50,000 on fresh starts.** All ten groups exceeded 99%. The new miss was a marker that rocked just too long. Both recovery groups passed all 5,000 trials each. The first and second programs have the same total on different starts. To estimate how a change transfers, compare the two versions on the same inputs.
+
+| MuJoCo task | Standard | Shifted start |
+| --- | ---: | ---: |
+| Arrange JEPA | 5,000 | 5,000 |
+| Bimanual quarter turn | 5,000 | 5,000 |
+| Two markers | 5,000 | [4,999](https://make-it-miss.togetherconsider.workers.dev/five/?v=2&results=1&cell=pens-ood&trial=4279) |
+| Seat both earbuds and close the lid | 5,000 | 5,000 |
+| Recover after two pushes | 5,000 | 5,000 |
+
+Every entry is out of 5,000. In [marker trial #4279](../analysis/pen/), the judge measured 250 ms of stability and required 300 ms. The diagnostic replay recorded 859 poses and matched the original RGB, command and trace digests. A separate [101-episode rerun](evidence/recheck.json) reproduced every decision to pass or fail, every command digest and 99 complete records. Two fresh camera streams differed. Supplying the rerun images in isolation reproduced the controller's transcript in all 101 cases.
+
+### Does splitting the colors transfer?
+
+We widened the direction of the two pushes to ±60° on 320 other layouts. Against identical opening images and force plans, the original program passed **264/320** and this one passed **295/320**. It gained 33 passes and lost two. The gains and losses include all layouts, whether or not pieces touched. [Inspect all 320 pairs](https://make-it-miss.togetherconsider.workers.dev/five/?v=2&transfer=1) or [check the raw data](evidence/transfer/). The [next change to the placement order](../analysis/clearance/) revisits these known cases.
+
+### Where it still fails
+
+Holding the camera fixed on the first image preserved 64 cube turns and lost 256 trials in the [camera controls](evidence/stress/summary.json). A 3 mm camera offset and ±0.6° rotation left only **25/64** successful recoveries. In a separate [paired test](../analysis/cue/), matching the speaker disks to the white shells dropped earbud success from 128/128 to 0/128. These are outside the primary score. They prompted [new measurements of shape and camera pose](../frontier/).
+
+### Artifact checks
+
+The primary summary SHA-256 is `79bf1249d1eecbb1e02076d73099cb6da8685a0c4abe465ca92a4a386a2825f4`. The offline packer initially looked for a timestamp list named `views` in `control.json`. The native recorder uses `frames_s` there and stores the count `views` in `record.json`. The first packaging attempt stopped before writing the archive. The corrected reader checks the original files directly. No input, policy, judge, sampling rule or outcome changed.
+
+~~~sh
+python -B tools/five/repair/seal.py verify --expect-manifest 6a2d7189a9dfdb2de7868956b77aa63c477a766357c67eea9e76fcfbb9109f2a
+python -B tools/five/repair/pen_diagnosis.py
+python -B tools/five/repair/layouts.py --revision
+~~~
+
+## 第二轮结果
+
+4,405 字节版在重新抽取的 5 万局中通过 49,999 局，十组最低 99.98%。唯一失手是扰动开局的插笔任务，红笔连续稳定时间差了 50 毫秒。首轮和第二轮抽到的开局不同。另用相同的 320 个宽方向推力开局配对比较，修改让 33 局从失败变成成功，也让 2 局从成功变成失败。第三版改写了放置顺序和相机校正，另用新开局检验。
+
 ## The failure
 
 The original controller passed 49,999 of 50,000 trials in our MuJoCo simulation. The one miss is `shoves-standard`, index 1371, seed 5765513359403292. It counts as a failure forever. The first score and its raw records are in [commit eb13bae](https://github.com/Misakago/make-it-miss/commit/eb13bae9eb3ae5409060481ce8eb6c60b91aef5f).

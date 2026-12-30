@@ -263,7 +263,9 @@ def capture_zip(root, cases):
 def trace(archive, case, run):
     """Recover the isolated worker's exact byte streams from recorded events."""
     data = json.loads(archive.read(case+'/control.json'))
-    views, moves = data['views'], data['actions']
+    # Experiment.save writes timestamps under frames_s. Only the result
+    # record uses views, which is a count rather than a list of times.
+    views, moves = data['frames_s'], data['actions']
     require(len(views) == run['views'] and len(moves) == run['moves'], 'Event count')
     image(archive.read(case+'/terminal.png'))  # Observer only, never in the input stream.
     rgb, actions, combined = sha256(), sha256(), sha256()
