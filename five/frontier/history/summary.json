@@ -1,0 +1,938 @@
+{
+  "schema": "five-frontier-development-v1",
+  "primary": false,
+  "sources": {
+    "a": {
+      "file": "sources/a.py",
+      "bytes": 4229,
+      "sha256": "997cf76be3f228e177eb067b9bd7f4ac74d2b7468bedfc8516746b5102b73b42"
+    },
+    "b": {
+      "file": "sources/b.py",
+      "bytes": 4288,
+      "sha256": "ec6876cfc1d7d1579d19a68b55eac14f9420471feceaaab15699364722fcb448"
+    },
+    "c": {
+      "file": "sources/c.py",
+      "bytes": 4276,
+      "sha256": "c9b483d5c589c5f97a60d24d2301cd92b8976c606198ae38a39511cc21978ea8"
+    },
+    "m1": {
+      "file": "sources/m1.py",
+      "bytes": 4508,
+      "sha256": "75aa644d7df3bdc98f5ea150bd2e84b4d93a9bde49c5885ce38e59be5bad5322"
+    },
+    "m2": {
+      "file": "sources/m2.py",
+      "bytes": 4865,
+      "sha256": "49e98fbc902b98271c6a015344a751393c893162fef1f85485856efb20488d51"
+    },
+    "m2b": {
+      "file": "sources/m2b.py",
+      "bytes": 4869,
+      "sha256": "bb12ad308f08df42679548409ae9bd3ecf2cee510d855fc7ce1c24df496d4c9d"
+    },
+    "m3": {
+      "file": "../policy.py",
+      "bytes": 4740,
+      "sha256": "a649648f60dbe798e2dccffb011fae6d6759b9b7ce48a0d8210f6f3d2a2dde66"
+    },
+    "dev": {
+      "file": "sources/dev.py",
+      "bytes": 2011,
+      "sha256": "84f29ed4d66d8d6f3174f87d1a2293738a18beafcc3d08d5747f9dc652d78f23"
+    },
+    "report": {
+      "file": "sources/report.py",
+      "bytes": 2968,
+      "sha256": "19f9ea54e1be7433dd265f5d69f24b555d6a6c09e63de71420ad4298c3afcc14"
+    },
+    "develop": {
+      "file": "sources/develop.py",
+      "bytes": 1580,
+      "sha256": "828d4660af668bb70aa918569c3eb02ededa3aa72461a6346509c6ab2de53d8f"
+    },
+    "cal": {
+      "file": "sources/cal.py",
+      "bytes": 1879,
+      "sha256": "7387074b7bf91088497f903d37285f566b2388167cea704998a92db654182353"
+    }
+  },
+  "batches": {
+    "a-0-20": {
+      "policy": "a",
+      "file": "logs/a-0-20.jsonl.gz",
+      "rows": 40,
+      "groups": {
+        "native-standard": {
+          "first": 0,
+          "last": 18,
+          "n": 10,
+          "success": 10,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 0,
+          "last": 18,
+          "n": 10,
+          "success": 10,
+          "failures": [],
+          "errors": []
+        },
+        "native-ood": {
+          "first": 1,
+          "last": 19,
+          "n": 10,
+          "success": 10,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 1,
+          "last": 19,
+          "n": 10,
+          "success": 10,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 29448,
+      "raw_sha256": "8318ae6ea9366f6c7d2ec0a457e66ce9cf926ab855b297e38390d61a610a46fe",
+      "gzip_sha256": "18349454bd83e4a0ca73d37e1fb0f06a9ea32caebfd2b8764a69e16b3a5c0627"
+    },
+    "a-20-100": {
+      "policy": "a",
+      "file": "logs/a-20-100.jsonl.gz",
+      "rows": 138,
+      "groups": {
+        "native-standard": {
+          "first": 20,
+          "last": 88,
+          "n": 35,
+          "success": 35,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 20,
+          "last": 88,
+          "n": 35,
+          "success": 35,
+          "failures": [],
+          "errors": []
+        },
+        "native-ood": {
+          "first": 21,
+          "last": 87,
+          "n": 34,
+          "success": 34,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 21,
+          "last": 87,
+          "n": 34,
+          "success": 34,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 101619,
+      "raw_sha256": "fe32437f194f59cc417fd14e02c6c301242b16890b01a62f96d0c0efc2d526c2",
+      "gzip_sha256": "0f06cc713c1919e342c61a6f355c0a00a3c7b2c71231e85017078609ea175bd0"
+    },
+    "a-89-31": {
+      "policy": "a",
+      "file": "logs/a-89-31.jsonl.gz",
+      "rows": 62,
+      "groups": {
+        "native-ood": {
+          "first": 89,
+          "last": 119,
+          "n": 16,
+          "success": 16,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 89,
+          "last": 119,
+          "n": 16,
+          "success": 16,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 90,
+          "last": 118,
+          "n": 15,
+          "success": 15,
+          "failures": [],
+          "errors": []
+        },
+        "native-standard": {
+          "first": 90,
+          "last": 118,
+          "n": 15,
+          "success": 15,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 45701,
+      "raw_sha256": "562bc33eb8e99701f7117ae39202cb10b8102f06f37c78573c476f84d71e390e",
+      "gzip_sha256": "591df7320f1f1ac7864876d2cf075a6f0ff49a5433f1aa0ebd8dcece1b1dc9cd"
+    },
+    "b-120-120": {
+      "policy": "b",
+      "file": "logs/b-120-120.jsonl.gz",
+      "rows": 48,
+      "groups": {
+        "native-standard": {
+          "first": 120,
+          "last": 142,
+          "n": 12,
+          "success": 12,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 120,
+          "last": 142,
+          "n": 12,
+          "success": 12,
+          "failures": [],
+          "errors": []
+        },
+        "native-ood": {
+          "first": 121,
+          "last": 143,
+          "n": 12,
+          "success": 12,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 121,
+          "last": 143,
+          "n": 12,
+          "success": 12,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 35394,
+      "raw_sha256": "0349a9bbecfeb52f02fb8876ac5633898fd402fbbef0d1a48406eb0954dc6189",
+      "gzip_sha256": "d3ed8509cff698f7f28ac3402d080833f23ce36d019813675ae798e4b34afd41"
+    },
+    "b-144-96": {
+      "policy": "b",
+      "file": "logs/b-144-96.jsonl.gz",
+      "rows": 192,
+      "groups": {
+        "native-standard": {
+          "first": 144,
+          "last": 238,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 144,
+          "last": 238,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "native-ood": {
+          "first": 145,
+          "last": 239,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 145,
+          "last": 239,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 141598,
+      "raw_sha256": "88e6711329e8f1c2955dc228865a15e5a8931a81efd7531c2c1414f8ab7ea517",
+      "gzip_sha256": "6cef18ae621e067c3d3b0567f74ccbf6b43b1376ffd406d9c670451f430b2f50"
+    },
+    "c-240-120": {
+      "policy": "c",
+      "file": "logs/c-240-120.jsonl.gz",
+      "rows": 240,
+      "groups": {
+        "native-standard": {
+          "first": 240,
+          "last": 358,
+          "n": 60,
+          "success": 60,
+          "failures": [],
+          "errors": []
+        },
+        "shell-standard": {
+          "first": 240,
+          "last": 358,
+          "n": 60,
+          "success": 60,
+          "failures": [],
+          "errors": []
+        },
+        "native-ood": {
+          "first": 241,
+          "last": 359,
+          "n": 60,
+          "success": 60,
+          "failures": [],
+          "errors": []
+        },
+        "shell-ood": {
+          "first": 241,
+          "last": 359,
+          "n": 60,
+          "success": 60,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 176994,
+      "raw_sha256": "618d4fd7552b0f7c52aeefb6c82df619154f4f8c79d854775d7cad9f863185bc",
+      "gzip_sha256": "9fd40523ad83144156a44dbc552fd121dfe37bcd5adb9d7fb45cf86f871048c5"
+    },
+    "m1": {
+      "policy": "m1",
+      "file": "logs/m1.jsonl.gz",
+      "rows": 96,
+      "groups": {
+        "wide": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "wide-ood": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 74163,
+      "raw_sha256": "9109e438d8e52929838362251bb0bd81128999293686499d987a61e43a9135fa",
+      "gzip_sha256": "2883c34e90349418f73efdfdf248703dfc9e9236fc1d70e857457a3fc997166e"
+    },
+    "m1more": {
+      "policy": "m1",
+      "file": "logs/m1more.jsonl.gz",
+      "rows": 1536,
+      "groups": {
+        "wide": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        },
+        "wide-ood": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        },
+        "shoves": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        },
+        "shoves-ood": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        },
+        "letters": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        },
+        "letters-ood": {
+          "first": 48,
+          "last": 303,
+          "n": 256,
+          "success": 256,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 1159081,
+      "raw_sha256": "bf44606d144074fe4b48885f93dc6b81b12deed8874b122ede8f15e8edbfb346",
+      "gzip_sha256": "b0d4495ff64450df925fb2b6a9d32d5271b8ecf7a7be2954ca0483f621c48cce"
+    },
+    "m2": {
+      "policy": "m2",
+      "file": "logs/m2.jsonl.gz",
+      "rows": 0,
+      "groups": {},
+      "bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83"
+    },
+    "m2b": {
+      "policy": "m2b",
+      "file": "logs/m2b.jsonl.gz",
+      "rows": 0,
+      "groups": {},
+      "bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83"
+    },
+    "m2b2": {
+      "policy": "m2b",
+      "file": "logs/m2b2.jsonl.gz",
+      "rows": 240,
+      "groups": {
+        "shoves-cal-ood": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "wide-cal-ood": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "letters-cal-ood": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "wide": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        },
+        "shoves-ood": {
+          "first": 0,
+          "last": 47,
+          "n": 48,
+          "success": 48,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 183557,
+      "raw_sha256": "1dff0a7163e0597695985fafc013437aad6ff4dbc90261317729a163d71a30d5",
+      "gzip_sha256": "a3ee26a61d46adab20a1c0f39212821dab2a4b87ba1741eff03558358719b281"
+    },
+    "m3d": {
+      "policy": "m3",
+      "file": "logs/m3d.jsonl.gz",
+      "rows": 840,
+      "groups": {
+        "earbuds": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "earbuds-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "wide-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "shoves-cal-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "wide-cal-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "letters-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        },
+        "shoves-ood": {
+          "first": 432,
+          "last": 551,
+          "n": 120,
+          "success": 120,
+          "failures": [],
+          "errors": []
+        }
+      },
+      "bytes": 637164,
+      "raw_sha256": "56df95ebe2ffb094021bf7e8df9a1ac8d7fe0e9eaf57772e2b4de66a6750b1f2",
+      "gzip_sha256": "0a9954f1bab6a23e5f60156c4eb9bc6cff6973a0c8907cb0e27cc9f1ccf300ad"
+    }
+  },
+  "earbud_comparisons": {
+    "a": {
+      "pairs": 120,
+      "differing_ids": {
+        "rgb_sha256": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "action_sha256": [
+          37
+        ],
+        "score": [
+          37
+        ],
+        "ok": []
+      }
+    },
+    "b": {
+      "pairs": 120,
+      "differing_ids": {
+        "rgb_sha256": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "action_sha256": [
+          139
+        ],
+        "score": [
+          139
+        ],
+        "ok": []
+      }
+    },
+    "c": {
+      "pairs": 120,
+      "differing_ids": {
+        "rgb_sha256": [
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359
+        ],
+        "action_sha256": [],
+        "score": [],
+        "ok": []
+      }
+    }
+  },
+  "unscored_starts": {
+    "m2": "Rejected API references",
+    "m2b": "Uninitialized test camera filter"
+  },
+  "recorded_rows": 3432
+}
