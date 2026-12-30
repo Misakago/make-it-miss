@@ -1,0 +1,659 @@
+{
+  "batch_sha256": "0fd8d3fa2bf316ade021af8aae96a25d035d49b78b8c5908fb3570f584133b35",
+  "condition_order": [
+    "native",
+    "blank",
+    "frozen",
+    "previous",
+    "stickers",
+    "dim",
+    "calibration"
+  ],
+  "counts": {
+    "blank": {
+      "failed": 320,
+      "n": 320,
+      "success": 0
+    },
+    "calibration": {
+      "failed": 51,
+      "n": 320,
+      "success": 269
+    },
+    "dim": {
+      "failed": 0,
+      "n": 320,
+      "success": 320
+    },
+    "frozen": {
+      "failed": 256,
+      "n": 320,
+      "success": 64
+    },
+    "native": {
+      "failed": 0,
+      "n": 320,
+      "success": 320
+    },
+    "previous": {
+      "failed": 320,
+      "n": 320,
+      "success": 0
+    },
+    "stickers": {
+      "failed": 0,
+      "n": 320,
+      "success": 320
+    }
+  },
+  "episodes": 2240,
+  "layouts": 320,
+  "note": "Raw counts include every episode. The registered RGB pairing checks failed. No paired effects are reported. Indices are zero-based within each task. A layout can fail both checks. Hash differences alone do not identify the cause.",
+  "opening_mismatch_count": 20,
+  "opening_mismatches": [
+    {
+      "index": 2,
+      "opening_sha256": {
+        "blank": "f94f33ffb196477ce2af5a51a5aedd0efd439caef2de500b462b268da05d31fd",
+        "calibration": "f94f33ffb196477ce2af5a51a5aedd0efd439caef2de500b462b268da05d31fd",
+        "dim": "82de673879ac7d6b2351712f4ea1b831fdc013531e731ef96bbbba18a0d2fdc9",
+        "frozen": "82de673879ac7d6b2351712f4ea1b831fdc013531e731ef96bbbba18a0d2fdc9",
+        "native": "f94f33ffb196477ce2af5a51a5aedd0efd439caef2de500b462b268da05d31fd",
+        "previous": "82de673879ac7d6b2351712f4ea1b831fdc013531e731ef96bbbba18a0d2fdc9",
+        "stickers": "f94f33ffb196477ce2af5a51a5aedd0efd439caef2de500b462b268da05d31fd"
+      },
+      "seed": 7187431419949774,
+      "task": "letters"
+    },
+    {
+      "index": 15,
+      "opening_sha256": {
+        "blank": "96ac7eea7b92ce10d07d25b54b42a92b49cc06796f3cf0a1ad4536bce5e49175",
+        "calibration": "37eef9269e3bf895efbee221dc4b0da076f732f6868953e83d15d74709060649",
+        "dim": "fd557f7b5383b45a04e31924b9ed72e3d43e27e593940db3cf210f9a9af44233",
+        "frozen": "fd557f7b5383b45a04e31924b9ed72e3d43e27e593940db3cf210f9a9af44233",
+        "native": "96ac7eea7b92ce10d07d25b54b42a92b49cc06796f3cf0a1ad4536bce5e49175",
+        "previous": "fd557f7b5383b45a04e31924b9ed72e3d43e27e593940db3cf210f9a9af44233",
+        "stickers": "61a4dcb4cc031a932d28132b43d30513835c6c29fb50c0c941dd9513cc399365"
+      },
+      "seed": 1541457852721903,
+      "task": "letters"
+    },
+    {
+      "index": 17,
+      "opening_sha256": {
+        "blank": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100",
+        "calibration": "77b96368c49148d0814b238fc5c217b074fb37349c74a962c641467c310858d0",
+        "dim": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100",
+        "frozen": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100",
+        "native": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100",
+        "previous": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100",
+        "stickers": "77717f5c11f291848848e85aba24e0d1796a01a1adfae420bcc606a454f3a100"
+      },
+      "seed": 6599586570535414,
+      "task": "letters"
+    },
+    {
+      "index": 30,
+      "opening_sha256": {
+        "blank": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32",
+        "calibration": "1ae8470e2a8c44760b79ece8fa51b4d62f317c220c147d72d220093d23a6ff46",
+        "dim": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32",
+        "frozen": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32",
+        "native": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32",
+        "previous": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32",
+        "stickers": "9b6c3e31df2f50cf31839f9419762ad199b3b8a7c10ebd53066dbd450f437c32"
+      },
+      "seed": 8684204172685507,
+      "task": "letters"
+    },
+    {
+      "index": 45,
+      "opening_sha256": {
+        "blank": "6a17b4833b5656a3d27ccf63527d017a59782a5378cee5f426df7f898d4748ef",
+        "calibration": "6d1d6e77a4a66689121a7d005623c5ac2e3193dff6df01c8c4edf8ec737a9365",
+        "dim": "6d1d6e77a4a66689121a7d005623c5ac2e3193dff6df01c8c4edf8ec737a9365",
+        "frozen": "6d1d6e77a4a66689121a7d005623c5ac2e3193dff6df01c8c4edf8ec737a9365",
+        "native": "6a17b4833b5656a3d27ccf63527d017a59782a5378cee5f426df7f898d4748ef",
+        "previous": "6a17b4833b5656a3d27ccf63527d017a59782a5378cee5f426df7f898d4748ef",
+        "stickers": "6d1d6e77a4a66689121a7d005623c5ac2e3193dff6df01c8c4edf8ec737a9365"
+      },
+      "seed": 4907837949599817,
+      "task": "letters"
+    },
+    {
+      "index": 46,
+      "opening_sha256": {
+        "blank": "53bcb4e2d71ebb41db1b956a102120473b9469a838dde4958c4d32f25024f955",
+        "calibration": "91a3842595ce4886ba7f4bf7cb62bdebc317d8b1cd4f9f985fb95e27a717bce8",
+        "dim": "91a3842595ce4886ba7f4bf7cb62bdebc317d8b1cd4f9f985fb95e27a717bce8",
+        "frozen": "91a3842595ce4886ba7f4bf7cb62bdebc317d8b1cd4f9f985fb95e27a717bce8",
+        "native": "91a3842595ce4886ba7f4bf7cb62bdebc317d8b1cd4f9f985fb95e27a717bce8",
+        "previous": "53bcb4e2d71ebb41db1b956a102120473b9469a838dde4958c4d32f25024f955",
+        "stickers": "91a3842595ce4886ba7f4bf7cb62bdebc317d8b1cd4f9f985fb95e27a717bce8"
+      },
+      "seed": 6266047114974817,
+      "task": "letters"
+    },
+    {
+      "index": 47,
+      "opening_sha256": {
+        "blank": "59330d5eacb480ac93cdebba46ffce8dbc10e0c01d8eabde53aca8d8525529a9",
+        "calibration": "4a6cde8c151771def0fa95f167fc4646d8f0e07386b157e6d5735e809150a067",
+        "dim": "2eac081a54ef7797628c615d54950df9684d06947e8ffa8b60ba10058f6fb498",
+        "frozen": "2eac081a54ef7797628c615d54950df9684d06947e8ffa8b60ba10058f6fb498",
+        "native": "4a6cde8c151771def0fa95f167fc4646d8f0e07386b157e6d5735e809150a067",
+        "previous": "8d965af61cb7024592d0856bc9227057111637c02509eb612e3630589493d95f",
+        "stickers": "59330d5eacb480ac93cdebba46ffce8dbc10e0c01d8eabde53aca8d8525529a9"
+      },
+      "seed": 6075818235810220,
+      "task": "letters"
+    },
+    {
+      "index": 23,
+      "opening_sha256": {
+        "blank": "2bab69c69dc35413cd73421f95099894460060ff49e74cb12bf2c8b736231d13",
+        "calibration": "2bab69c69dc35413cd73421f95099894460060ff49e74cb12bf2c8b736231d13",
+        "dim": "746da6ebc69aa92e1ec19e383411d9d3b07f4aa7f9261556b85dd0f4454613d8",
+        "frozen": "2bab69c69dc35413cd73421f95099894460060ff49e74cb12bf2c8b736231d13",
+        "native": "d35052d6c17ecdcce3a57d71b323f769eefeddd0afc0765933980bc5fcd66d5f",
+        "previous": "df47ba6ca4ac09bf7014fcb6f7403d3035f57d86fb8dc01f3e497b788225d32a",
+        "stickers": "746da6ebc69aa92e1ec19e383411d9d3b07f4aa7f9261556b85dd0f4454613d8"
+      },
+      "seed": 3296153604652392,
+      "task": "cube"
+    },
+    {
+      "index": 32,
+      "opening_sha256": {
+        "blank": "a161c9391b5ef2ba237d08c8009b5a90fcd06a20fe2429190d427cbda8285bea",
+        "calibration": "6265643618aa7cffa5c93e415b32134182d9147c2440e40b3d232c6e3dd25165",
+        "dim": "067217ff8ab6a6a94eec76953420ff4d8ce86a287372bfe90472159974e5e2d2",
+        "frozen": "791eb8f4151f97bd56824677abb115e73a427ea76e35791e79417d741516e64c",
+        "native": "067217ff8ab6a6a94eec76953420ff4d8ce86a287372bfe90472159974e5e2d2",
+        "previous": "8a576fd203abe4efd0af07e8ae3e806fb794194bc130736aee85ad6c0f93ccdb",
+        "stickers": "ffbcd3509856dd7d9258443e116036b53bd8356c4a076cbbe65aba0330e495c6"
+      },
+      "seed": 1793009229524364,
+      "task": "cube"
+    },
+    {
+      "index": 48,
+      "opening_sha256": {
+        "blank": "7f5d10e4cbc8a0b931cc909537881dc9a039d6cb6d9543d0ccafabb46bf8da2d",
+        "calibration": "7f5d10e4cbc8a0b931cc909537881dc9a039d6cb6d9543d0ccafabb46bf8da2d",
+        "dim": "7f5d10e4cbc8a0b931cc909537881dc9a039d6cb6d9543d0ccafabb46bf8da2d",
+        "frozen": "abf578e085cdb3977899e1d621fabfac3c6fef15ac0ff750154e112bd18c2e53",
+        "native": "64ac5df2733a5bd66eced3a1c2b5f03fc376ffed99cc879ada9c839b5bfa3356",
+        "previous": "968c9c3c8832fe95b60cd2b9c2da13dd64609bebb0aa38c6b9c505dc267c804c",
+        "stickers": "7f5d10e4cbc8a0b931cc909537881dc9a039d6cb6d9543d0ccafabb46bf8da2d"
+      },
+      "seed": 7930776455697120,
+      "task": "cube"
+    },
+    {
+      "index": 3,
+      "opening_sha256": {
+        "blank": "39cfd159075498bcbbeee6c9a28a374c1ed76021388cc5f090a6b402e723b79b",
+        "calibration": "54ac21da6a82a3e1b43182d07d0d6afe8328107491158fba9fd345205d079025",
+        "dim": "39cfd159075498bcbbeee6c9a28a374c1ed76021388cc5f090a6b402e723b79b",
+        "frozen": "54ac21da6a82a3e1b43182d07d0d6afe8328107491158fba9fd345205d079025",
+        "native": "39cfd159075498bcbbeee6c9a28a374c1ed76021388cc5f090a6b402e723b79b",
+        "previous": "39cfd159075498bcbbeee6c9a28a374c1ed76021388cc5f090a6b402e723b79b",
+        "stickers": "54ac21da6a82a3e1b43182d07d0d6afe8328107491158fba9fd345205d079025"
+      },
+      "seed": 1495991938425476,
+      "task": "pens"
+    },
+    {
+      "index": 14,
+      "opening_sha256": {
+        "blank": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+        "calibration": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+        "dim": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+        "frozen": "2f652e3db2effff446e39780257b68929a33ab9e8a288f449945797e6addbdd0",
+        "native": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+        "previous": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+        "stickers": "2f652e3db2effff446e39780257b68929a33ab9e8a288f449945797e6addbdd0"
+      },
+      "seed": 4156504267745550,
+      "task": "pens"
+    },
+    {
+      "index": 20,
+      "opening_sha256": {
+        "blank": "d6ace8509ce66cd788997827dcab4123fa317f1ebd5d170c98ee8ae160b509c7",
+        "calibration": "ce5513871ce3bf31d5ce98d2fe2e23484919148d2f7d39046d883877e09af128",
+        "dim": "d6ace8509ce66cd788997827dcab4123fa317f1ebd5d170c98ee8ae160b509c7",
+        "frozen": "d6ace8509ce66cd788997827dcab4123fa317f1ebd5d170c98ee8ae160b509c7",
+        "native": "d6ace8509ce66cd788997827dcab4123fa317f1ebd5d170c98ee8ae160b509c7",
+        "previous": "ce5513871ce3bf31d5ce98d2fe2e23484919148d2f7d39046d883877e09af128",
+        "stickers": "ce5513871ce3bf31d5ce98d2fe2e23484919148d2f7d39046d883877e09af128"
+      },
+      "seed": 3493931412606489,
+      "task": "pens"
+    },
+    {
+      "index": 3,
+      "opening_sha256": {
+        "blank": "b9ecbdc76c1b6055ca9bc61f9730fe1b3630ef5b8e90521696b01d7a39469fcb",
+        "calibration": "b9ecbdc76c1b6055ca9bc61f9730fe1b3630ef5b8e90521696b01d7a39469fcb",
+        "dim": "2924e49b90e89374e58bb2cd2d2edb7bc087dfe85f66d5e221d3d9434a0c2ff8",
+        "frozen": "9d39ff7dc19ce5da4dfeaa2181f54fce8bf427503ba13628130405ee9b6f83d7",
+        "native": "b9ecbdc76c1b6055ca9bc61f9730fe1b3630ef5b8e90521696b01d7a39469fcb",
+        "previous": "b9ecbdc76c1b6055ca9bc61f9730fe1b3630ef5b8e90521696b01d7a39469fcb",
+        "stickers": "86793f7084539ae273b6114dfaab74f3df598b14ee99c06e4ff0a32eabccb3a2"
+      },
+      "seed": 2079368958631940,
+      "task": "earbuds"
+    },
+    {
+      "index": 19,
+      "opening_sha256": {
+        "blank": "5000e93b83c369a6a19f43542b317abd8263e92fc615012860480f66343c09b5",
+        "calibration": "b33f213dae2855cb67405898d12b4696dc6d23eaeb1e17d28496095ac9086e9b",
+        "dim": "5000e93b83c369a6a19f43542b317abd8263e92fc615012860480f66343c09b5",
+        "frozen": "5000e93b83c369a6a19f43542b317abd8263e92fc615012860480f66343c09b5",
+        "native": "e2ad86a726cf6b27c15a7eee108d81d07d3f261b2cfaf22bd5cb9478fb35b695",
+        "previous": "b33f213dae2855cb67405898d12b4696dc6d23eaeb1e17d28496095ac9086e9b",
+        "stickers": "5000e93b83c369a6a19f43542b317abd8263e92fc615012860480f66343c09b5"
+      },
+      "seed": 2812995195882250,
+      "task": "earbuds"
+    },
+    {
+      "index": 38,
+      "opening_sha256": {
+        "blank": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "calibration": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "dim": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "frozen": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "native": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "previous": "c1bada968b2297acb63835e1f393dfaa212488e8703d9d91ac3b7275988bb106",
+        "stickers": "03cdb51f2cf62f1c7e44e225aff58bb483812e1e90fa066eb1f39fd79aae73e7"
+      },
+      "seed": 3289552309006216,
+      "task": "earbuds"
+    },
+    {
+      "index": 51,
+      "opening_sha256": {
+        "blank": "82b559556d6068bd419d26ac3c6b412f392fda5a16e675bf16f759c0b86d0e41",
+        "calibration": "82b559556d6068bd419d26ac3c6b412f392fda5a16e675bf16f759c0b86d0e41",
+        "dim": "82b559556d6068bd419d26ac3c6b412f392fda5a16e675bf16f759c0b86d0e41",
+        "frozen": "b332ef8e9b84fee8bcbf7ff0c67d83037a748a7c4fe8826878a53b9a3ac447b3",
+        "native": "b332ef8e9b84fee8bcbf7ff0c67d83037a748a7c4fe8826878a53b9a3ac447b3",
+        "previous": "0c8806c7ba8d3e2b9b00a605332316806c242c323c975134ed8950369afc4bf8",
+        "stickers": "0c8806c7ba8d3e2b9b00a605332316806c242c323c975134ed8950369afc4bf8"
+      },
+      "seed": 1519261790581556,
+      "task": "earbuds"
+    },
+    {
+      "index": 5,
+      "opening_sha256": {
+        "blank": "c92af3fe5a3e1a59ca37f9e7bb26ab1d9592e7044222919b29b2f546d62dcd7b",
+        "calibration": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475",
+        "dim": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475",
+        "frozen": "da5c5aaef55451d1314b25ed4a96311c647dd6f161d8b04c72983fa835ad7d79",
+        "native": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475",
+        "previous": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475",
+        "stickers": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475"
+      },
+      "seed": 6996115989462527,
+      "task": "shoves"
+    },
+    {
+      "index": 28,
+      "opening_sha256": {
+        "blank": "1094468ce82be858084a6c029e64ea8db71f12f4459414ae167bdba62a5fec94",
+        "calibration": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d",
+        "dim": "dbd2b022eacf795d6e031bc94d4faaffee3f13885ca21e5250427061738a8301",
+        "frozen": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d",
+        "native": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d",
+        "previous": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d",
+        "stickers": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d"
+      },
+      "seed": 4381830919161537,
+      "task": "shoves"
+    },
+    {
+      "index": 59,
+      "opening_sha256": {
+        "blank": "7d0e31e85379babee74000c36a7d2eb7ee55c4ecfa07a915e0f7e09ec945cf4d",
+        "calibration": "7b4c16656bb1c3110b196e51581ad1a7ef2459addfea7a60cf3c070890f920c4",
+        "dim": "7b4c16656bb1c3110b196e51581ad1a7ef2459addfea7a60cf3c070890f920c4",
+        "frozen": "7b4c16656bb1c3110b196e51581ad1a7ef2459addfea7a60cf3c070890f920c4",
+        "native": "7d0e31e85379babee74000c36a7d2eb7ee55c4ecfa07a915e0f7e09ec945cf4d",
+        "previous": "7d0e31e85379babee74000c36a7d2eb7ee55c4ecfa07a915e0f7e09ec945cf4d",
+        "stickers": "7d0e31e85379babee74000c36a7d2eb7ee55c4ecfa07a915e0f7e09ec945cf4d"
+      },
+      "seed": 4929700971879373,
+      "task": "shoves"
+    }
+  ],
+  "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+  "previous_mismatch_count": 11,
+  "previous_mismatches": [
+    {
+      "expected_sha256": "96ac7eea7b92ce10d07d25b54b42a92b49cc06796f3cf0a1ad4536bce5e49175",
+      "index": 16,
+      "previous_index": 15,
+      "previous_seed": 1541457852721903,
+      "seed": 8717702658795488,
+      "shown_sha256": "1e19a7567070f48e95d52a46ba1d9d12028cc015f090ca03039cdfd2d69f72da",
+      "task": "letters"
+    },
+    {
+      "expected_sha256": "6a17b4833b5656a3d27ccf63527d017a59782a5378cee5f426df7f898d4748ef",
+      "index": 46,
+      "previous_index": 45,
+      "previous_seed": 4907837949599817,
+      "seed": 6266047114974817,
+      "shown_sha256": "6d1d6e77a4a66689121a7d005623c5ac2e3193dff6df01c8c4edf8ec737a9365",
+      "task": "letters"
+    },
+    {
+      "expected_sha256": "d35052d6c17ecdcce3a57d71b323f769eefeddd0afc0765933980bc5fcd66d5f",
+      "index": 24,
+      "previous_index": 23,
+      "previous_seed": 3296153604652392,
+      "seed": 6342790994217792,
+      "shown_sha256": "2bab69c69dc35413cd73421f95099894460060ff49e74cb12bf2c8b736231d13",
+      "task": "cube"
+    },
+    {
+      "expected_sha256": "067217ff8ab6a6a94eec76953420ff4d8ce86a287372bfe90472159974e5e2d2",
+      "index": 33,
+      "previous_index": 32,
+      "previous_seed": 1793009229524364,
+      "seed": 7005626685786831,
+      "shown_sha256": "8a576fd203abe4efd0af07e8ae3e806fb794194bc130736aee85ad6c0f93ccdb",
+      "task": "cube"
+    },
+    {
+      "expected_sha256": "39cfd159075498bcbbeee6c9a28a374c1ed76021388cc5f090a6b402e723b79b",
+      "index": 4,
+      "previous_index": 3,
+      "previous_seed": 1495991938425476,
+      "seed": 2823994202593094,
+      "shown_sha256": "54ac21da6a82a3e1b43182d07d0d6afe8328107491158fba9fd345205d079025",
+      "task": "pens"
+    },
+    {
+      "expected_sha256": "3f82aba935293ab61eaac24d3f4c1419adb5e1c5a2c6be294718a9f0e79d3690",
+      "index": 15,
+      "previous_index": 14,
+      "previous_seed": 4156504267745550,
+      "seed": 5284472503465158,
+      "shown_sha256": "2f652e3db2effff446e39780257b68929a33ab9e8a288f449945797e6addbdd0",
+      "task": "pens"
+    },
+    {
+      "expected_sha256": "b9ecbdc76c1b6055ca9bc61f9730fe1b3630ef5b8e90521696b01d7a39469fcb",
+      "index": 4,
+      "previous_index": 3,
+      "previous_seed": 2079368958631940,
+      "seed": 1106171106593704,
+      "shown_sha256": "87921b7d19e1c06b92a95a470a4496367b7352150f54637942e63fdfa8e17aa0",
+      "task": "earbuds"
+    },
+    {
+      "expected_sha256": "e2ad86a726cf6b27c15a7eee108d81d07d3f261b2cfaf22bd5cb9478fb35b695",
+      "index": 20,
+      "previous_index": 19,
+      "previous_seed": 2812995195882250,
+      "seed": 5791289082957916,
+      "shown_sha256": "5000e93b83c369a6a19f43542b317abd8263e92fc615012860480f66343c09b5",
+      "task": "earbuds"
+    },
+    {
+      "expected_sha256": "b332ef8e9b84fee8bcbf7ff0c67d83037a748a7c4fe8826878a53b9a3ac447b3",
+      "index": 52,
+      "previous_index": 51,
+      "previous_seed": 1519261790581556,
+      "seed": 405114508606267,
+      "shown_sha256": "82b559556d6068bd419d26ac3c6b412f392fda5a16e675bf16f759c0b86d0e41",
+      "task": "earbuds"
+    },
+    {
+      "expected_sha256": "26fbe23a3d7da4b15b6e96a6d7e338b5d0be74a1fc06d60436ab33de71335475",
+      "index": 6,
+      "previous_index": 5,
+      "previous_seed": 6996115989462527,
+      "seed": 3516240130363885,
+      "shown_sha256": "e8cb98b97194102ad3b3ca9258875cd4122e99718bb5f3322c52619ee73e29dd",
+      "task": "shoves"
+    },
+    {
+      "expected_sha256": "6ac4d945d1d507c0548f75a94411b0e4c7487f2896463505e7ee08d5d79ae85d",
+      "index": 29,
+      "previous_index": 28,
+      "previous_seed": 4381830919161537,
+      "seed": 3444207431930614,
+      "shown_sha256": "1094468ce82be858084a6c029e64ea8db71f12f4459414ae167bdba62a5fec94",
+      "task": "shoves"
+    }
+  ],
+  "primary": false,
+  "protocol_sha256": "df82aee4b23565ed5ce91341549d8ed765dca53314eb3660dabbb97c67bfb0cf",
+  "registration_sha256": "5c050bd3e6267bbe4034a46341c1dd40d6dc5ae2a5e8809895a94d81a1d8ecc9",
+  "schema": "five-original-stress-diagnostic-v1",
+  "seed_sha256": "c4ac23673b2414407d6443706b1487b238cea8835c8efbf378399ee84ab6dec4",
+  "status": "REJECTED",
+  "strict_pairing": false,
+  "task_order": [
+    "letters",
+    "cube",
+    "pens",
+    "earbuds",
+    "shoves"
+  ],
+  "tasks": {
+    "cube": {
+      "counts": {
+        "blank": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "calibration": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "dim": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "frozen": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "native": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "previous": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "stickers": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "75674a9c8f00200ce8b490bd2c3cb46c912c1bb7f02df746ba850060dc8e21dc",
+      "rows_sha256": "bdfb63971829eafab3329194dc58d258182fe707fc351aeec3640ab4054d1fcd"
+    },
+    "earbuds": {
+      "counts": {
+        "blank": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "calibration": {
+          "failed": 1,
+          "n": 64,
+          "success": 63
+        },
+        "dim": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "frozen": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "native": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "previous": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "stickers": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "7b6799d108a546bdb0162ce8a626de0978290e5b8c5eb8be400c49c1571a2ea7",
+      "rows_sha256": "b469beb64b4b844d7e3322da7a70fea138fc1d5bf0ba938443377ab957e8fb2f"
+    },
+    "letters": {
+      "counts": {
+        "blank": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "calibration": {
+          "failed": 15,
+          "n": 64,
+          "success": 49
+        },
+        "dim": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "frozen": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "native": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "previous": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "stickers": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "069f100ffba3a304c8ab170a85a8043d69bebba686fea6d20fcdc4f31cbbbf3c",
+      "rows_sha256": "2c78da93d29d93583f3c8f8ffc5ddd43d557d16a6af3c1a3385b32dc0726bd37"
+    },
+    "pens": {
+      "counts": {
+        "blank": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "calibration": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "dim": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "frozen": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "native": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "previous": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "stickers": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "2982c2ef360457e226e6ef207bd274321871f68c7c1ba1f8e06309ac39c26596",
+      "rows_sha256": "f35af0d519fde949bb6b7e79cd3ae6ddebe30b882dac29268f152759e655d832"
+    },
+    "shoves": {
+      "counts": {
+        "blank": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "calibration": {
+          "failed": 35,
+          "n": 64,
+          "success": 29
+        },
+        "dim": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "frozen": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "native": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        },
+        "previous": {
+          "failed": 64,
+          "n": 64,
+          "success": 0
+        },
+        "stickers": {
+          "failed": 0,
+          "n": 64,
+          "success": 64
+        }
+      },
+      "gzip_sha256": "78f09d1d67312a0038c5912d1f9f357388be4a3f491ee35e3c59840976327878",
+      "rows_sha256": "9aa6741d797c1ee2a460159c1a7522676133da3631909fcea5209c0846fcf440"
+    }
+  }
+}
