@@ -6,7 +6,7 @@ import type { Player } from './player'
 const viewed='make-it-miss.quick-start.v1'
 export function showLesson(){
   const query=new URLSearchParams(location.search)
-  if(location.hash.startsWith('#m1.') || query.has('challenge') || query.get('tour')==='0')return false
+  if(location.hash.startsWith('#m1.') || query.has('challenge') || query.has('shot') || query.get('tour')==='0')return false
   if(query.get('tour')==='1')return true
   try { return localStorage.getItem(viewed)!=='seen' } catch {return true}
 }

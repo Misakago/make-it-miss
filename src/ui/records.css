@@ -1,0 +1,89 @@
+/* The dialog's native scroll area owns the table and the pinned legend. */
+#dialog .records {
+  font-size:.9375rem;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+#dialog .records table {
+  border-spacing:0;
+  table-layout:fixed;
+  width:100%;
+  margin-top:8px;
+  font-size:.875rem;
+}
+#dialog .records .trial {width:34%}
+#dialog .records :is(th,td) {padding:0;text-align:center}
+#dialog .records th {font-weight:550}
+#dialog .records th:first-child {text-align:start}
+#dialog .records thead {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--md-dialog-container-color);
+}
+#dialog .records thead th {
+  padding-block:8px 10px;
+  border-bottom:1px solid var(--d-line);
+  font-size:.8125rem;
+}
+#dialog .record-controls {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 0;
+}
+#dialog .record-controls button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  gap:6px;
+  padding:4px 14px;
+  border:1px solid var(--d-line);
+  border-radius:24px;
+  font-size:.875rem;
+  font-weight:540;
+  color:var(--d-ink);
+}
+#dialog .record-controls b {font-weight:600}
+#dialog .record-controls [aria-pressed=true] {
+  background:var(--md-sys-color-secondary-container);
+  color:var(--md-sys-color-on-secondary-container);
+  border-color:transparent;
+}
+#dialog #record-last {
+  margin-inline-start:auto;
+  padding-inline:6px;
+  gap:2px;
+  color:var(--d-accent);
+  border:0;
+  white-space:nowrap;
+}
+#dialog #record-last svg {width:18px;height:18px}
+#dialog .records tbody :is(th,td) {border-bottom:1px solid var(--d-line)}
+#dialog .records tbody th {font-weight:440;line-height:1.35}
+#dialog .records tbody b {font-weight:630;color:var(--d-ink);margin-inline-end:4px}
+#dialog .records small {display:block;font-size:.8125rem;margin-top:3px}
+#dialog .records tr[aria-current] {background:var(--d-tint)}
+#dialog .records a {
+  display:grid;
+  place-items:center;
+  min-height:60px;
+  border-radius:18px;
+  scroll-margin-block:112px 8px;
+}
+#dialog .records .hit {color:var(--green)}
+#dialog .records .miss {color:var(--rust)}
+#dialog .records :is(a,button):focus-visible {outline:3px solid var(--d-accent);outline-offset:-4px}
+#dialog .records :is(a,button):active {background:var(--d-tint)}
+@media (hover:hover) {
+  #dialog .records .hit:hover {background:var(--green-bg)}
+  #dialog .records .miss:hover {background:var(--rust-bg)}
+  #dialog .record-controls button:hover {background:var(--d-tint);color:var(--d-ink)}
+}
+@media (max-width:400px) {
+  #dialog .records table {font-size:.8125rem}
+  #dialog .record-controls {gap:4px}
+  #dialog .record-controls button {gap:4px;padding-inline:9px;font-size:.8125rem}
+  #dialog .records tbody b {margin-inline-end:0}
+}

@@ -34,6 +34,10 @@ export class Player {
   private due=0
   private pending:Intervention[]=[]
   private evaluation?:Pending
+  private recording?:{resolve:(frames:Frame[])=>void; reject:(error:Error)=>void}
+  get reference(){return this.before}
+  private priorProgram?:Policy
+  get referencePolicy(){return this.priorProgram}
   private stage?:Stage
   private left?:Stage
   private before?:Frame[]
@@ -90,6 +94,7 @@ export class Player {
   private fail(message:string){
     this.error=true;this.playing=false
     this.evaluation?.reject(new Error(message));this.evaluation=undefined
+    this.recording?.reject(new Error(message));this.recording=undefined
     this.events.fault(message)
   }
   private tryBoot(){
@@ -108,6 +113,11 @@ export class Player {
       case 'pair': this.evaluation?.report(message.pair);break
       case 'evaluated':this.evaluation?.resolve(message); this.evaluation=undefined;break
       case 'frames':{
+        if(this.recording){
+          this.recording.resolve(message.frames)
+          this.recording=undefined
+          return
+        }
         const initial=!this.frames.length
         if (this.preview) {
           const {from,rate,autoplay}=this.preview
@@ -212,7 +222,7 @@ export class Player {
           const label=el(which+'-label')
           const released=f.phase==='flight'||f.phase==='release'||f.phase==='settle'
           const result=f.result
-          let message=t(which==='after'?'After':'Before')
+          let message=this.priorProgram?t(which==='after'?'Fitted':'Unfitted'):t(which==='after'?'After':'Before')
           if(result){
             message+=' · '+t(result.success?'Caught':'Missed')
           } else if(released) message+=' · '+t('Released')
@@ -331,7 +341,7 @@ export class Player {
     this.setRateLabel()
     this.play()
   }
-  async compare(frames:Frame[]){
+  async compare(frames:Frame[],program?:Policy){
     this.single()
     const id=++this.comparisonId
     const before=document.createElement('div')
@@ -344,7 +354,7 @@ export class Player {
     el('arena').classList.add('split')
     const left=await createScene(before.querySelector('canvas')!,dark())
     if (id!==this.comparisonId) { left.dispose();return }
-    this.before=frames;this.left=left
+    this.before=frames;this.left=left;this.priorProgram=program
     left.setDark(dark())
     this.resize()
     left.setPath(pathPoints(this.spec.scenario),this.spec.scenario.twin)
@@ -355,7 +365,7 @@ export class Player {
     const active=!!this.left
     this.left?.dispose()
     this.clearRate()
-    this.before=this.left=undefined
+    this.before=this.left=this.priorProgram=undefined
     this.index=Math.min(this.index,Math.max(0,this.lastIndex))
     el('reference-view')?.remove();show('after-label',false)
     el('arena').classList.remove('split')
@@ -398,6 +408,16 @@ export class Player {
     this.playing=autoplay
     this.transport()
   }
+  /** A fresh episode without eligibility tests. Neither program is being edited. */
+  record(spec:Experiment):Promise<Frame[]> {
+    this.pause()
+    this.live=false
+    const id=++this.id
+    return new Promise((resolve,reject)=>{
+      this.recording={resolve,reject}
+      this.send({kind:'record',id,spec})
+    })
+  }
   validate(spec:Experiment,candidate:Policy,report:(pair:TestPair)=>void) {
     this.pause()
     this.live=false
@@ -426,7 +446,7 @@ export class Player {
   }
   pause(){this.playing=false;this.transport();this.events.state()}
   play(){
-    if (!this.ready||this.evaluation) return
+    if (!this.ready||this.evaluation||this.recording) return
     if(this.finished) {
       this.index=0
       if(this.comparing){this.camera(this.spec.policy.steps.some(s=>s.motion)?'main':'close',0);this.manual=false}

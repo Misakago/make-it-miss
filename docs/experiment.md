@@ -2,13 +2,13 @@
 
 [简体中文](experiment.zh-CN.md)
 
-In [Teach the throw](https://make-it-miss.togetherconsider.workers.dev/?challenge=learn&lang=en), one missed throw supplies the measurements for a local timing rule. On 96 new throws, catches rose from **86 to 96**. A handwritten reference also caught all 96. The [two-ball test](#two-moving-cups-in-480-runs) and the [240-scene drop test](#frozen-comparison-on-240-scenes) evaluate different programs.
+In [Teach the throw](https://make-it-miss.togetherconsider.workers.dev/?challenge=learn&lang=en), the browser fits a timing rule to one miss. In the [film challenge](#the-film-challenge-on-120-new-starts), the robot caught both balls in **105/120** runs, up from **98/120** before fitting. A handwritten rule matched it.
 
 ## What we mean by heuristic learning
 
 Jiayi Weng’s [Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/) motivates a loop in which experience changes an executable rule. The [robotics example](https://trinkle23897.github.io/beating-neural-nets/#en-robotics) suggests writing a controller once and running it repeatedly. [Code as Policies](https://code-as-policies.github.io/) provides earlier examples of language models writing robot programs with feedback.
 
-Between trials, a failure can change the program. The throw lesson [fits a rule locally](../src/sim/learn.ts). The vertical drop uses an [archived edit by Qwen3.8-27B](../experiments/learning.json). The [Trick shot preset](../src/policy/toss.ts) combines that drop with a handwritten throw. Choosing [Try with two balls](../src/lab/transfer.ts) after the lesson keeps the rule you fitted and changes the mission. The published two-ball test used the preset.
+Between trials, a failure can change the program. The throw lesson [fits a rule locally](../src/sim/learn.ts). The vertical drop uses an [archived edit by Qwen3.8-27B](../experiments/learning.json). The [Trick shot preset](../src/policy/toss.ts) combines that drop with a handwritten throw. Choosing [Try with two balls](../src/lab/transfer.ts) after the lesson keeps the rule you fitted and changes the mission. The film follows this route.
 
 Within each trial, the fixed program reads observations every 10 ms until it commits. A new observation can change the decision without changing the program. No model call or weight update occurs in this loop.
 
@@ -40,9 +40,17 @@ Each program ran once on each of [96 new scenes](../experiments/transfer/manifes
 
 The design crossed those bands with two phase directions and twelve starting-phase sectors, varying rail center and ball support. The target kept the same sinusoidal dynamics with no interventions. Developers supplied the swing, motion hypothesis and candidate formulas. This tests one fitted rule under new starts. It cannot separate calibration from prediction order or tell us how often another training miss would yield a good rule.
 
+## The film challenge on 120 new starts
+
+After the earlier two-cup study and its post hoc replay, we [preregistered 120 new starts](../tools/film-test/README.md). We changed only the task list in the three frozen programs above. Each faced the film’s pull, rising gate and reversal request at fixed times. The filmed example was excluded.
+
+The fitted rule kept all 98 prior successes and added seven. The handwritten rule completed the same 105 missions. All three matched on the orange stage. Nine starts had no drop window. All six remaining fitted-rule misses followed reversal requests that arrived after the swing decision.
+
+In [scene 011](https://make-it-miss.togetherconsider.workers.dev/?shot=11&play=1&compare=1), starting the swing 150 ms later turned a miss into a catch. In [scene 013](https://make-it-miss.togetherconsider.workers.dev/?shot=13&play=1), the arm committed at 8.34 s. The reversal request came before the fingers opened but too late to retime the throw. [Replay all 120 scenes](film-trials.md).
+
 ## Two moving cups in 480 runs
 
-The [preregistered test](../tools/holdout/protocol.md) compared four programs on 96 new starts, then replayed 24 of those starts under stress. The [selected demo](trick-shot.md) set the clock baseline and contributed no scored row. The frozen preset dropped orange into blue with the archived rule, then threw red into white with a handwritten fourth-order predictor and known shuttle amplitude.
+The [earlier preregistered test](../tools/holdout/protocol.md) compared four programs on 96 starts, then replayed 24 of those starts under stress. The [selected demo](trick-shot.md) set the clock baseline and contributed no scored row. The frozen preset dropped orange into blue with the archived rule, then threw red into white with a handwritten fourth-order predictor and known shuttle amplitude.
 
 | Program | Orange caught | Both caught | Both in stress replays |
 | --- | ---: | ---: | ---: |

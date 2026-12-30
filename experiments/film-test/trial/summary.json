@@ -1,0 +1,197 @@
+{
+  "revision": "301037d90186557536415415dee729dce5133015",
+  "manifest": "6283373e7df506c266e224941689c5329f185c5b9dca942a7050260e57320795",
+  "rows": "284d201509a6097bfe71c0b5f10b727590b9ddb1864828409c9b10de586c71fa",
+  "primary": {
+    "n": 120,
+    "stats": {
+      "before": {
+        "orange": 111,
+        "second": 111,
+        "swung": 111,
+        "opened": 111,
+        "red": 98,
+        "both": 98,
+        "failures": {
+          "orange / No release window": 9,
+          "red / Missed cup": 13
+        },
+        "requests": {
+          "slip": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "barrier": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "reverse": {
+            "delivered": 120,
+            "timing": {
+              "after": 11,
+              "before": 99,
+              "noSwing": 9,
+              "sameTick": 1
+            }
+          }
+        },
+        "effects": {
+          "pull": 120,
+          "slip": 120,
+          "retry": 120,
+          "gate": 120,
+          "blocked": 120,
+          "changed": 120,
+          "opposite": 119
+        }
+      },
+      "after": {
+        "orange": 111,
+        "second": 111,
+        "swung": 111,
+        "opened": 111,
+        "red": 105,
+        "both": 105,
+        "failures": {
+          "orange / No release window": 9,
+          "red / Missed cup": 6
+        },
+        "requests": {
+          "slip": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "barrier": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "reverse": {
+            "delivered": 120,
+            "timing": {
+              "after": 12,
+              "before": 98,
+              "noSwing": 9,
+              "sameTick": 1
+            }
+          }
+        },
+        "effects": {
+          "pull": 120,
+          "slip": 120,
+          "retry": 120,
+          "gate": 120,
+          "blocked": 120,
+          "changed": 120,
+          "opposite": 119
+        }
+      },
+      "hand": {
+        "orange": 111,
+        "second": 111,
+        "swung": 111,
+        "opened": 111,
+        "red": 105,
+        "both": 105,
+        "failures": {
+          "orange / No release window": 9,
+          "red / Missed cup": 6
+        },
+        "requests": {
+          "slip": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "barrier": {
+            "delivered": 120,
+            "timing": {
+              "before": 111,
+              "noSwing": 9
+            }
+          },
+          "reverse": {
+            "delivered": 120,
+            "timing": {
+              "after": 12,
+              "before": 98,
+              "noSwing": 9,
+              "sameTick": 1
+            }
+          }
+        },
+        "effects": {
+          "pull": 120,
+          "slip": 120,
+          "retry": 120,
+          "gate": 120,
+          "blocked": 120,
+          "changed": 120,
+          "opposite": 119
+        }
+      }
+    },
+    "afterVsBefore": {
+      "net": 7,
+      "gains": [
+        "011",
+        "014",
+        "056",
+        "101",
+        "104",
+        "105",
+        "118"
+      ],
+      "losses": [],
+      "both": 98,
+      "neither": 15
+    },
+    "afterVsHand": {
+      "net": 0,
+      "gains": [],
+      "losses": [],
+      "both": 105,
+      "neither": 15
+    }
+  },
+  "order": [
+    "before",
+    "after",
+    "hand"
+  ],
+  "byTrack": {
+    "line": [
+      27,
+      29,
+      29
+    ],
+    "wave": [
+      27,
+      28,
+      28
+    ],
+    "bend": [
+      18,
+      18,
+      18
+    ],
+    "draw": [
+      26,
+      30,
+      30
+    ]
+  }
+}

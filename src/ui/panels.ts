@@ -2,6 +2,7 @@ import type {Frame, Policy} from '../contract'
 import {isPractice} from '../policy/practice'
 import type {Fit} from '../sim/learn'
 import type {Experiment, Evaluation} from '../lab/experiment'
+import type {RuleName,Shot} from '../lab/recorded'
 import { t } from '../i18n'
 import { policyDiff, policySource } from '../policy'
 import { diffBlock,esc,html,icon,mm,time,trackNames,show } from './ui'
@@ -9,7 +10,7 @@ import type { Player } from './player'
 import type { Glyph } from './icons'
 import {timing,sensorPanel,sensors} from './timing'
 
-export type Origin='Starter'|'AI patch'|'On device'|'Local patch'|'Your model'|'Edited'|'Shared'
+export type Origin=RuleName|'Starter'|'AI patch'|'On device'|'Local patch'|'Your model'|'Edited'|'Shared'
 export interface Trial { spec:Experiment; frames:Frame[]; title:string; origin:Origin; no:number }
 export interface Patch { previous:Trial; candidate:Policy; explanation:string; eval:Evaluation; origin:Origin; fit?:Fit }
 
@@ -17,6 +18,9 @@ const action=(name:string,label:string,symbol?:Glyph)=>
   `<md-text-button data-action="${name}">${symbol?icon(symbol,'icon'):''}${t(label)}</md-text-button>`
 
 const explanation:Record<Origin,string>={
+  'Original rule':'This is the program before fitting. It estimates the cup position using constant acceleration.',
+  'Fitted rule':'The browser is running the saved program from the film. Use Teach the throw to learn the rule again from one miss.',
+  Handwritten:'The handwritten throw rule uses the known travel amplitude and a separate launch calibration.',
   Starter:'The gripper opens when the cup passes directly under the ball.',
   'AI patch':'Qwen3.8-27B wrote this saved patch from a failed trial during development.',
   'On device':'Local rules combine your task with a saved controller.',
@@ -40,14 +44,20 @@ function fitDetail(f:Fit){
       </table></details>`
 }
 
-export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:boolean,player:Player) {
-  const diff=useDiff&&patch
-  const display=diff?policyDiff(patch.previous.spec.policy,patch.candidate):policySource(p)
-  const bytes=new TextEncoder().encode(JSON.stringify(diff?patch.candidate:p)).length
-  const active=diff?patch.origin:origin
-  html('program',`<div class="space"><h2>${t(active)}</h2><span class="tag">100 Hz</span></div>
-    <p class="support">${t(p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>
-    ${patch?.eval.accepted?timing(patch.previous.frames,player.frames):sensorPanel()}
+export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:boolean,player:Player,shot?:Shot) {
+  const previous=patch?.previous.spec.policy??player.referencePolicy
+  const diff=useDiff&&previous
+  const candidate=patch?.candidate??p
+  const display=diff?policyDiff(previous,candidate):policySource(p)
+  const bytes=new TextEncoder().encode(JSON.stringify(diff?candidate:p)).length
+  const active=diff&&patch?patch.origin:origin
+  const replay=shot&&player.referencePolicy&&player.reference
+  const cue=replay?(shot!.n?t('Trial {n}',{n:shot!.n}):t('Film trial'))+' · ':''
+  const recorded=active==='Original rule'||active==='Fitted rule'||active==='Handwritten'
+  html('program',`<div class="space"><h2>${esc(cue)}${t(active)}</h2><span class="tag">100 Hz</span></div>
+    ${replay?timing(replay,player.frames):''}
+    <p class="support">${t(replay?'Same start. The two programs use different estimates of when the ball will reach the rim.':!recorded&&p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>
+    ${patch?.eval.accepted?timing(patch.previous.frames,player.frames):replay?'':sensorPanel()}
     ${patch?`<div class="patch-summary ${patch.eval.accepted?'ok':'bad'}">
       <h3>${icon(patch.eval.accepted?'CircleCheck':'CircleX')} ${t(patch.eval.accepted?'Repaired this miss':'Patch rejected')}</h3>
       ${patch.eval.accepted?`<p>${esc(t('Caught in {n} of 6 tests. No earlier catch was lost.',{n:patch.eval.pairs.filter(p=>p.after.success).length}))}</p>`:''}
@@ -56,7 +66,7 @@ export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:bo
     </div>`:''}
     <div class="space code-head">
       <span class="mono">${t(diff?'Changes':'Program')} · ${bytes} B</span>
-      <div class="row">${patch?action('toggle-diff',diff?'Full program':'View changes'):''}
+      <div class="row">${previous?action('toggle-diff',diff?'Full program':'View changes'):''}
       <md-icon-button data-action="edit-code" title="${t('Edit')}" aria-label="${t('Edit')}">${icon('Pencil')}</md-icon-button></div>
     </div>${diffBlock(display)}
     <div class="space">${action('download','Save JSON','Download')}${action('copy-code','Copy','Copy')}</div>
@@ -85,15 +95,18 @@ interface Summary {
   player:Player
   origin:Origin
   progress:number
-  busy:boolean
+  busy:string
   model?:string
   editing:boolean
+  shot?:Shot
   patch?:Patch
 }
-export function drawInsight({player,origin,busy,model,editing,patch,progress}:Summary) {
+export function drawInsight({player,origin,busy,model,editing,patch,progress,shot}:Summary) {
   const {result,spec}=player
   const tip=(title:string,body:string,footer='')=>html('insight',
     `<h3>${t(title)}</h3><p>${esc(t(body))}</p>${footer}`)
+  if(busy==='Running both rules')return tip(busy,
+    'Both versions run in this browser with the same inputs.','<md-linear-progress indeterminate></md-linear-progress>')
   if(busy) {
     return tip(model?t('Waiting for your model'):t('Checking {n} of 6',{n:Math.min(6,progress+1)}),
       model?'Only the provider you selected receives the request.':'Both versions run in this browser with the same inputs.',
@@ -104,17 +117,33 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
       t('Generate with {host}. Motion control stays in this browser.',{host:model}):
       'Try one or two balls, choose a cup and a height, or tell the arm what to do at a wall.')
   }
+  const cue=shot?(shot.n?t('Trial {n}',{n:shot.n}):t('Film trial')):''
+  if(shot&&player.reference){
+    const chart=timing(player.reference,player.frames)
+    html('insight',`<h3>${esc(cue)}</h3>
+      <p>${t(chart?'Same start. The two programs use different estimates of when the ball will reach the rim.':
+        'The first ball stayed in the gripper. Both rules require a predicted offset of 10 mm or less.')}</p>
+      ${chart}${action('share','Share','Link2')}`)
+    return
+  }
   if(result&&player.finished) {
     const caught=result.success
     const line=result.error!=null?
       t(caught?'Held for 0.5 s. The ball crossed the rim {mm} from center.':'The ball crossed the rim {mm} from center.',{mm:mm(result.error)}):
       t(caught?'Held in the cup for 0.5 s.':result.reason)
-    const detail=caught?(patch?.fit&&patch.eval.accepted?t('Keep the new rule and try it with both balls.'):''):t(model?'Ask your model to repair the miss.':
+    const swing=shot&&player.frames.find(f=>f.events.some(e=>e.type==='swing'&&e.step===1))
+    const reverse=shot&&spec.scenario.events.find(e=>e.kind==='reverse')
+    const lag=reverse&&swing?Math.round(10*reverse.tick-1000*swing.t):0
+    const detail=shot&&!caught&&!model?
+      (result.reason==='No release window'?t('The first ball stayed in the gripper. Both rules require a predicted offset of 10 mm or less.'):
+      lag>0?t('The reversal command came {ms} ms after the swing began. The arm could no longer adjust the throw.',{ms:lag}):''):
+      caught?(patch?.fit&&patch.eval.accepted?t('Keep the new rule and try it with both balls.'):''):t(model?'Ask your model to repair the miss.':
       isPractice(spec.policy)&&result.reason==='Missed cup'?'Use this flight to predict when the cup will arrive.':
       origin==='Starter'&&result.reason==='Missed cup'?'Test the saved AI patch on this miss and five more scenes.':
       'Try a local rule change against six scenarios.')
     html('insight',`<div class="space"><h3 class="result-title ${caught?'win':'loss'}">${icon(caught?'CircleCheck':'CircleX')} ${t(caught?'Caught':'Missed')}</h3><span class="mono">${time(player.frames.at(-1)!.t)}</span></div>
-      <p>${esc(line)} ${esc(detail)}</p>
+      <p>${cue?esc(cue)+' · ':''}${esc(line)} ${esc(detail)}</p>
+      ${shot&&shot.rule!=='hand'&&swing?action('records','Replay the trials','History'):''}
       <div class="row">${action('watch','Replay','RefreshCw')}${patch?action('diff','View changes','CodeXml'):action('show-log','Trial details','History')}</div>`)
     return
   }
@@ -123,6 +152,9 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
     return tip('Can it handle a speed change?','At 2.82 s the cup speeds up from 0.50 to 0.55 m/s. Watch when the fingers open.')
   }
   if(result)return tip('Replay','Scrub the timeline to inspect the release.',action('code','View controller','CodeXml'))
+  if(shot)return tip(cue+' · '+t(origin),
+    'The pull, rising wall and reversal are scheduled at the same times as in the film. Try changing the timing.',
+    action('records','Replay the trials','History'))
   if(isPractice(spec.policy))return tip('Teach the throw',
     'Start with an estimate. If the ball misses, use the flight to revise the program.',action('code','View controller','CodeXml'))
   if(origin==='Local patch'&&spec.policy.steps.length===2&&spec.policy.steps.some(s=>s.motion==='toss'))return tip('Same rule, two balls',
@@ -138,12 +170,12 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress}:Su
     'The program runs locally at 100 Hz. Try changing the speed or raising a wall.',action('code','View controller','CodeXml'))
 }
 
-export function drawOutcome(player:Player,busy:boolean,progress:number,waiting:boolean){
+export function drawOutcome(player:Player,busy:string,progress:number,waiting:boolean){
   show('intervene',!player.comparing&&!player.result)
-  show('outcome',busy||!!player.result)
+  show('outcome',!!busy||!!player.result)
   if(busy){
     html('outcome',`<md-circular-progress indeterminate></md-circular-progress>
-      <span>${waiting?t('Waiting for your model'):t('Checking {n} of 6',{n:Math.min(6,progress+1)})}</span>`)
+      <span>${busy==='Running both rules'?t(busy):waiting?t('Waiting for your model'):t('Checking {n} of 6',{n:Math.min(6,progress+1)})}</span>`)
     return
   }
   if(!player.result)return

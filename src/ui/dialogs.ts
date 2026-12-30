@@ -192,7 +192,7 @@ export function guide(){
 
 declare const __TRIAL_SUMMARY__: typeof import('../../tools/summary').report
 export function results(){
-  const {throws,both,totals,rows,repeat}=__TRIAL_SUMMARY__
+  const {throws,both,totals,rows,repeat,film}=__TRIAL_SUMMARY__
   const source=(path:string)=>`<a class="more" href="${repo}/blob/main/${path}" target="_blank" rel="noopener">${t('Raw results & reproduction')} ${icon('ArrowUpRight')}</a>`
   const header=(...labels:string[])=>`<thead><tr>${labels.map(key=>`<th scope="col">${t(key)}</th>`).join('')}</tr></thead>`
   modal(t('Results'),`<article class="report">
@@ -206,6 +206,20 @@ export function results(){
       <p class="footnote">${t('At rim height, we measured horizontal distance from the cup center, including misses. The handwritten rule tied on catches and landed slightly closer.')}</p>
       <p class="footnote">${t('The swing and six candidate formulas were supplied. The target followed the same sinusoidal motion on a straight rail, with no sudden reversals.')}</p>
       ${source('tools/transfer/README.md')}
+    </details>
+    <details>
+      <summary><span>${t('Film test')}</span><b>${film.before}/${film.n} → ${film.after}/${film.n}</b>${icon('ChevronDown')}</summary>
+      <p>${t('Three programs ran on {n} new starts. The pull, wall and reversal commands were fixed at the times in the film. A command can arrive too late.',{n:film.n})}</p>
+      <table aria-label="${t('Film test')}">
+        ${header('Program','Both caught')}
+        <tbody>${throws.map(([name],i)=>`<tr><th scope="row">${t(name)}</th><td>${[film.before,film.after,film.hand][i]}/${film.n}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="footnote">${t('The fitted rule gained {a} complete catches and lost {b} compared with the original. Both balls had to stay in their cups for the final 0.5 s.',{a:film.gains,b:film.losses})}</p>
+      <div class="report-actions">
+        <md-text-button data-action="show-pair">${icon('SplitSquareHorizontal','icon')}${t('Open trial 11 side by side')}</md-text-button>
+        ${source('tools/film-test/README.md')}
+        <md-text-button data-action="records" trailing-icon>${t('Replay the trials')} ${icon('ArrowRight','icon')}</md-text-button>
+      </div>
     </details>
     <details>
       <summary><span>${t('Two moving cups')}</span><b>${t('Main test')} ${both[3][1]}/96 · ${t('Stress replays')} ${both[3][2]}/24</b>${icon('ChevronDown')}</summary>
@@ -246,9 +260,9 @@ export function results(){
   </article>`,'reading')
 }
 
-export function shareDialog(link:string){
+export function shareDialog(link:string,comparison=false){
   modal(t('Share this challenge'),`
-    <p class="bodytext">${t('The link includes the controller, cup path and recorded interventions. It excludes the original instruction, keys and trial history.')}</p>
+    <p class="bodytext">${t(comparison?'This link reruns both registered programs locally. It excludes private prompts, keys and trial history.':'The link includes the controller, cup path and recorded interventions. It excludes the original instruction, keys and trial history.')}</p>
     <md-outlined-text-field id="copy-field" label="${t('Challenge URL')}" type="text" readonly></md-outlined-text-field>
     <div id="form-info" role="status"></div>
     <div class="dialog-footer">

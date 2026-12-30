@@ -17,7 +17,7 @@ const labels = {
   ja: ['負荷試験', '事後検証'],
   ko: ['스트레스 시험', '사후 검증'],
 }
-const { throws, both, totals, rows, repeat } = report
+const { throws, both, totals, rows, repeat, film } = report
 // Do not mix the previously published, matched runs with the later replay.
 assert.deepEqual(both.map(r => r.slice(1)), [[3, 0], [53, 10], [74, 5], [89, 5]])
 assert.deepEqual(repeat, { before: 78, after: 89, n: 96, stress: 5, m: 24 })
@@ -108,13 +108,13 @@ async function visit(width, height) {
       await choose(find((touch ? '#more-menu' : 'nav') + ' [data-action="results"]'))
       await reportUI.waitFor()
       assert.equal(await find('#dialog-title').innerText(), t('Results'))
-      assert.deepEqual(await details.evaluateAll(sections => sections.map(s => s.open)), [true, false, false])
+      assert.deepEqual(await details.evaluateAll(sections => sections.map(s => s.open)), [true, false, false, false])
       assert.deepEqual(await reportUI.locator('summary span').allTextContents(),
-        ['Throw timing', 'Two moving cups', 'Vertical drop'].map(t))
+        ['Throw timing', 'Film test', 'Two moving cups', 'Vertical drop'].map(t))
       assert.deepEqual(await reportUI.locator('summary b').allTextContents(), [
-        '86/96 → 96/96', t('Main test') + ' 89/96 · ' + stress + ' 5/24', '30/240 → 233/240',
+        '86/96 → 96/96', film.before + '/120 → ' + film.after + '/120', t('Main test') + ' 89/96 · ' + stress + ' 5/24', '30/240 → 233/240',
       ])
-      for (const i of [1, 2]) await choose(details.nth(i).locator('summary'))
+      for (const i of [1, 2, 3]) await choose(details.nth(i).locator('summary'))
       await reportUI.locator('table').last().waitFor()
       await page.evaluate(() => document.fonts.ready)
       assert.deepEqual(await read(0), [
@@ -122,16 +122,22 @@ async function visit(width, height) {
         ...throws.map(([name, n, mm]) => [t(name), n + '/96', mm.toFixed(3) + ' mm']),
       ])
       assert.deepEqual(await read(1), [
+        [t('Program'), t('Both caught')],
+        [t('Original rule'), film.before + '/120'],
+        [t('Fitted rule'), film.after + '/120'],
+        [t('Handwritten'), film.hand + '/120'],
+      ])
+      assert.deepEqual(await read(2), [
         [t('Program'), t('Main test'), stress],
         ...both.map(([name, main, n]) => [t(name), main + '/96', n + '/24']),
       ])
-      const paired = details.nth(1)
+      const paired = details.nth(2)
       const replay = paired.locator('p').filter({ has: page.locator('strong') })
       assert.equal(await replay.locator('strong').innerText(), postHoc)
       assert.deepEqual((await replay.innerText()).match(/\d+\/\d+/g),
         [repeat.before + '/96', repeat.after + '/96', repeat.stress + '/24'])
       assert.match(await paired.locator('p').filter({ hasText: stress }).first().innerText(), /24.*23/s)
-      assert.deepEqual(await read(2), [
+      assert.deepEqual(await read(3), [
         ['Scene', 'Fixed', 'Current', 'Patched'].map(t),
         ...rows.map(([name, ...counts]) => [t(name) + (name === 'Reverse' ? '¹' : ''), ...counts.map(String)]),
       ])
@@ -142,7 +148,7 @@ async function visit(width, height) {
         item.getBoundingClientRect().width / item.parentElement.getBoundingClientRect().width))
       assert(widths.every((w, i) => Math.abs(w - totals[i][1] / 240) < 0.001))
       assert.deepEqual(await reportUI.locator('a').evaluateAll(links => links.map(a => new URL(a.href).pathname)),
-        ['blob/main/tools/transfer/README.md', 'blob/main/tools/holdout/README.md',
+        ['blob/main/tools/transfer/README.md', 'blob/main/tools/film-test/README.md', 'blob/main/tools/holdout/README.md',
           'tree/main/tools/replay-transfer', 'blob/main/docs/experiment.md'].map(s => '/Misakago/make-it-miss/' + s))
       assert.deepEqual(await page.evaluate(clipping), [])
 
@@ -171,5 +177,5 @@ async function visit(width, height) {
 
 try {
   for (const size of [[320, 568], [390, 844], [1440, 900]]) await visit(...size)
-  console.log('PASS — three results sections, stress and post hoc labels, five languages and three viewports')
+  console.log('PASS — four results sections, stress and post hoc labels, five languages and three viewports')
 } finally { await browser.close() }

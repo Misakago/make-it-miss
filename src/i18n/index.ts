@@ -2,6 +2,7 @@
 import { physics } from './physics'
 import { dialogs } from './dialogs'
 import { lab } from './lab'
+import { records } from './records'
 
 export const languages={
   en:'English', 'zh-CN':'简体中文', 'zh-TW':'繁體中文', ja:'日本語', ko:'한국어',
@@ -48,7 +49,7 @@ export function setLanguage(next:Locale){
     }
   }
 }
-export const catalog:Catalog={...physics,...dialogs,...lab}
+export const catalog:Catalog={...physics,...dialogs,...lab,...records}
 const numerical=Object.keys(physics).filter(key=>key.includes('{v1}')).map(key=>{
   const pattern=key.split(/\{v\d\}/g).map(piece=>piece.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(-?[0-9.]+)')
   return {key,re:new RegExp('^'+pattern+'$')}

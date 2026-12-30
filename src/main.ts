@@ -19,8 +19,10 @@ import { challenges, preset, isChallenge, type Challenge } from './lab/challenge
 import {gallery} from './ui/challenges'
 import {appearanceUI,dark} from './ui/ui'
 import {Lesson} from './ui/lesson'
+import {records} from './ui/records'
+import {names,recorded,requestedShot,type Shot,type Rule} from './lab/recorded'
 
-type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'|'learn'|'transfer'
+type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'|'learn'|'transfer'|'records'|'compare'
 const starter=parsePolicy(learning.request.previous)
 const saved=parsePolicy(learning.repair.policy)
 const task=taskEl
@@ -31,6 +33,7 @@ let title=task.value=defaultTitle()
 let origin:Origin='Starter'
 let current:Experiment={scenario:initialScenario(),policy:starter}
 let own:Provider|undefined
+let selectedShot:Shot|undefined
 let abort:AbortController|undefined
 let patch:Patch|undefined
 let notice=''
@@ -68,7 +71,15 @@ function localize(next:Locale){
 }
 function initial() {
   if (!location.hash.startsWith('#m1.')) {
-    const id=new URLSearchParams(location.search).get('challenge')
+    const params=new URLSearchParams(location.search)
+    selectedShot=requestedShot(params)
+    if(selectedShot){
+      current=recorded(selectedShot)
+      origin=names[selectedShot.rule]
+      title=task.value=describe(current.policy)
+      return
+    }
+    const id=params.get('challenge')
     if(isChallenge(id)){
       current=preset(id,lang())
       origin=presetOrigin(id)
@@ -95,7 +106,10 @@ const player=new Player({
     renderUI()
     const q=new URLSearchParams(location.search)
     if(!lesson.active && !document.hidden && q.get('play')==='1' && !location.hash &&
-      isChallenge(q.get('challenge')) && !matchMedia('(prefers-reduced-motion: reduce)').matches)player.play()
+      (selectedShot || isChallenge(q.get('challenge'))) && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(selectedShot&&selectedShot.rule!=='hand'&&q.get('compare')==='1')void compareShots().catch(report)
+      else player.play()
+    }
   },
   state(){ renderUI() },
   feedback(message){
@@ -122,14 +136,22 @@ function setLocation(id?:Challenge){
   const url=new URL(location.href)
   url.hash=''
   url.searchParams.delete('play')
+  url.searchParams.delete('shot')
+  url.searchParams.delete('compare')
+  url.searchParams.delete('rule')
+  if(selectedShot){
+    url.searchParams.set('shot',selectedShot.n?String(selectedShot.n):'film')
+    url.searchParams.set('rule',selectedShot.rule)
+  }
   if(id)url.searchParams.set('challenge',id)
   else url.searchParams.delete('challenge')
   if(url.href!==location.href) window.history.replaceState(null,'',url)
 }
-function select(spec:Experiment, selected:Origin, name:string, run=false,id?:Challenge){
+function select(spec:Experiment, selected:Origin, name:string, run=false,id?:Challenge,shot?:Shot){
   lesson.leave(player)
   patch=undefined
   useDiff=false
+  selectedShot=shot
   setLocation(id)
   current=structuredClone(spec)
   origin=selected
@@ -193,6 +215,69 @@ function transfer(){
   mobileFocus()
   announce('Same rule, two balls')
 }
+function startRecorded(n:number,rule:Rule){
+  const shot={n,rule}
+  const spec=recorded(shot)
+  if(dialog.open)dialog.close()
+  player.speed=1
+  text('rate','1×')
+  select(spec,names[rule],describe(spec.policy),true,undefined,shot)
+  player.camera('main',0)
+  setTab('setup')
+  mobileFocus()
+  announce((n?t('Trial {n}',{n}):t('Film trial'))+' · '+t(names[rule]))
+}
+// Recompute both sides, including failures. No stored outcome, prerecorded
+// movement or acceptance gate is used to create this comparison.
+async function compareShots(){
+  if(!selectedShot||busy||!player.ready)return
+  const {n}=selectedShot
+  const prior=recorded({n,rule:'before'})
+  const fitted=recorded({n,rule:'after'})
+  busy='Running both rules'
+  notice=''
+  renderUI()
+  try{
+    const before=await player.record(prior)
+    const after=await player.record(fitted)
+    if(!before.at(-1)?.result||!after.at(-1)?.result)throw Error('Simulator failed')
+    selectedShot={n,rule:'after'}
+    origin=names.after
+    current=fitted
+    title=task.value=describe(fitted.policy)
+    useDiff=false
+    patch=undefined
+    setLocation()
+    try{await player.compare(before,prior.policy)}
+    catch{player.single()}
+    player.playArchive(fitted,after,false,true)
+    remember()
+    if(player.comparing){
+      window.history.replaceState(null,'',compareLink(n,true))
+    }
+    useDiff=player.comparing
+    setTab(player.comparing&&after.at(-1)?.step===1?'program':'setup')
+    if(!document.hidden)player.drop()
+    mobileFocus()
+  }finally{
+    busy=''
+    renderUI()
+  }
+}
+function compareLink(n:number,keepView=false){
+  const url=new URL(keepView?location.href:location.origin+location.pathname)
+  url.hash=''
+  url.searchParams.delete('rule')
+  url.searchParams.set('shot',n?String(n):'film')
+  url.searchParams.set('compare','1')
+  url.searchParams.set('play','1')
+  return url.href
+}
+function leaveRecord(){
+  if(!selectedShot)return
+  selectedShot=undefined
+  setLocation()
+}
 function wallRaised(){
   const event=current.scenario.events.findLast(e=>e.kind==='barrier'&&e.tick<=player.index)
   return event?.kind==='barrier'&&event.up
@@ -210,10 +295,10 @@ function mobileFocus(){
 }
 function updatePanel(){
   const model=own?new URL(own.endpoint).hostname:undefined
-  drawOutcome(player,!!busy,progress,!!abort)
-  if(targetTab==='setup')drawInsight({player,origin,patch,progress,busy:!!busy,model:busy&&!abort?undefined:model,
+  drawOutcome(player,busy,progress,!!abort)
+  if(targetTab==='setup')drawInsight({player,origin,shot:selectedShot,patch,progress,busy,model:busy&&!abort?undefined:model,
     editing:edited()||!!own&&!player.result&&origin!=='Your model'&&!player.hasStarted})
-  if(targetTab==='program')drawCode(current.policy,origin,patch,useDiff,player)
+  if(targetTab==='program')drawCode(current.policy,origin,patch,useDiff,player,selectedShot)
   if(targetTab==='history')drawHistory(history,no,player)
 }
 function updateInputs(){
@@ -250,19 +335,20 @@ function renderUI() {
   button('reset').disabled=locked
   html('history-tab', icon('History','icon')+t('Trials')+(no?' <span class="count">'+no+'</span>':''))
   updatePanel()
-  const next=origin==='AI patch'&&patch?.eval.accepted?'trap':patch?.fit&&patch.eval.accepted?'transfer':
+  const next=selectedShot?(selectedShot.n===0?'learn':
+    !player.comparing&&selectedShot.rule!=='hand'&&player.frames.at(-1)?.step===1?'compare':'records'):origin==='AI patch'&&patch?.eval.accepted?'trap':patch?.fit&&patch.eval.accepted?'transfer':
     origin==='On device'&&current.policy.steps.some(v=>v.motion==='toss')&&s.twin&&!own?'learn':'again'
   action=abort?'cancel':busy?'busy':player.playing?'pause':active?'resume':edited()?'compile':
-    player.result?(player.result.success?next:'repair'):own&&origin!=='Your model'?'compile':'run'
+    player.result?(player.result.success||(selectedShot&&!own)?next:'repair'):own&&origin!=='Your model'?'compile':'run'
   if (player.result && !player.finished && !player.playing && !busy && !edited()) action='replay'
   if (player.error) action='reset'
   const titles:Record<Command,string>={
     run:'Run trial',compile:own?'Generate & run':'Build & run',pause:'Pause',resume:'Resume',reset:'Reload',
     repair:own?'Repair with my model':isPractice(current.policy)&&player.result?.reason==='Missed cup'?'Learn from this miss':player.result?.reason==='Blocked path'?'Test a detour':origin==='Starter'&&player.result?.reason==='Missed cup'?'Test AI patch':'Test local repair',
-    trap:'Try the speed change',learn:'Teach the throw',transfer:'Try with two balls',
-    busy:'Testing patch',cancel:'Cancel request',again:'New challenge',replay:'Resume replay'
+    compare:'Compare throws',records:'Replay the trials',trap:'Try the speed change',learn:'Teach the throw',transfer:'Try with two balls',
+    busy:busy==='Running both rules'?busy:'Testing patch',cancel:'Cancel request',again:'New challenge',replay:'Resume replay'
   }
-  const symbols={run:'Play',compile:own?'CodeXml':'Play',repair:'ChartNoAxesCombined',learn:'ArrowRight',transfer:'ArrowRight',pause:'Pause',resume:'Play',replay:'Play',again:'Shuffle',trap:'ArrowRight',busy:'LoaderCircle',cancel:'X',reset:'RefreshCw'} as const
+  const symbols={compare:'SplitSquareHorizontal',records:'History',run:'Play',compile:own?'CodeXml':'Play',repair:'ChartNoAxesCombined',learn:'ArrowRight',transfer:'ArrowRight',pause:'Pause',resume:'Play',replay:'Play',again:'Shuffle',trap:'ArrowRight',busy:'LoaderCircle',cancel:'X',reset:'RefreshCw'} as const
   mainButton.disabled=(!player.ready&&!player.error)||action==='busy'
   mainButton.innerHTML=icon(symbols[action],'icon')+t(titles[action])
   text('notice',t(notice))
@@ -329,6 +415,7 @@ async function repair() {
     return
   }
   const newProgram={policy:candidate,scenario:structuredClone(previous.spec.scenario)}
+  leaveRecord()
   origin=candidateOrigin;current=newProgram
   try {await player.compare(previous.frames)}
   catch {player.single()}
@@ -370,6 +457,8 @@ async function primary(){
     case 'resume':case 'replay':player.play();break
     case 'repair':await repair();break
     case 'again':gallery();break
+    case 'compare':await compareShots();break
+    case 'records':records(startRecorded,selectedShot?.n);break
     case 'trap':startPreset('speed');break
     case 'learn':startPreset('learn');break
     case 'transfer':transfer();break
@@ -382,13 +471,14 @@ function trigger(name:string) {
   if(name==='barrier'){
     const up=!wallRaised()
     if (player.change({kind:'barrier',tick:1,up})) {
+      leaveRecord()
       announce(up?'Wall rising':'Wall lowering')
       button('barrier').setAttribute('aria-pressed',String(up))
       button('barrier').innerHTML=icon('BrickWall','icon')+t(up?'Lower wall':'Raise wall')
     }
   }
   if(name==='reverse'){
-    if (player.change({kind:'reverse',tick:1})) announce('Direction reversed')
+    if (player.change({kind:'reverse',tick:1})) {leaveRecord();announce('Direction reversed')}
   }
   if(!player.hasStarted)player.play()
 }
@@ -451,9 +541,14 @@ async function doAction(name:string){
     case 'random-layout':dialog.close();randomize();setTab('setup');break
     case 'guide':guide();break
     case 'results':results();break
+    case 'records':records(startRecorded,selectedShot?.n);break
+    case 'show-pair':startRecorded(11,'after');await compareShots();break
     case 'demo':dialog.close();restore();player.play();mobileFocus();break
     case 'failure':startPreset('bend');break
-    case 'share':shareDialog(location.origin+location.pathname+pack(current));break
+    case 'share':
+      if(selectedShot&&player.comparing)shareDialog(compareLink(selectedShot.n),true)
+      else shareDialog(location.origin+location.pathname+pack(current))
+      break
     case 'theme':case 'language':case 'menu':case 'camera':case 'examples':menu(name);break
     case 'expand':expand();break
     case 'zoom-in':player.zoom(1.14);break
@@ -477,7 +572,7 @@ async function doAction(name:string){
     case 'shuffle':randomize();break
     case 'diff':useDiff=true;setTab('program');break
     case 'show-log':setTab('history');break
-    case 'single':player.single();renderUI();break
+    case 'single':player.single();if(selectedShot)setLocation();renderUI();break
     case 'code':setTab('program');break
     case 'load-patch':select({scenario:current.scenario,policy:saved},'AI patch',defaultTitle());break
     case 'use-starter':select({scenario:current.scenario,policy:starter},'Starter',defaultTitle());break
@@ -519,6 +614,7 @@ document.addEventListener('click',e=>{
   }
   if(data.archive){
     const record=history[+data.archive]
+    leaveRecord()
     patch=undefined;useDiff=false
     current=structuredClone(record.spec)
     origin=record.origin
@@ -544,7 +640,7 @@ speed.addEventListener('input',()=>{
 speed.addEventListener('change',()=>{
   const v=(speed.value??0)/100
   if(player.hasStarted&&!player.result){
-    if(player.change({kind:'speed',tick:1,speed:v}))announce('Speed changed')
+    if(player.change({kind:'speed',tick:1,speed:v})){leaveRecord();announce('Speed changed')}
   } else {
     resetScene({...current.scenario,speed:v,track:v===0?'still':current.scenario.track==='still'?'line':current.scenario.track,events:[]})
   }

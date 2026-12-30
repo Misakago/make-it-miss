@@ -4,11 +4,11 @@ Run commands at the repository root after installing the locked dependencies. Ev
 
 ## What the local parser handles
 
-The [local parser](../../src/policy/local.ts) recognizes English, Simplified Chinese, Traditional Chinese, Japanese and Korean descriptions of one or two transfers. It reads the order of the balls and cups, one height for the full run, one obstruction response and up to two grasp retries. Each ball can be used once. The moving target is blue and the fixed target is white. Use the speed slider to change the drive. This grammar has a limited vocabulary. Check the proposed program before interpreting a result.
+The [local parser](../../src/policy/local.ts) recognizes English, Simplified Chinese, Traditional Chinese, Japanese and Korean descriptions of one or two transfers. It reads the order of the balls and cups, one height for the full run, one obstruction response and up to two grasp retries. Each ball can be used once. In the default scene the blue cup moves and white stays still. The red-to-white toss can use a second moving rail in twin mode. Use the speed slider to change the drive. This grammar has a limited vocabulary. Check the proposed program before interpreting a result.
 
 For a moving target the parser reuses the [saved repair](../../experiments/learning.json). For exclusively stationary targets it reuses the stationary controller in archived response 3. We ran the 20 instruction fixtures again through these local rules. All 20 matched the expected fields and completed one episode each in the [local replay](results/local.json). These fixtures were available while writing the parser.
 
-The [language tests](../../tests/policy/languages.test.ts) check the six equivalent menu entries in each of the five languages. All 30 completed the default simulation. The fourth and fifth entries also faced a raised wall, with both obstruction and clearance events recorded. These are six physical tasks expressed in five languages. They do not measure open-ended language understanding.
+The [language tests](../../tests/policy/languages.test.ts) check seven equivalent menu entries in each of the five languages. All 35 completed the default simulation. The fourth and fifth entries also faced a raised wall, with both obstruction and clearance events recorded. These are seven physical tasks expressed in five languages. They do not measure open-ended language understanding.
 
 ### Stable messages for the localization layer
 
@@ -27,6 +27,8 @@ The [language tests](../../tests/policy/languages.test.ts) check the six equival
 We wrote [20 tasks](../../src/policy/cases.ts) in English and Chinese before collecting the responses. [All 20](results/intents.ndjson) came from Qwen3.8-27B through Workers AI during development. Each matched the requested balls, cup order and explicit constraints. The service returned 19 valid proposals on its first attempt and retried one. The median Worker duration was 4.70 s, the 95th percentile 8.37 s and the maximum 30.66 s. The client spent 144.2 s total waiting for these responses, excluding rate-limit spacing.
 
 Each program completed one [MuJoCo episode](results/audit.json) in the default scene. For requests that mentioned a gate, it rose at 0.99 s and lowered at 1.98 s. Three routes actually encountered it. This is a check of these 20 instructions and one scene, with no estimate of general language coverage. An earlier pilot with a different prompt and model produced controllers that waited for the ball to fall **before** opening the hand. The proposal validator now checks simple observations for gross errors.
+
+The current [model output checks](../../src/lab/intent.ts) bind the seven published local instructions and two advanced examples in all five languages. They reject wrong targets, order and explicit parameter mismatches on the examples. Synthetic counterexamples also probe stationary targets, the sign of Y motion and changing speed. A finite set of probes cannot establish whether a program follows every free-form instruction. The [tests](../../tests/lab/intent.test.ts) include negative cases.
 
 The archived `probes` in the API log are separate, idealized timing checks. They used the initial 4 ms finger-delay estimate. The simulation and current probes use the later 3 ms estimate. Replaying the contact audit at 3 ms preserved the counts.
 
