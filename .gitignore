@@ -24,3 +24,7 @@ env.txt
 PHASE1.zh-CN.md
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+five/runs/

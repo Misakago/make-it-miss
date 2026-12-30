@@ -1,0 +1,286 @@
+[
+  {
+    "source": "01_once.py",
+    "sha256": "a6f8ad5efabe705b64cd240a40ee1c1603abc2bfe49236e164bb3f78977664b7",
+    "bytes": 1374,
+    "log": "01-first-look.jsonl.gz",
+    "passed_total": {
+      "letters-standard": [
+        16,
+        16
+      ],
+      "shoves-standard": [
+        0,
+        16
+      ],
+      "cube-standard": [
+        16,
+        16
+      ],
+      "letters-ood": [
+        16,
+        16
+      ],
+      "shoves-ood": [
+        0,
+        16
+      ],
+      "cube-ood": [
+        16,
+        16
+      ]
+    }
+  },
+  {
+    "source": "02_rescan.py",
+    "sha256": "ab6cb9356e80eb2241c9b675093109f5841c1ac1cf22c52638d720f0375b64e8",
+    "bytes": 1587,
+    "log": "02-rescan.jsonl.gz",
+    "passed_total": {
+      "letters-standard": [
+        16,
+        16
+      ],
+      "shoves-standard": [
+        15,
+        16
+      ],
+      "cube-standard": [
+        16,
+        16
+      ],
+      "letters-ood": [
+        16,
+        16
+      ],
+      "shoves-ood": [
+        16,
+        16
+      ],
+      "cube-ood": [
+        16,
+        16
+      ]
+    }
+  },
+  {
+    "source": "03_narrow.py",
+    "sha256": "847f89a7ff82a1a11380a9662d810ec3dda2352859095ac3f391ee0d52d4ad67",
+    "bytes": 1605,
+    "log": "03-partial-fix.jsonl.gz",
+    "passed_total": {
+      "shoves-standard": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "source": "04_edge.py",
+    "sha256": "7d7eeab4e603dcda510946fdb915e760b1b61253e28a9b0cd6670f4599c3b7fc",
+    "bytes": 1642,
+    "log": "04-grasp-top.jsonl.gz",
+    "passed_total": {
+      "letters-standard": [
+        180,
+        180
+      ],
+      "shoves-standard": [
+        179,
+        180
+      ],
+      "cube-standard": [
+        180,
+        180
+      ],
+      "letters-ood": [
+        180,
+        180
+      ],
+      "shoves-ood": [
+        179,
+        180
+      ],
+      "cube-ood": [
+        180,
+        180
+      ]
+    }
+  },
+  {
+    "source": "05_join.py",
+    "sha256": "320165be88bda149488762f727917226a6ef09211c3fce967eabc8e92d6a59c2",
+    "bytes": 2824,
+    "log": "05-two-tools.jsonl.gz",
+    "passed_total": {
+      "earbuds-standard": [
+        80,
+        80
+      ],
+      "pens-standard": [
+        80,
+        80
+      ],
+      "earbuds-ood": [
+        80,
+        80
+      ],
+      "pens-ood": [
+        80,
+        80
+      ]
+    }
+  },
+  {
+    "source": "06_axial.py",
+    "sha256": "9ba87c1912f0aafa51422056b8844a7f18afa0abad3ab8c032f65dc414709509",
+    "bytes": 2865,
+    "log": "06-axial.jsonl.gz",
+    "passed_total": {
+      "shoves-standard": [
+        240,
+        240
+      ],
+      "letters-standard": [
+        240,
+        240
+      ],
+      "pens-standard": [
+        240,
+        240
+      ],
+      "shoves-ood": [
+        240,
+        240
+      ],
+      "letters-ood": [
+        239,
+        240
+      ],
+      "pens-ood": [
+        240,
+        240
+      ]
+    }
+  },
+  {
+    "source": "07_refresh.py",
+    "sha256": "6c543efcf78b83e41bc44d6b074b9d6d7ddc30e8d2436b1698e9b7088ce08fce",
+    "bytes": 3301,
+    "log": "07-loop-v1.jsonl.gz",
+    "passed_total": {
+      "earbuds-standard": [
+        21,
+        40
+      ],
+      "cube-standard": [
+        40,
+        40
+      ],
+      "pens-standard": [
+        40,
+        40
+      ],
+      "shoves-standard": [
+        40,
+        40
+      ],
+      "letters-standard": [
+        40,
+        40
+      ],
+      "earbuds-ood": [
+        22,
+        40
+      ],
+      "cube-ood": [
+        40,
+        40
+      ],
+      "pens-ood": [
+        40,
+        40
+      ],
+      "shoves-ood": [
+        40,
+        40
+      ],
+      "letters-ood": [
+        40,
+        40
+      ]
+    }
+  },
+  {
+    "source": "08_shadow.py",
+    "sha256": "4a0f6af59ec6c023465b7c9288bf72ae1a17f31568b218a820c41e4ec18c5bcb",
+    "bytes": 3339,
+    "log": "08-repair-shadow.jsonl.gz",
+    "passed_total": {
+      "earbuds-standard": [
+        350,
+        350
+      ],
+      "shoves-standard": [
+        350,
+        350
+      ],
+      "earbuds-ood": [
+        350,
+        350
+      ],
+      "shoves-ood": [
+        349,
+        350
+      ]
+    }
+  },
+  {
+    "source": "policy.py",
+    "sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "bytes": 4050,
+    "log": "09-full-dry.jsonl.gz",
+    "passed_total": {
+      "letters-standard": [
+        300,
+        300
+      ],
+      "cube-standard": [
+        300,
+        300
+      ],
+      "pens-standard": [
+        300,
+        300
+      ],
+      "earbuds-standard": [
+        300,
+        300
+      ],
+      "shoves-standard": [
+        300,
+        300
+      ],
+      "letters-ood": [
+        300,
+        300
+      ],
+      "cube-ood": [
+        300,
+        300
+      ],
+      "pens-ood": [
+        300,
+        300
+      ],
+      "earbuds-ood": [
+        300,
+        300
+      ],
+      "shoves-ood": [
+        300,
+        300
+      ]
+    }
+  }
+]

@@ -8,3 +8,5 @@
 *.woff2 binary
 *.wav binary
 *.gif binary
+*.gz binary
+*.r5z binary

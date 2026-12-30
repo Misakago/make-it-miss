@@ -1,0 +1,710 @@
+[
+  {
+    "version": "01_once",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 1,
+    "policy_sha256": "a6f8ad5efabe705b64cd240a40ee1c1603abc2bfe49236e164bb3f78977664b7",
+    "views": 1,
+    "moves": 32,
+    "rgb_sha256": "f14f3db6ad68fe52d242571d3d5891cbb16cda5e91007aea4647f640cd5c1ca3",
+    "action_sha256": "c161f3e53b26dc6b5984c83409f4ebdd9cc720021c4c4a85849765f2125fb681",
+    "trace_sha256": "3e64fc5191c2eceb2e8cdf9d6d0c360b16db6f5079ff4c4a5c097b891c9e2f4a",
+    "seconds": 11.48,
+    "penetration_mm": 0.4324,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        39.06,
+        0.678,
+        1.945,
+        43.885
+      ],
+      "yaw_deg": [
+        -3.238,
+        0.265,
+        -0.023,
+        -1.253
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "EP",
+      "pushes": [
+        [
+          "J",
+          3.02,
+          39.09,
+          -3.24,
+          0.04
+        ],
+        [
+          "A",
+          5.79,
+          44.95,
+          -1.25,
+          0.04
+        ]
+      ],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  },
+  {
+    "version": "policy",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 1,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 7,
+    "moves": 55,
+    "rgb_sha256": "a7a008668143eb0918dda01f8233784d8e3b0fd73ca4fbbe219e6b9742fb411c",
+    "action_sha256": "fe3981985b1e43882f10d49dcc769857ed661592254c3fe880373066efd4b17b",
+    "trace_sha256": "86dfb1901952763b83574321268414c308b7b9a1b3cdb2e5f3787020cfe67f8d",
+    "seconds": 21.4,
+    "penetration_mm": 0.4065,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        0.102,
+        0.096,
+        0.114,
+        0.471
+      ],
+      "yaw_deg": [
+        -0.141,
+        -0.018,
+        -0.291,
+        -0.241
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "E",
+          3.3,
+          39.29,
+          -1.5,
+          0.04
+        ],
+        [
+          "P",
+          6.72,
+          45.05,
+          -2.17,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.63
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "shoves",
+    "shifted": false,
+    "seed": 9,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 7,
+    "moves": 55,
+    "rgb_sha256": "751d99f63cac72198bd274313dc1e61862c0368bf9e99d9da427e419fc09df42",
+    "action_sha256": "25c182f3323b9e0adc01d90b61a660bc019b469238b6afac6f4d0fb572eacc8a",
+    "trace_sha256": "285723b4e8734fb4b7ff22acee5f8e09e1e7f20bdc6226261b6e19aacfb9d4a5",
+    "seconds": 21.4,
+    "penetration_mm": 0.4472,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        0.028,
+        0.053,
+        0.537,
+        2.028
+      ],
+      "yaw_deg": [
+        -0.118,
+        0.009,
+        -0.173,
+        -0.129
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "J",
+          3.54,
+          42.46,
+          5.41,
+          0.04
+        ],
+        [
+          "E",
+          6.72,
+          52.49,
+          9.98,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.63
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "shoves",
+    "shifted": false,
+    "seed": 171,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 8,
+    "moves": 56,
+    "rgb_sha256": "393c8b31917940ec6f3f61b8618d4af0f2bbd4416068a02a926306643d165c3e",
+    "action_sha256": "9bd3bae5530ede1ce427d829af61a7df9dfb5847a81a88c361fc000ba2d6ce1d",
+    "trace_sha256": "8c635a4cc4c400d83bbeb8629324e3e2674de556b596ae77182623654e18e28c",
+    "seconds": 22.05,
+    "penetration_mm": 0.5186,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        0.082,
+        0.825,
+        0.066,
+        0.051
+      ],
+      "yaw_deg": [
+        -0.093,
+        -0.075,
+        -0.231,
+        -0.208
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "A",
+          4.02,
+          45.24,
+          6.66,
+          0.04
+        ],
+        [
+          "P",
+          7.41,
+          44.93,
+          -3.96,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.63
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 85,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 7,
+    "moves": 55,
+    "rgb_sha256": "5b666040537d6b2a96335d6151341aa919006699b86421d992381cad66621d79",
+    "action_sha256": "e4815784d32f3ad6a6075094076e267c052845ffa5f321617857dfb20b7cdbb3",
+    "trace_sha256": "f2df7673f1166a95c90c09c9c6be64061aa4a4072b62ba4773c5982ec551da03",
+    "seconds": 21.4,
+    "penetration_mm": 0.5044,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        1.12,
+        0.155,
+        0.934,
+        0.236
+      ],
+      "yaw_deg": [
+        -0.213,
+        -0.003,
+        -0.279,
+        -0.288
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "A",
+          3.1,
+          45.57,
+          -9.59,
+          0.04
+        ],
+        [
+          "E",
+          6.73,
+          39.89,
+          6.25,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.63
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "letters",
+    "shifted": true,
+    "seed": 196,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 6,
+    "moves": 38,
+    "rgb_sha256": "ba86266efab3cdd8b0d00f9ce0cb75b34cc159033ca75eb91ea91392060ccbbb",
+    "action_sha256": "5210c6848bdc7f9d67fd13642656149f9432aae47832aa1e3151eee05975fd27",
+    "trace_sha256": "1a0a7dfee59ab734ce0f7a767078653960b9cccc6f23a4ab03ff8313118542ec",
+    "seconds": 15.01,
+    "penetration_mm": 0.3397,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        1.433,
+        1.0,
+        1.486,
+        0.08
+      ],
+      "yaw_deg": [
+        -0.099,
+        -0.051,
+        -0.077,
+        -0.145
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [],
+      "quiet_s": 1.62
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "earbuds",
+    "shifted": false,
+    "seed": 4,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 3,
+    "moves": 22,
+    "rgb_sha256": "fab05bbe21c16f5299e02c0b9b042f4cfe9104c93987749f3826807a7a88a30e",
+    "action_sha256": "17966ee2c0bd9ba44406759b2aa3a187768ab314348c25c7912c6a5831c92b9b",
+    "trace_sha256": "56c78b3a6b1f8712efb21c98b4c04c57de66707e8b1896db41a5560e2825c168",
+    "seconds": 8.5,
+    "penetration_mm": 0.5591,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "liftMm": 72.08,
+      "seatMm": 0.439,
+      "depthMm": 0.001,
+      "axisDeg": 0.22,
+      "lidDeg": -0.0,
+      "lidContact": true,
+      "bothSeated": true,
+      "stableS": 1.04,
+      "penetrationMm": 0.472,
+      "legal": true
+    },
+    "ok": true
+  },
+  {
+    "version": "policy",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 286,
+    "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+    "views": 7,
+    "moves": 55,
+    "rgb_sha256": "4580a9216368d5b92e0b5f02391a507faa586751938e1badd788b8e5b3716ac0",
+    "action_sha256": "2f08807ab7ce8b5289c90d5cb68aa4fb04836dc41d7dcf97365b392215313f91",
+    "trace_sha256": "bd3456cf5cda4ed0a383a0346496a4eb1d9fc8a3f76ddf751a7d787ab1c5b6fa",
+    "seconds": 21.4,
+    "penetration_mm": 0.5651,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": true,
+      "error_mm": [
+        0.209,
+        0.148,
+        0.981,
+        1.113
+      ],
+      "yaw_deg": [
+        -0.13,
+        0.015,
+        -0.141,
+        -0.058
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "E",
+          3.35,
+          47.65,
+          -2.21,
+          0.04
+        ],
+        [
+          "J",
+          7.09,
+          39.63,
+          12.77,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.63
+    },
+    "ok": true
+  },
+  {
+    "version": "02_rescan",
+    "task": "shoves",
+    "shifted": false,
+    "seed": 9,
+    "policy_sha256": "ab6cb9356e80eb2241c9b675093109f5841c1ac1cf22c52638d720f0375b64e8",
+    "views": 5,
+    "moves": 76,
+    "rgb_sha256": "15631da8e1c1a1a1effad4cbbc0b249fc411809e8dc9aa359a346fa52bc7542d",
+    "action_sha256": "4355d7f1f4e079013a148462b75e2945a86b3f419092952a58ca0b0aa38e64f1",
+    "trace_sha256": "a8dc86d7b6772a4f7b60697f4b7d8d07c7b11f5fe4646d7300ffba6c7814ff6a",
+    "seconds": 28.31,
+    "penetration_mm": 2.3941,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        0.629,
+        0.162,
+        109.286,
+        3.709
+      ],
+      "yaw_deg": [
+        0.034,
+        0.311,
+        107.534,
+        -3.39
+      ],
+      "tilt_deg": 179.997,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "P",
+          3.26,
+          42.72,
+          11.7,
+          0.04
+        ],
+        [
+          "A",
+          5.79,
+          53.79,
+          8.5,
+          0.04
+        ]
+      ],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  },
+  {
+    "version": "03_narrow",
+    "task": "shoves",
+    "shifted": false,
+    "seed": 9,
+    "policy_sha256": "847f89a7ff82a1a11380a9662d810ec3dda2352859095ac3f391ee0d52d4ad67",
+    "views": 4,
+    "moves": 51,
+    "rgb_sha256": "baaaf561223d3996949f7019f02b75d342dd0c8e9348e5df4f8833bdd6c0c8b0",
+    "action_sha256": "afc269419bf6c0577c2e8e7c87665b6afb89e65b8e774dec1d75dc9cade2ac95",
+    "trace_sha256": "7a7eb557858f27f11525c31dcbe74a2d9c6b4d491fed9d6686e42349a1f05203",
+    "seconds": 19.08,
+    "penetration_mm": 3.7699,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": "PolicyError: IndexError at line 44",
+    "score": {
+      "ok": false,
+      "error_mm": [
+        0.629,
+        20.395,
+        216.718,
+        33.244
+      ],
+      "yaw_deg": [
+        0.034,
+        -37.509,
+        -61.436,
+        -77.914
+      ],
+      "tilt_deg": 179.999,
+      "lifted": "JEPA",
+      "pushes": [
+        [
+          "P",
+          3.26,
+          42.72,
+          11.73,
+          0.04
+        ],
+        [
+          "A",
+          5.79,
+          53.79,
+          8.5,
+          0.04
+        ]
+      ],
+      "quiet_s": 1.26
+    },
+    "ok": false
+  },
+  {
+    "version": "04_edge",
+    "task": "shoves",
+    "shifted": false,
+    "seed": 171,
+    "policy_sha256": "7d7eeab4e603dcda510946fdb915e760b1b61253e28a9b0cd6670f4599c3b7fc",
+    "views": 7,
+    "moves": 78,
+    "rgb_sha256": "9893e2ac0816d467273290a56b7e7e3efc58773ea0ea9556443ea7c5830a6a33",
+    "action_sha256": "28aacf734c7a08116623003fc92ba1c9ebdcd8ef5709d82c3727fccd72eca8f7",
+    "trace_sha256": "f82c0d9ceb56d69666a7c6600e0985451009af685599d749c64dd1fb234106c9",
+    "seconds": 29.55,
+    "penetration_mm": 2.8136,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        0.999,
+        143.363,
+        1.032,
+        0.804
+      ],
+      "yaw_deg": [
+        -0.065,
+        31.045,
+        -0.023,
+        -0.104
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "JPA",
+      "pushes": [
+        [
+          "E",
+          3.09,
+          44.49,
+          4.65,
+          0.04
+        ],
+        [
+          "J",
+          5.82,
+          44.3,
+          4.26,
+          0.04
+        ]
+      ],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  },
+  {
+    "version": "04_edge",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 85,
+    "policy_sha256": "7d7eeab4e603dcda510946fdb915e760b1b61253e28a9b0cd6670f4599c3b7fc",
+    "views": 4,
+    "moves": 51,
+    "rgb_sha256": "e3a66055530b4dc2af7d276a68217e0c41507bf5e1f44635e3fd2d9c32296ef3",
+    "action_sha256": "cafc5020861d6a8ebec118a04a516bcbdbbf7d5609d0bab2098f3766ac2ce156",
+    "trace_sha256": "ef28d91459543e0fdafbccda92531de389f1c8ec8ecb865a9977ca7a6a87d4cd",
+    "seconds": 19.08,
+    "penetration_mm": 1.2392,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        180.908,
+        0.16,
+        0.491,
+        0.703
+      ],
+      "yaw_deg": [
+        -53.29,
+        0.141,
+        -0.153,
+        0.03
+      ],
+      "tilt_deg": 179.999,
+      "lifted": "EPA",
+      "pushes": [
+        [
+          "J",
+          2.81,
+          45.77,
+          2.93,
+          0.04
+        ],
+        [
+          "E",
+          5.8,
+          39.91,
+          6.29,
+          0.04
+        ]
+      ],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  },
+  {
+    "version": "06_axial",
+    "task": "letters",
+    "shifted": true,
+    "seed": 196,
+    "policy_sha256": "9ba87c1912f0aafa51422056b8844a7f18afa0abad3ab8c032f65dc414709509",
+    "views": 5,
+    "moves": 60,
+    "rgb_sha256": "2b12c5ee5b681b34d9883779c3b4abfe49891e01b32f280959d8efe17bcf8ac7",
+    "action_sha256": "ec42e05baff4e261cbda2bba275f6084502592d93080f3a98cf1a5bbc71b559f",
+    "trace_sha256": "71064a347fd89c133dcaefe6491ab8427fa4eb04ef82d453d4108441acc1dc2f",
+    "seconds": 22.57,
+    "penetration_mm": 2.6711,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        0.253,
+        1.0,
+        0.184,
+        221.373
+      ],
+      "yaw_deg": [
+        -0.141,
+        -0.051,
+        -0.235,
+        -170.186
+      ],
+      "tilt_deg": 90.004,
+      "lifted": "JEPA",
+      "pushes": [],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  },
+  {
+    "version": "07_refresh",
+    "task": "earbuds",
+    "shifted": false,
+    "seed": 4,
+    "policy_sha256": "6c543efcf78b83e41bc44d6b074b9d6d7ddc30e8d2436b1698e9b7088ce08fce",
+    "views": 1,
+    "moves": 4,
+    "rgb_sha256": "8e26dd6e14a47f5f4a6e4880ba2a14f321ac7a13df3bc026fd09a967e24c5ffa",
+    "action_sha256": "2f69de42dfde9a0bc5b0e8dacf2ae840549714b7e3b9436b92ef8f287703ca3b",
+    "trace_sha256": "6fbbfd3f949e61633fa6af6da75143c07182cf7ff8b5042a45aaeebbe2db5184",
+    "seconds": 1.58,
+    "penetration_mm": 0.5591,
+    "arms_hit": false,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "liftMm": 0.0,
+      "seatMm": 213.898,
+      "depthMm": 20.002,
+      "axisDeg": 178.37,
+      "lidDeg": -0.0,
+      "lidContact": true,
+      "bothSeated": false,
+      "stableS": 0.0,
+      "penetrationMm": 0.472,
+      "legal": false
+    },
+    "ok": false
+  },
+  {
+    "version": "08_shadow",
+    "task": "shoves",
+    "shifted": true,
+    "seed": 286,
+    "policy_sha256": "4a0f6af59ec6c023465b7c9288bf72ae1a17f31568b218a820c41e4ec18c5bcb",
+    "views": 7,
+    "moves": 78,
+    "rgb_sha256": "1c5776ebe80ea66e1d94a241cddb9f5a691e0847b40e77513d0859b5d028fcf0",
+    "action_sha256": "fa564cb69ebd0cdd40315535e460d7d6a0fdb008ac1b6a89ccb2d10fa58c3025",
+    "trace_sha256": "f852281debffd9bd1e4bc5a8674becadad77679919bd26a75b9ac07235815576",
+    "seconds": 29.73,
+    "penetration_mm": 0.602,
+    "arms_hit": true,
+    "warnings": 0,
+    "error": null,
+    "score": {
+      "ok": false,
+      "error_mm": [
+        0.419,
+        230.003,
+        47.682,
+        40.679
+      ],
+      "yaw_deg": [
+        -0.13,
+        -19.819,
+        -2.562,
+        0.34
+      ],
+      "tilt_deg": 0.001,
+      "lifted": "J",
+      "pushes": [
+        [
+          "P",
+          3.07,
+          47.65,
+          -2.56,
+          0.04
+        ],
+        [
+          "A",
+          6.16,
+          40.67,
+          0.34,
+          0.04
+        ]
+      ],
+      "quiet_s": 0.0
+    },
+    "ok": false
+  }
+]
