@@ -1,0 +1,6769 @@
+{
+ "version": "ac7b628bfab34bce1d1419f29a97c1218f60b35213ea2189a6a97ba8689521a6",
+ "summary": [
+  {
+   "group": "line",
+   "n": 48,
+   "fixed": 5,
+   "current": 4,
+   "patched": 48
+  },
+  {
+   "group": "wave",
+   "n": 48,
+   "fixed": 7,
+   "current": 5,
+   "patched": 48
+  },
+  {
+   "group": "bend",
+   "n": 48,
+   "fixed": 7,
+   "current": 9,
+   "patched": 41
+  },
+  {
+   "group": "barrier",
+   "n": 48,
+   "fixed": 9,
+   "current": 7,
+   "patched": 48
+  },
+  {
+   "group": "reverse",
+   "n": 48,
+   "fixed": 6,
+   "current": 5,
+   "patched": 48
+  },
+  {
+   "group": "total",
+   "n": 240,
+   "fixed": 34,
+   "current": 30,
+   "patched": 233
+  }
+ ],
+ "records": [
+  {
+   "group": "line",
+   "seed": 2008887040,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 185.624,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.292,
+    "release": 2.86,
+    "blocked": false,
+    "end": 3.49
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.883,
+    "release": 2.61,
+    "blocked": false,
+    "end": 3.4
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887041,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 234.314,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 138.089,
+    "release": 3.64,
+    "blocked": false,
+    "end": 4.27
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.286,
+    "release": 3.39,
+    "blocked": false,
+    "end": 4.17
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887042,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 194.609,
+    "release": 2.98,
+    "blocked": false,
+    "end": 4.08
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 23.131,
+    "release": 3.88,
+    "blocked": false,
+    "end": 4.8
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.845,
+    "release": 3.64,
+    "blocked": false,
+    "end": 4.42
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887043,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 257.346,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.454,
+    "release": 4.05,
+    "blocked": false,
+    "end": 4.81
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.923,
+    "release": 3.81,
+    "blocked": false,
+    "end": 4.59
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887044,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 278.033,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.124,
+    "release": 3.95,
+    "blocked": false,
+    "end": 4.58
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.139,
+    "release": 3.7,
+    "blocked": false,
+    "end": 4.48
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887045,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 280.354,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.328,
+    "release": 4.56,
+    "blocked": false,
+    "end": 5.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.341,
+    "release": 4.32,
+    "blocked": false,
+    "end": 5.1
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887046,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.612,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.082,
+    "release": 3.4,
+    "blocked": false,
+    "end": 4.03
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.386,
+    "release": 3.15,
+    "blocked": false,
+    "end": 3.93
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887047,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 275.621,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.407,
+    "release": 3.85,
+    "blocked": false,
+    "end": 4.48
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.423,
+    "release": 3.6,
+    "blocked": false,
+    "end": 4.38
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887048,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 1.454,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.436,
+    "release": 3.2,
+    "blocked": false,
+    "end": 3.84
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.455,
+    "release": 2.95,
+    "blocked": false,
+    "end": 3.73
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887049,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 272.145,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 128.727,
+    "release": 2.62,
+    "blocked": false,
+    "end": 3.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.657,
+    "release": 3.94,
+    "blocked": false,
+    "end": 4.72
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887050,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 282.19,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 131.981,
+    "release": 3.84,
+    "blocked": false,
+    "end": 4.47
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.282,
+    "release": 3.59,
+    "blocked": false,
+    "end": 4.37
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887051,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 145.642,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.848,
+    "release": 2.96,
+    "blocked": false,
+    "end": 3.59
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.348,
+    "release": 2.71,
+    "blocked": false,
+    "end": 3.49
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887052,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 249.81,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.489,
+    "release": 2.58,
+    "blocked": false,
+    "end": 3.21
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.076,
+    "release": 4.28,
+    "blocked": false,
+    "end": 5.06
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887053,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 41.611,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.93
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.015,
+    "release": 3.38,
+    "blocked": false,
+    "end": 4.14
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.836,
+    "release": 3.14,
+    "blocked": false,
+    "end": 3.92
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887054,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 38.153,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.9
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 110.963,
+    "release": 3.35,
+    "blocked": false,
+    "end": 3.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.214,
+    "release": 3.1,
+    "blocked": false,
+    "end": 3.88
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887055,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 255.787,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 27.257,
+    "release": 4.23,
+    "blocked": false,
+    "end": 5.11
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.577,
+    "release": 3.99,
+    "blocked": false,
+    "end": 4.77
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887056,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 44.607,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.79
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.822,
+    "release": 3.09,
+    "blocked": false,
+    "end": 3.74
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.281,
+    "release": 2.84,
+    "blocked": false,
+    "end": 3.62
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887057,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 287.825,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.528,
+    "release": 2.49,
+    "blocked": false,
+    "end": 3.12
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.934,
+    "release": 3.91,
+    "blocked": false,
+    "end": 4.69
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887058,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 227.787,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.93
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.133,
+    "release": 3.82,
+    "blocked": false,
+    "end": 4.49
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.342,
+    "release": 3.57,
+    "blocked": false,
+    "end": 4.35
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887059,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 117.362,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 128.842,
+    "release": 3.41,
+    "blocked": false,
+    "end": 4.04
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.354,
+    "release": 3.16,
+    "blocked": false,
+    "end": 3.94
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887060,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 260.778,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.525,
+    "release": 4.68,
+    "blocked": false,
+    "end": 5.37
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.047,
+    "release": 4.44,
+    "blocked": false,
+    "end": 5.22
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887061,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 189.893,
+    "release": 2.98,
+    "blocked": false,
+    "end": 4.08
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.716,
+    "release": 3.71,
+    "blocked": false,
+    "end": 4.4
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.24,
+    "release": 3.46,
+    "blocked": false,
+    "end": 4.24
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887062,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 178.346,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.328,
+    "release": 3.62,
+    "blocked": false,
+    "end": 4.26
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.328,
+    "release": 3.37,
+    "blocked": false,
+    "end": 4.15
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887063,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 221.397,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.931,
+    "release": 2.58,
+    "blocked": false,
+    "end": 3.27
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.175,
+    "release": 4.62,
+    "blocked": false,
+    "end": 5.4
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887064,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 219.184,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.82
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 108.248,
+    "release": 3.71,
+    "blocked": false,
+    "end": 4.34
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.732,
+    "release": 3.46,
+    "blocked": false,
+    "end": 4.24
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887065,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 261.779,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.839,
+    "release": 2.61,
+    "blocked": false,
+    "end": 3.24
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.065,
+    "release": 4.08,
+    "blocked": false,
+    "end": 4.86
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887066,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 219.105,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.748,
+    "release": 3.66,
+    "blocked": false,
+    "end": 4.29
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.195,
+    "release": 3.42,
+    "blocked": false,
+    "end": 4.2
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887067,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.12,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.525,
+    "release": 3.49,
+    "blocked": false,
+    "end": 4.13
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.924,
+    "release": 3.24,
+    "blocked": false,
+    "end": 4.02
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887068,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 282.617,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.176,
+    "release": 2.5,
+    "blocked": false,
+    "end": 3.13
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.13,
+    "release": 4,
+    "blocked": false,
+    "end": 4.78
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887069,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 153.354,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.501,
+    "release": 2.86,
+    "blocked": false,
+    "end": 3.49
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.54,
+    "release": 2.61,
+    "blocked": false,
+    "end": 3.4
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887070,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 243.684,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.169,
+    "release": 2.71,
+    "blocked": false,
+    "end": 3.34
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.407,
+    "release": 2.46,
+    "blocked": false,
+    "end": 3.25
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887071,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 282.562,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.795,
+    "release": 4.62,
+    "blocked": false,
+    "end": 5.33
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.002,
+    "release": 4.37,
+    "blocked": false,
+    "end": 5.15
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887072,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.986,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.064,
+    "release": 4.16,
+    "blocked": false,
+    "end": 4.79
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.353,
+    "release": 3.91,
+    "blocked": false,
+    "end": 4.69
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887073,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 254.58,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 111.522,
+    "release": 2.6,
+    "blocked": false,
+    "end": 3.23
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.113,
+    "release": 4.18,
+    "blocked": false,
+    "end": 4.96
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887074,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 252.202,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 129.383,
+    "release": 3.91,
+    "blocked": false,
+    "end": 4.58
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.594,
+    "release": 3.67,
+    "blocked": false,
+    "end": 4.45
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887075,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.141,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.147,
+    "release": 4.4,
+    "blocked": false,
+    "end": 5.18
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.696,
+    "release": 4.16,
+    "blocked": false,
+    "end": 4.94
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887076,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.002,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.788,
+    "release": 4.1,
+    "blocked": false,
+    "end": 4.76
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.398,
+    "release": 3.85,
+    "blocked": false,
+    "end": 4.63
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887077,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.139,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.64
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.699,
+    "release": 3.01,
+    "blocked": false,
+    "end": 3.64
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.925,
+    "release": 2.76,
+    "blocked": false,
+    "end": 3.54
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887078,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 138.654,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.128,
+    "release": 2.74,
+    "blocked": false,
+    "end": 3.66
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.675,
+    "release": 2.5,
+    "blocked": false,
+    "end": 3.29
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887079,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 228.283,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.91,
+    "release": 2.7,
+    "blocked": false,
+    "end": 3.33
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.19,
+    "release": 4.25,
+    "blocked": false,
+    "end": 5.03
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887080,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 213.91,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 138.264,
+    "release": 3.6,
+    "blocked": false,
+    "end": 4.23
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 16.789,
+    "release": 3.34,
+    "blocked": false,
+    "end": 4.12
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887081,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 18.616,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 24.536,
+    "release": 3.13,
+    "blocked": false,
+    "end": 4.02
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.888,
+    "release": 2.88,
+    "blocked": false,
+    "end": 3.66
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887082,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 112.058,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 130.767,
+    "release": 3.48,
+    "blocked": false,
+    "end": 4.15
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.544,
+    "release": 3.23,
+    "blocked": false,
+    "end": 4.01
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887083,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.805,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.746,
+    "release": 3,
+    "blocked": false,
+    "end": 3.63
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.234,
+    "release": 2.75,
+    "blocked": false,
+    "end": 3.53
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887084,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.188,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.62
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.421,
+    "release": 3.41,
+    "blocked": false,
+    "end": 4.05
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.557,
+    "release": 3.17,
+    "blocked": false,
+    "end": 3.95
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887085,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 277.053,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.129,
+    "release": 4.64,
+    "blocked": false,
+    "end": 5.36
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.611,
+    "release": 4.4,
+    "blocked": false,
+    "end": 5.18
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887086,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 291.638,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.147,
+    "release": 4.29,
+    "blocked": false,
+    "end": 4.93
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.459,
+    "release": 4.04,
+    "blocked": false,
+    "end": 4.82
+   }
+  },
+  {
+   "group": "line",
+   "seed": 2008887087,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 189.832,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 132.772,
+    "release": 3.54,
+    "blocked": false,
+    "end": 4.17
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.818,
+    "release": 3.29,
+    "blocked": false,
+    "end": 4.07
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888040,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 205.806,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 111.137,
+    "release": 3.68,
+    "blocked": false,
+    "end": 4.31
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.134,
+    "release": 3.43,
+    "blocked": false,
+    "end": 4.21
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888041,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.558,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 129.532,
+    "release": 4.1,
+    "blocked": false,
+    "end": 4.73
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.696,
+    "release": 3.85,
+    "blocked": false,
+    "end": 4.63
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888042,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 33.112,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.607,
+    "release": 3.15,
+    "blocked": false,
+    "end": 3.78
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.136,
+    "release": 2.9,
+    "blocked": false,
+    "end": 3.68
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888043,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.588,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.787,
+    "release": 3.43,
+    "blocked": false,
+    "end": 4.06
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.379,
+    "release": 3.18,
+    "blocked": false,
+    "end": 3.96
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888044,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.819,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 139.346,
+    "release": 3.95,
+    "blocked": false,
+    "end": 4.58
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.867,
+    "release": 3.7,
+    "blocked": false,
+    "end": 4.48
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888045,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 240.006,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.78
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 140.121,
+    "release": 3.67,
+    "blocked": false,
+    "end": 4.3
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.057,
+    "release": 3.42,
+    "blocked": false,
+    "end": 4.2
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888046,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 180.255,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.646,
+    "release": 2.85,
+    "blocked": false,
+    "end": 3.48
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.108,
+    "release": 2.6,
+    "blocked": false,
+    "end": 3.39
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888047,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 229.014,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 128.427,
+    "release": 2.51,
+    "blocked": false,
+    "end": 3.21
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.293,
+    "release": 4.72,
+    "blocked": false,
+    "end": 5.5
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888048,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 203.607,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.362,
+    "release": 2.49,
+    "blocked": false,
+    "end": 3.5
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.657,
+    "release": 5.18,
+    "blocked": false,
+    "end": 5.96
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888049,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 293.888,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 136.445,
+    "release": 2.47,
+    "blocked": false,
+    "end": 3.1
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.737,
+    "release": 3.79,
+    "blocked": false,
+    "end": 4.57
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888050,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 117.261,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.69
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.392,
+    "release": 3.37,
+    "blocked": false,
+    "end": 4
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.882,
+    "release": 3.12,
+    "blocked": false,
+    "end": 3.9
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888051,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 157.545,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.058,
+    "release": 3.59,
+    "blocked": false,
+    "end": 4.24
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.941,
+    "release": 3.34,
+    "blocked": false,
+    "end": 4.12
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888052,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 273.321,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 124.874,
+    "release": 4.09,
+    "blocked": false,
+    "end": 4.77
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.157,
+    "release": 3.84,
+    "blocked": false,
+    "end": 4.62
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888053,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 290.487,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.198,
+    "release": 4.13,
+    "blocked": false,
+    "end": 4.77
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.02,
+    "release": 3.89,
+    "blocked": false,
+    "end": 4.67
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888054,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.68,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.091,
+    "release": 3.43,
+    "blocked": false,
+    "end": 4.06
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.124,
+    "release": 3.18,
+    "blocked": false,
+    "end": 3.96
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888055,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 179.812,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.686,
+    "release": 3.63,
+    "blocked": false,
+    "end": 4.26
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.495,
+    "release": 3.38,
+    "blocked": false,
+    "end": 4.16
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888056,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.662,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 139.034,
+    "release": 2.59,
+    "blocked": false,
+    "end": 3.22
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.531,
+    "release": 3.84,
+    "blocked": false,
+    "end": 4.62
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888057,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 185.701,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.382,
+    "release": 2.55,
+    "blocked": false,
+    "end": 3.53
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.061,
+    "release": 5.35,
+    "blocked": false,
+    "end": 6.13
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888058,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 225.89,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 142.423,
+    "release": 2.8,
+    "blocked": false,
+    "end": 3.43
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.701,
+    "release": 2.55,
+    "blocked": false,
+    "end": 3.34
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888059,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.347,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.71
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.484,
+    "release": 3.07,
+    "blocked": false,
+    "end": 3.7
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.657,
+    "release": 2.82,
+    "blocked": false,
+    "end": 3.6
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888060,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 289.487,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.513,
+    "release": 4.13,
+    "blocked": false,
+    "end": 4.77
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.142,
+    "release": 3.88,
+    "blocked": false,
+    "end": 4.66
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888061,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 40.951,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.95
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.828,
+    "release": 3.33,
+    "blocked": false,
+    "end": 3.96
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.626,
+    "release": 3.08,
+    "blocked": false,
+    "end": 3.86
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888062,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 174.329,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.441,
+    "release": 3.61,
+    "blocked": false,
+    "end": 4.24
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.101,
+    "release": 3.36,
+    "blocked": false,
+    "end": 4.14
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888063,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 40.997,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.015,
+    "release": 3.29,
+    "blocked": false,
+    "end": 3.92
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.515,
+    "release": 3.04,
+    "blocked": false,
+    "end": 3.82
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888064,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 260.01,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.297,
+    "release": 4.91,
+    "blocked": false,
+    "end": 5.64
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.373,
+    "release": 4.66,
+    "blocked": false,
+    "end": 5.44
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888065,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 264.293,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.333,
+    "release": 4.25,
+    "blocked": false,
+    "end": 5.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.453,
+    "release": 4,
+    "blocked": false,
+    "end": 4.78
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888066,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 166.344,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 41.865,
+    "release": 2.66,
+    "blocked": false,
+    "end": 4.49
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 4.557,
+    "release": 2.46,
+    "blocked": false,
+    "end": 3.25
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888067,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 0.691,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.629,
+    "release": 3.21,
+    "blocked": false,
+    "end": 3.84
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.532,
+    "release": 2.96,
+    "blocked": false,
+    "end": 3.74
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888068,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 255.007,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 24.054,
+    "release": 4.28,
+    "blocked": false,
+    "end": 5.17
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.808,
+    "release": 4.03,
+    "blocked": false,
+    "end": 4.81
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888069,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.711,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.92,
+    "release": 3.89,
+    "blocked": false,
+    "end": 4.52
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.582,
+    "release": 3.64,
+    "blocked": false,
+    "end": 4.42
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888070,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 222.987,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.406,
+    "release": 3.96,
+    "blocked": false,
+    "end": 4.73
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.238,
+    "release": 3.71,
+    "blocked": false,
+    "end": 4.49
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888071,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 195.354,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 124.743,
+    "release": 2.66,
+    "blocked": false,
+    "end": 3.34
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.284,
+    "release": 4.8,
+    "blocked": false,
+    "end": 5.58
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888072,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 125.714,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 119.158,
+    "release": 2.9,
+    "blocked": false,
+    "end": 3.55
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.189,
+    "release": 2.66,
+    "blocked": false,
+    "end": 3.44
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888073,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.718,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.977,
+    "release": 4.34,
+    "blocked": false,
+    "end": 4.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.588,
+    "release": 4.09,
+    "blocked": false,
+    "end": 4.87
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888074,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 293.658,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.037,
+    "release": 4.65,
+    "blocked": false,
+    "end": 5.42
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.208,
+    "release": 4.4,
+    "blocked": false,
+    "end": 5.18
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888075,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.389,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.529,
+    "release": 3.22,
+    "blocked": false,
+    "end": 3.85
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.545,
+    "release": 2.97,
+    "blocked": false,
+    "end": 3.75
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888076,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 293.13,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.675,
+    "release": 4.15,
+    "blocked": false,
+    "end": 4.78
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.664,
+    "release": 3.9,
+    "blocked": false,
+    "end": 4.68
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888077,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 291.996,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 132.709,
+    "release": 4.28,
+    "blocked": false,
+    "end": 4.96
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.436,
+    "release": 4.03,
+    "blocked": false,
+    "end": 4.81
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888078,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 146.444,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 114.911,
+    "release": 2.91,
+    "blocked": false,
+    "end": 3.54
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.55,
+    "release": 2.66,
+    "blocked": false,
+    "end": 3.45
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888079,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 5.005,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.441,
+    "release": 3.19,
+    "blocked": false,
+    "end": 3.82
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.144,
+    "release": 2.95,
+    "blocked": false,
+    "end": 3.73
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888080,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 281.219,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.942,
+    "release": 4.23,
+    "blocked": false,
+    "end": 4.96
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.658,
+    "release": 3.98,
+    "blocked": false,
+    "end": 4.76
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888081,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 228.914,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.68
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.674,
+    "release": 3.78,
+    "blocked": false,
+    "end": 4.42
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.312,
+    "release": 3.54,
+    "blocked": false,
+    "end": 4.32
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888082,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 112.848,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.141,
+    "release": 3.02,
+    "blocked": false,
+    "end": 3.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.386,
+    "release": 2.77,
+    "blocked": false,
+    "end": 3.55
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888083,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.823,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.192,
+    "release": 4.01,
+    "blocked": false,
+    "end": 4.64
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.76,
+    "release": 3.76,
+    "blocked": false,
+    "end": 4.54
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888084,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 290.842,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.076,
+    "release": 4.52,
+    "blocked": false,
+    "end": 5.2
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.325,
+    "release": 4.27,
+    "blocked": false,
+    "end": 5.05
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888085,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 19.394,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.89
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.04,
+    "release": 3.33,
+    "blocked": false,
+    "end": 3.96
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.067,
+    "release": 3.08,
+    "blocked": false,
+    "end": 3.86
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888086,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 237.972,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.94,
+    "release": 3.87,
+    "blocked": false,
+    "end": 4.52
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.553,
+    "release": 3.62,
+    "blocked": false,
+    "end": 4.4
+   }
+  },
+  {
+   "group": "wave",
+   "seed": 2008888087,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 279.18,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.548,
+    "release": 4.03,
+    "blocked": false,
+    "end": 4.67
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.185,
+    "release": 3.78,
+    "blocked": false,
+    "end": 4.56
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889040,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 234.503,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.462,
+    "release": 4.12,
+    "blocked": false,
+    "end": 4.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.503,
+    "release": 3.87,
+    "blocked": false,
+    "end": 4.65
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889041,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.182,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.73
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.039,
+    "release": 3.04,
+    "blocked": false,
+    "end": 3.67
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.193,
+    "release": 2.8,
+    "blocked": false,
+    "end": 3.58
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889042,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 216.984,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.117,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.42
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.39
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889043,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 298.123,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.982,
+    "release": 4.36,
+    "blocked": false,
+    "end": 5.05
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.392,
+    "release": 4.11,
+    "blocked": false,
+    "end": 4.89
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889044,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 146.851,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 111.975,
+    "release": 2.8,
+    "blocked": false,
+    "end": 3.52
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.769,
+    "release": 2.55,
+    "blocked": false,
+    "end": 3.34
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889045,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 295.267,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.438,
+    "release": 4.05,
+    "blocked": false,
+    "end": 4.68
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.978,
+    "release": 3.81,
+    "blocked": false,
+    "end": 4.59
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889046,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 186.896,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.726,
+    "release": 2.77,
+    "blocked": false,
+    "end": 3.41
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.295,
+    "release": 2.53,
+    "blocked": false,
+    "end": 3.32
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889047,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 129.82,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.82
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.563,
+    "release": 3.61,
+    "blocked": false,
+    "end": 4.51
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.628,
+    "release": 3.37,
+    "blocked": false,
+    "end": 4.15
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889048,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 248.472,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.642,
+    "release": 2.6,
+    "blocked": false,
+    "end": 3.23
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.439,
+    "release": 4.28,
+    "blocked": false,
+    "end": 5.06
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889049,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 163.161,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 112.343,
+    "release": 2.87,
+    "blocked": false,
+    "end": 3.5
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.435,
+    "release": 2.63,
+    "blocked": false,
+    "end": 3.42
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889050,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.346,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.77
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 23.932,
+    "release": 3.05,
+    "blocked": false,
+    "end": 3.95
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.69,
+    "release": 2.81,
+    "blocked": false,
+    "end": 3.59
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889051,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 136.822,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 117.35,
+    "release": 3.48,
+    "blocked": false,
+    "end": 4.11
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 5.344,
+    "release": 3.24,
+    "blocked": false,
+    "end": 4.02
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889052,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 297.94,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.88,
+    "release": 4,
+    "blocked": false,
+    "end": 4.63
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.39
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889053,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 124.99,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.231,
+    "release": 2.93,
+    "blocked": false,
+    "end": 3.56
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.967,
+    "release": 2.68,
+    "blocked": false,
+    "end": 3.46
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889054,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 180.674,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.681,
+    "release": 3.64,
+    "blocked": false,
+    "end": 4.3
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.194,
+    "release": 3.4,
+    "blocked": false,
+    "end": 4.18
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889055,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 295.854,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.045,
+    "release": 4.32,
+    "blocked": false,
+    "end": 5.06
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.549,
+    "release": 4.08,
+    "blocked": false,
+    "end": 4.86
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889056,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 188.146,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 112.63,
+    "release": 2.81,
+    "blocked": false,
+    "end": 3.44
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.097,
+    "release": 2.57,
+    "blocked": false,
+    "end": 3.36
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889057,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 213.045,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.371,
+    "release": 2.72,
+    "blocked": false,
+    "end": 3.35
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 0.584,
+    "release": 2.5,
+    "blocked": false,
+    "end": 3.29
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889058,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 298.127,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 129.086,
+    "release": 4,
+    "blocked": false,
+    "end": 4.63
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.38
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889059,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 291.84,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 114.815,
+    "release": 4.22,
+    "blocked": false,
+    "end": 4.85
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.205,
+    "release": 3.98,
+    "blocked": false,
+    "end": 4.76
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889060,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 29.151,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.88
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.702,
+    "release": 3.07,
+    "blocked": false,
+    "end": 3.7
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.109,
+    "release": 2.83,
+    "blocked": false,
+    "end": 3.61
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889061,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.701,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.83
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 23.444,
+    "release": 3.04,
+    "blocked": false,
+    "end": 3.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.674,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.57
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889062,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.08,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.89
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.837,
+    "release": 3.34,
+    "blocked": false,
+    "end": 3.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.163,
+    "release": 3.1,
+    "blocked": false,
+    "end": 3.88
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889063,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 40.576,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.8
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.301,
+    "release": 3.03,
+    "blocked": false,
+    "end": 3.99
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.213,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.57
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889064,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 207.147,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.18,
+    "release": 2.72,
+    "blocked": false,
+    "end": 3.36
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 3.812,
+    "release": 2.49,
+    "blocked": false,
+    "end": 3.28
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889065,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 204.809,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 124.651,
+    "release": 2.81,
+    "blocked": false,
+    "end": 3.44
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.4
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889066,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 286.006,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 116.548,
+    "release": 2.48,
+    "blocked": false,
+    "end": 3.11
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.701,
+    "release": 4.02,
+    "blocked": false,
+    "end": 4.8
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889067,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 259.845,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.568,
+    "release": 5.33,
+    "blocked": false,
+    "end": 6.2
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.915,
+    "release": 5.08,
+    "blocked": false,
+    "end": 5.86
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889068,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 282.734,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.854,
+    "release": 4.58,
+    "blocked": false,
+    "end": 5.27
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.432,
+    "release": 4.34,
+    "blocked": false,
+    "end": 5.12
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889069,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 285.597,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 116.203,
+    "release": 3.92,
+    "blocked": false,
+    "end": 4.55
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.96,
+    "release": 3.68,
+    "blocked": false,
+    "end": 4.46
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889070,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 245.656,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 107.916,
+    "release": 2.62,
+    "blocked": false,
+    "end": 3.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.109,
+    "release": 4.28,
+    "blocked": false,
+    "end": 5.06
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889071,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 173.196,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.362,
+    "release": 2.68,
+    "blocked": false,
+    "end": 3.44
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 1.75,
+    "release": 2.47,
+    "blocked": false,
+    "end": 3.26
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889072,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 206.694,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.64
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 137.597,
+    "release": 3.74,
+    "blocked": false,
+    "end": 4.42
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.044,
+    "release": 3.5,
+    "blocked": false,
+    "end": 4.28
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889073,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 286.085,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 29.399,
+    "release": 4.53,
+    "blocked": false,
+    "end": 5.39
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.272,
+    "release": 4.29,
+    "blocked": false,
+    "end": 5.07
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889074,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.308,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.13,
+    "release": 3.43,
+    "blocked": false,
+    "end": 4.06
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.956,
+    "release": 3.19,
+    "blocked": false,
+    "end": 3.97
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889075,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 297.041,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.025,
+    "release": 4.1,
+    "blocked": false,
+    "end": 4.73
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.4
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889076,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 184.315,
+    "release": 2.98,
+    "blocked": false,
+    "end": 4.02
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.049,
+    "release": 3.72,
+    "blocked": false,
+    "end": 4.47
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.002,
+    "release": 3.48,
+    "blocked": false,
+    "end": 4.26
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889077,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 218.189,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.463,
+    "release": 2.74,
+    "blocked": false,
+    "end": 3.37
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 4.882,
+    "release": 2.51,
+    "blocked": false,
+    "end": 3.3
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889078,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 22.377,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 136.167,
+    "release": 3.24,
+    "blocked": false,
+    "end": 3.87
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.4
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889079,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 27.235,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.85
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 110.027,
+    "release": 3.15,
+    "blocked": false,
+    "end": 3.78
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.604,
+    "release": 2.91,
+    "blocked": false,
+    "end": 3.69
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889080,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.121,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.57,
+    "release": 4.33,
+    "blocked": false,
+    "end": 5.09
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.519,
+    "release": 4.09,
+    "blocked": false,
+    "end": 4.87
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889081,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.146,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.144,
+    "release": 2.91,
+    "blocked": false,
+    "end": 3.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.185,
+    "release": 2.66,
+    "blocked": false,
+    "end": 3.44
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889082,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 199.48,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.22,
+    "release": 2.76,
+    "blocked": false,
+    "end": 3.39
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.533,
+    "release": 2.52,
+    "blocked": false,
+    "end": 3.31
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889083,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 278.535,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 130.458,
+    "release": 2.6,
+    "blocked": false,
+    "end": 3.23
+   },
+   "patched": {
+    "caught": false,
+    "reason": "No release window",
+    "rimMm": null,
+    "release": null,
+    "blocked": false,
+    "end": 9.4
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889084,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 296.932,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 24.72,
+    "release": 4.66,
+    "blocked": false,
+    "end": 5.56
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.25,
+    "release": 4.41,
+    "blocked": false,
+    "end": 5.19
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889085,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 288.875,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.038,
+    "release": 2.47,
+    "blocked": false,
+    "end": 3.1
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.839,
+    "release": 4.02,
+    "blocked": false,
+    "end": 4.8
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889086,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 267.451,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 130.023,
+    "release": 4.63,
+    "blocked": false,
+    "end": 5.3
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.442,
+    "release": 4.39,
+    "blocked": false,
+    "end": 5.17
+   }
+  },
+  {
+   "group": "bend",
+   "seed": 2008889087,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 208.994,
+    "release": 2.98,
+    "blocked": false,
+    "end": 4.21
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.462,
+    "release": 3.9,
+    "blocked": false,
+    "end": 4.89
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.021,
+    "release": 3.65,
+    "blocked": false,
+    "end": 4.43
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890040,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 271.522,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.839,
+    "release": 4.04,
+    "blocked": true,
+    "end": 4.72
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.878,
+    "release": 3.8,
+    "blocked": true,
+    "end": 4.59
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890041,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 162.53,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.92
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 41.691,
+    "release": 3.75,
+    "blocked": true,
+    "end": 4.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.826,
+    "release": 3.5,
+    "blocked": true,
+    "end": 4.28
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890042,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 262.788,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 136.351,
+    "release": 2.69,
+    "blocked": true,
+    "end": 3.32
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 16.826,
+    "release": 3.91,
+    "blocked": true,
+    "end": 4.7
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890043,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.251,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.303,
+    "release": 3.23,
+    "blocked": true,
+    "end": 3.86
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.251,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890044,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 288.248,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.484,
+    "release": 3.92,
+    "blocked": true,
+    "end": 4.55
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.708,
+    "release": 3.67,
+    "blocked": true,
+    "end": 4.46
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890045,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.926,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.152,
+    "release": 4.24,
+    "blocked": true,
+    "end": 4.88
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.969,
+    "release": 3.99,
+    "blocked": true,
+    "end": 4.77
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890046,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 149.968,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.7
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 125.22,
+    "release": 3.6,
+    "blocked": true,
+    "end": 4.31
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.982,
+    "release": 3.35,
+    "blocked": true,
+    "end": 4.13
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890047,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 199.135,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.793,
+    "release": 2.83,
+    "blocked": true,
+    "end": 3.46
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.109,
+    "release": 2.58,
+    "blocked": true,
+    "end": 3.37
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890048,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 254.593,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.895,
+    "release": 4.06,
+    "blocked": true,
+    "end": 4.84
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.478,
+    "release": 3.82,
+    "blocked": true,
+    "end": 4.61
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890049,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.316,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.86
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.066,
+    "release": 3.03,
+    "blocked": true,
+    "end": 3.78
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.754,
+    "release": 2.79,
+    "blocked": true,
+    "end": 3.57
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890050,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 155.596,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.77
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.067,
+    "release": 3.7,
+    "blocked": true,
+    "end": 4.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.805,
+    "release": 3.46,
+    "blocked": true,
+    "end": 4.25
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890051,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 288.818,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.682,
+    "release": 4.3,
+    "blocked": true,
+    "end": 4.94
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.926,
+    "release": 4.06,
+    "blocked": true,
+    "end": 4.85
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890052,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 285.994,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 137.155,
+    "release": 2.58,
+    "blocked": true,
+    "end": 3.21
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 16.891,
+    "release": 3.82,
+    "blocked": true,
+    "end": 4.61
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890053,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.758,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 114.116,
+    "release": 4.02,
+    "blocked": true,
+    "end": 4.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.644,
+    "release": 3.77,
+    "blocked": true,
+    "end": 4.56
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890054,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.943,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.317,
+    "release": 4.19,
+    "blocked": true,
+    "end": 4.92
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.69,
+    "release": 3.95,
+    "blocked": true,
+    "end": 4.73
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890055,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.925,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 111.541,
+    "release": 3.17,
+    "blocked": true,
+    "end": 3.8
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.975,
+    "release": 2.93,
+    "blocked": true,
+    "end": 3.71
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890056,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 167.717,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.385,
+    "release": 3.49,
+    "blocked": true,
+    "end": 4.12
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 16.309,
+    "release": 3.24,
+    "blocked": true,
+    "end": 4.02
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890057,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 172.315,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 116.932,
+    "release": 3.62,
+    "blocked": true,
+    "end": 4.27
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.295,
+    "release": 3.38,
+    "blocked": true,
+    "end": 4.17
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890058,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 7.906,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.483,
+    "release": 3.22,
+    "blocked": true,
+    "end": 3.85
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.638,
+    "release": 2.97,
+    "blocked": true,
+    "end": 3.75
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890059,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.467,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.77
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.366,
+    "release": 3.23,
+    "blocked": true,
+    "end": 3.86
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.467,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.77
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890060,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 212.187,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 29.919,
+    "release": 4.02,
+    "blocked": true,
+    "end": 4.89
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.039,
+    "release": 3.77,
+    "blocked": true,
+    "end": 4.55
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890061,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 161.002,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.82
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.082,
+    "release": 3.51,
+    "blocked": true,
+    "end": 4.14
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.251,
+    "release": 3.26,
+    "blocked": true,
+    "end": 4.04
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890062,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.789,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.259,
+    "release": 4.4,
+    "blocked": true,
+    "end": 5.12
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.442,
+    "release": 4.15,
+    "blocked": true,
+    "end": 4.93
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890063,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 194.446,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.92
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.545,
+    "release": 3.86,
+    "blocked": true,
+    "end": 4.76
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.43,
+    "release": 3.62,
+    "blocked": true,
+    "end": 4.4
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890064,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.805,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.84
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.047,
+    "release": 3,
+    "blocked": true,
+    "end": 3.75
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.098,
+    "release": 2.76,
+    "blocked": true,
+    "end": 3.54
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890065,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 5.724,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.77
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.925,
+    "release": 3.2,
+    "blocked": true,
+    "end": 3.83
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.604,
+    "release": 2.95,
+    "blocked": true,
+    "end": 3.74
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890066,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 290.753,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 108.254,
+    "release": 4.34,
+    "blocked": true,
+    "end": 4.98
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.39,
+    "release": 4.09,
+    "blocked": true,
+    "end": 4.88
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890067,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 158.47,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.82
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 117.051,
+    "release": 3.59,
+    "blocked": true,
+    "end": 4.24
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.246,
+    "release": 3.34,
+    "blocked": true,
+    "end": 4.13
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890068,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 280.354,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.514,
+    "release": 2.53,
+    "blocked": true,
+    "end": 3.16
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.232,
+    "release": 3.99,
+    "blocked": true,
+    "end": 4.78
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890069,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 251.875,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.7
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 113.93,
+    "release": 3.79,
+    "blocked": true,
+    "end": 4.42
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.298,
+    "release": 3.54,
+    "blocked": true,
+    "end": 4.33
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890070,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 3.195,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 128.733,
+    "release": 3.21,
+    "blocked": true,
+    "end": 3.84
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.049,
+    "release": 2.96,
+    "blocked": true,
+    "end": 3.74
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890071,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.069,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.636,
+    "release": 3.96,
+    "blocked": true,
+    "end": 4.59
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.01,
+    "release": 3.71,
+    "blocked": true,
+    "end": 4.5
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890072,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 292.177,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.219,
+    "release": 3.91,
+    "blocked": true,
+    "end": 4.54
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.7,
+    "release": 3.66,
+    "blocked": true,
+    "end": 4.45
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890073,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 280.01,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.191,
+    "release": 2.54,
+    "blocked": true,
+    "end": 3.17
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.329,
+    "release": 3.97,
+    "blocked": true,
+    "end": 4.75
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890074,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 166.811,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 22.454,
+    "release": 2.59,
+    "blocked": true,
+    "end": 3.49
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.375,
+    "release": 5.5,
+    "blocked": true,
+    "end": 6.29
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890075,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 260.468,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 108.874,
+    "release": 3.85,
+    "blocked": true,
+    "end": 4.48
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.258,
+    "release": 3.6,
+    "blocked": true,
+    "end": 4.38
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890076,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 289.088,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 130.319,
+    "release": 2.53,
+    "blocked": true,
+    "end": 3.16
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.638,
+    "release": 3.83,
+    "blocked": true,
+    "end": 4.62
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890077,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 283.094,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.867,
+    "release": 2.52,
+    "blocked": true,
+    "end": 3.15
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.068,
+    "release": 3.94,
+    "blocked": true,
+    "end": 4.73
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890078,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 252.734,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.783,
+    "release": 2.57,
+    "blocked": true,
+    "end": 3.2
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.498,
+    "release": 4.26,
+    "blocked": true,
+    "end": 5.04
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890079,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 243.773,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.894,
+    "release": 4.03,
+    "blocked": true,
+    "end": 4.81
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.314,
+    "release": 3.78,
+    "blocked": true,
+    "end": 4.56
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890080,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 24.514,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 22.227,
+    "release": 3.11,
+    "blocked": true,
+    "end": 4.01
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.091,
+    "release": 2.87,
+    "blocked": true,
+    "end": 3.65
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890081,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 278.948,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 24.965,
+    "release": 5.05,
+    "blocked": true,
+    "end": 5.93
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.962,
+    "release": 4.81,
+    "blocked": true,
+    "end": 5.6
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890082,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 256.944,
+    "release": 2.98,
+    "blocked": true,
+    "end": 4.27
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 116.591,
+    "release": 3.78,
+    "blocked": true,
+    "end": 4.41
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.054,
+    "release": 3.53,
+    "blocked": true,
+    "end": 4.31
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890083,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 220.682,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 133.79,
+    "release": 2.8,
+    "blocked": true,
+    "end": 3.43
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.767,
+    "release": 2.55,
+    "blocked": true,
+    "end": 3.34
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890084,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 196.166,
+    "release": 2.98,
+    "blocked": true,
+    "end": 4.08
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.709,
+    "release": 3.77,
+    "blocked": true,
+    "end": 4.51
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.886,
+    "release": 3.52,
+    "blocked": true,
+    "end": 4.3
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890085,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 239.898,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.65
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 119.601,
+    "release": 3.72,
+    "blocked": true,
+    "end": 4.35
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.097,
+    "release": 3.47,
+    "blocked": true,
+    "end": 4.26
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890086,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 26.719,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.76
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.781,
+    "release": 3.16,
+    "blocked": true,
+    "end": 3.79
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.226,
+    "release": 2.91,
+    "blocked": true,
+    "end": 3.7
+   }
+  },
+  {
+   "group": "barrier",
+   "seed": 2008890087,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 258.766,
+    "release": 2.98,
+    "blocked": true,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 110.254,
+    "release": 2.57,
+    "blocked": true,
+    "end": 3.2
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.557,
+    "release": 4.19,
+    "blocked": true,
+    "end": 4.98
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891040,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 36.971,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.83
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.737,
+    "release": 3.12,
+    "blocked": false,
+    "end": 3.76
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.988,
+    "release": 2.87,
+    "blocked": false,
+    "end": 3.65
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891041,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 114.365,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 124.719,
+    "release": 3.41,
+    "blocked": false,
+    "end": 4.04
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.371,
+    "release": 3.16,
+    "blocked": false,
+    "end": 3.94
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891042,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.318,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 42.093,
+    "release": 5.43,
+    "blocked": false,
+    "end": 6.34
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.849,
+    "release": 5.18,
+    "blocked": false,
+    "end": 5.96
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891043,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 227.897,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.832,
+    "release": 2.56,
+    "blocked": false,
+    "end": 3.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.932,
+    "release": 4.58,
+    "blocked": false,
+    "end": 5.36
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891044,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 178.071,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.62
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 112.269,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.42
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.201,
+    "release": 2.54,
+    "blocked": false,
+    "end": 3.33
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891045,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 223.395,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.238,
+    "release": 4.42,
+    "blocked": false,
+    "end": 5.05
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.547,
+    "release": 4.17,
+    "blocked": false,
+    "end": 4.95
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891046,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 44.811,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.84
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.662,
+    "release": 3.06,
+    "blocked": false,
+    "end": 3.87
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.994,
+    "release": 2.81,
+    "blocked": false,
+    "end": 3.59
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891047,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 268.525,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.744,
+    "release": 3.85,
+    "blocked": false,
+    "end": 4.48
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.203,
+    "release": 3.6,
+    "blocked": false,
+    "end": 4.38
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891048,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.336,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.403,
+    "release": 2.91,
+    "blocked": false,
+    "end": 3.55
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.442,
+    "release": 2.66,
+    "blocked": false,
+    "end": 3.44
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891049,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 288.724,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.848,
+    "release": 2.49,
+    "blocked": false,
+    "end": 3.12
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.724,
+    "release": 4.27,
+    "blocked": false,
+    "end": 5.05
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891050,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.168,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.62
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 110.482,
+    "release": 3.46,
+    "blocked": false,
+    "end": 4.18
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.773,
+    "release": 3.21,
+    "blocked": false,
+    "end": 3.99
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891051,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 233.064,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 129.947,
+    "release": 2.53,
+    "blocked": false,
+    "end": 3.23
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.297,
+    "release": 5.13,
+    "blocked": false,
+    "end": 5.91
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891052,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 252.518,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.112,
+    "release": 5.62,
+    "blocked": false,
+    "end": 6.39
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.865,
+    "release": 5.38,
+    "blocked": false,
+    "end": 6.16
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891053,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.113,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 121.725,
+    "release": 4.45,
+    "blocked": false,
+    "end": 5.16
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.909,
+    "release": 4.2,
+    "blocked": false,
+    "end": 4.98
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891054,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 287.721,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.112,
+    "release": 5.32,
+    "blocked": false,
+    "end": 5.96
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.597,
+    "release": 5.07,
+    "blocked": false,
+    "end": 5.85
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891055,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 44.523,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.79
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.572,
+    "release": 3.09,
+    "blocked": false,
+    "end": 3.75
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.018,
+    "release": 2.84,
+    "blocked": false,
+    "end": 3.62
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891056,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 176.581,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 125.68,
+    "release": 5.63,
+    "blocked": false,
+    "end": 6.34
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.305,
+    "release": 5.38,
+    "blocked": false,
+    "end": 6.16
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891057,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.999,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 120.548,
+    "release": 3.45,
+    "blocked": false,
+    "end": 4.11
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 14.752,
+    "release": 3.2,
+    "blocked": false,
+    "end": 3.98
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891058,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 236.106,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 132.857,
+    "release": 2.55,
+    "blocked": false,
+    "end": 3.23
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.087,
+    "release": 4.5,
+    "blocked": false,
+    "end": 5.28
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891059,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 289.418,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 122.457,
+    "release": 5.91,
+    "blocked": false,
+    "end": 6.57
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.2,
+    "release": 5.66,
+    "blocked": false,
+    "end": 6.45
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891060,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 231.067,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.91
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.556,
+    "release": 3.75,
+    "blocked": false,
+    "end": 4.38
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.914,
+    "release": 3.51,
+    "blocked": false,
+    "end": 4.29
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891061,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 258.027,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.962,
+    "release": 5.52,
+    "blocked": false,
+    "end": 6.31
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.313,
+    "release": 5.27,
+    "blocked": false,
+    "end": 6.05
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891062,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 268.716,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.159,
+    "release": 4.67,
+    "blocked": false,
+    "end": 5.36
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.143,
+    "release": 4.42,
+    "blocked": false,
+    "end": 5.2
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891063,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 154.063,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 22.607,
+    "release": 2.54,
+    "blocked": false,
+    "end": 3.33
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 5.079,
+    "release": 2.59,
+    "blocked": false,
+    "end": 3.38
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891064,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 25.447,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.83
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 108.536,
+    "release": 3.31,
+    "blocked": false,
+    "end": 3.94
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.97,
+    "release": 3.06,
+    "blocked": false,
+    "end": 3.84
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891065,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 291.035,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 135.872,
+    "release": 4.64,
+    "blocked": false,
+    "end": 5.27
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 15.911,
+    "release": 4.39,
+    "blocked": false,
+    "end": 5.17
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891066,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 209.914,
+    "release": 2.98,
+    "blocked": false,
+    "end": 4
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.871,
+    "release": 3.74,
+    "blocked": false,
+    "end": 4.39
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.529,
+    "release": 3.49,
+    "blocked": false,
+    "end": 4.27
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891067,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 279.978,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.245,
+    "release": 5.22,
+    "blocked": false,
+    "end": 5.86
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.552,
+    "release": 4.98,
+    "blocked": false,
+    "end": 5.76
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891068,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 160.754,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.73
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 115.347,
+    "release": 2.88,
+    "blocked": false,
+    "end": 3.51
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.034,
+    "release": 2.63,
+    "blocked": false,
+    "end": 3.42
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891069,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 294.976,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.444,
+    "release": 4.38,
+    "blocked": false,
+    "end": 5.01
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.762,
+    "release": 4.13,
+    "blocked": false,
+    "end": 4.91
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891070,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 189.984,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.859,
+    "release": 2.85,
+    "blocked": false,
+    "end": 3.48
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.723,
+    "release": 2.6,
+    "blocked": false,
+    "end": 3.39
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891071,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 251.698,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.498,
+    "release": 4.99,
+    "blocked": false,
+    "end": 5.68
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.655,
+    "release": 4.74,
+    "blocked": false,
+    "end": 5.52
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891072,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 160.996,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.94
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 41.809,
+    "release": 3.73,
+    "blocked": false,
+    "end": 4.65
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 8.937,
+    "release": 3.49,
+    "blocked": false,
+    "end": 4.27
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891073,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 131.107,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.78
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 104.549,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.56
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.267,
+    "release": 2.55,
+    "blocked": false,
+    "end": 3.34
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891074,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 118.772,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.66
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.641,
+    "release": 3.48,
+    "blocked": false,
+    "end": 4.36
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.173,
+    "release": 3.24,
+    "blocked": false,
+    "end": 4.02
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891075,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 248.212,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 123.117,
+    "release": 4.41,
+    "blocked": false,
+    "end": 5.04
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.739,
+    "release": 4.16,
+    "blocked": false,
+    "end": 4.94
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891076,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 277.247,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 134.029,
+    "release": 2.62,
+    "blocked": false,
+    "end": 3.25
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.935,
+    "release": 4.12,
+    "blocked": false,
+    "end": 4.9
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891077,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 174.195,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 105.601,
+    "release": 2.7,
+    "blocked": false,
+    "end": 3.43
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 11.79,
+    "release": 3.86,
+    "blocked": false,
+    "end": 4.64
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891078,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 245.692,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.69
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 117.311,
+    "release": 3.76,
+    "blocked": false,
+    "end": 4.39
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.372,
+    "release": 3.51,
+    "blocked": false,
+    "end": 4.29
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891079,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 293.13,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 102.512,
+    "release": 4.14,
+    "blocked": false,
+    "end": 4.77
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.574,
+    "release": 3.89,
+    "blocked": false,
+    "end": 4.67
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891080,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 103.172,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 132.848,
+    "release": 3.39,
+    "blocked": false,
+    "end": 4.02
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 16.414,
+    "release": 3.13,
+    "blocked": false,
+    "end": 3.91
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891081,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 273.011,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 126.666,
+    "release": 6.26,
+    "blocked": false,
+    "end": 6.94
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 44.288,
+    "release": 3.82,
+    "blocked": false,
+    "end": 4.68
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891082,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 106.677,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.72
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 127.005,
+    "release": 2.53,
+    "blocked": false,
+    "end": 3.22
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.683,
+    "release": 2.79,
+    "blocked": false,
+    "end": 3.57
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891083,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 28.974,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.9
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 131.163,
+    "release": 3.04,
+    "blocked": false,
+    "end": 3.72
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 9.106,
+    "release": 2.8,
+    "blocked": false,
+    "end": 3.58
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891084,
+   "fixed": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 43.947,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.76
+   },
+   "current": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 40.095,
+    "release": 6.15,
+    "blocked": false,
+    "end": 7.05
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 41.543,
+    "release": 3.08,
+    "blocked": false,
+    "end": 3.92
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891085,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 291.779,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 111.517,
+    "release": 4.63,
+    "blocked": false,
+    "end": 5.26
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 13.083,
+    "release": 4.38,
+    "blocked": false,
+    "end": 5.16
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891086,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 234.419,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 109.459,
+    "release": 4.54,
+    "blocked": false,
+    "end": 5.17
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 10.93,
+    "release": 4.29,
+    "blocked": false,
+    "end": 5.07
+   }
+  },
+  {
+   "group": "reverse",
+   "seed": 2008891087,
+   "fixed": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 288.927,
+    "release": 2.98,
+    "blocked": false,
+    "end": 3.61
+   },
+   "current": {
+    "caught": false,
+    "reason": "Missed cup",
+    "rimMm": 125.862,
+    "release": 4.19,
+    "blocked": false,
+    "end": 4.87
+   },
+   "patched": {
+    "caught": true,
+    "reason": "Ball retained for 0.5 s",
+    "rimMm": 12.142,
+    "release": 3.94,
+    "blocked": false,
+    "end": 4.72
+   }
+  }
+ ]
+}

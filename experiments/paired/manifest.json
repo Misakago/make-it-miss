@@ -1,0 +1,6544 @@
+{
+  "version": "ac7b628bfab34bce1d1419f29a97c1218f60b35213ea2189a6a97ba8689521a6",
+  "protocol": 1,
+  "seedBase": 2008887040,
+  "count": 48,
+  "groups": [
+    "line",
+    "wave",
+    "bend",
+    "barrier",
+    "reverse"
+  ],
+  "fixedRelease": 2.98,
+  "cases": [
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887040,
+        "track": "line",
+        "speed": 0.5855,
+        "phase": 0.5742,
+        "direction": 1,
+        "center": [
+          0.4635,
+          -0.021
+        ],
+        "stands": [
+          [
+            0,
+            0.0015
+          ],
+          [
+            0.0024,
+            -0.0053
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887041,
+        "track": "line",
+        "speed": 0.628,
+        "phase": 4.6297,
+        "direction": -1,
+        "center": [
+          0.4522,
+          0.0207
+        ],
+        "stands": [
+          [
+            0.0064,
+            0.004
+          ],
+          [
+            0.0082,
+            -0.0044
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887042,
+        "track": "line",
+        "speed": 0.3086,
+        "phase": 5.3366,
+        "direction": 1,
+        "center": [
+          0.4559,
+          0.0145
+        ],
+        "stands": [
+          [
+            0.0024,
+            -0.0012
+          ],
+          [
+            0.0012,
+            0.0019
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887043,
+        "track": "line",
+        "speed": 0.3648,
+        "phase": 4.3837,
+        "direction": 1,
+        "center": [
+          0.462,
+          0.0128
+        ],
+        "stands": [
+          [
+            0.0006,
+            0.0034
+          ],
+          [
+            0.0002,
+            -0.0073
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887044,
+        "track": "line",
+        "speed": 0.4871,
+        "phase": 2.879,
+        "direction": 1,
+        "center": [
+          0.4551,
+          0.0022
+        ],
+        "stands": [
+          [
+            0.0075,
+            -0.0045
+          ],
+          [
+            -0.0004,
+            -0.0022
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887045,
+        "track": "line",
+        "speed": 0.4085,
+        "phase": 6.2212,
+        "direction": 1,
+        "center": [
+          0.4655,
+          0.0038
+        ],
+        "stands": [
+          [
+            0.0052,
+            0.004
+          ],
+          [
+            0.0036,
+            0.0089
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887046,
+        "track": "line",
+        "speed": 0.5751,
+        "phase": 3.5079,
+        "direction": -1,
+        "center": [
+          0.4621,
+          -0.0209
+        ],
+        "stands": [
+          [
+            0.0028,
+            -0.0071
+          ],
+          [
+            0.0062,
+            -0.0079
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887047,
+        "track": "line",
+        "speed": 0.5491,
+        "phase": 0.9155,
+        "direction": -1,
+        "center": [
+          0.4596,
+          0.0093
+        ],
+        "stands": [
+          [
+            0.0037,
+            0.0038
+          ],
+          [
+            0.0003,
+            -0.0076
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887048,
+        "track": "line",
+        "speed": 0.4637,
+        "phase": 4.3693,
+        "direction": 1,
+        "center": [
+          0.4529,
+          -0.019
+        ],
+        "stands": [
+          [
+            0.0028,
+            -0.004
+          ],
+          [
+            0.004,
+            -0.009
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887049,
+        "track": "line",
+        "speed": 0.5923,
+        "phase": 5.2892,
+        "direction": -1,
+        "center": [
+          0.4562,
+          0.0021
+        ],
+        "stands": [
+          [
+            -0.0001,
+            -0.0052
+          ],
+          [
+            0.0043,
+            0.0059
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887050,
+        "track": "line",
+        "speed": 0.5965,
+        "phase": 4.6431,
+        "direction": -1,
+        "center": [
+          0.4665,
+          -0.0156
+        ],
+        "stands": [
+          [
+            0.0067,
+            -0.002
+          ],
+          [
+            0.0032,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887051,
+        "track": "line",
+        "speed": 0.6136,
+        "phase": 0.1033,
+        "direction": 1,
+        "center": [
+          0.463,
+          -0.001
+        ],
+        "stands": [
+          [
+            0.0037,
+            0.0006
+          ],
+          [
+            0.0077,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887052,
+        "track": "line",
+        "speed": 0.4752,
+        "phase": 1.0343,
+        "direction": -1,
+        "center": [
+          0.4653,
+          0.0175
+        ],
+        "stands": [
+          [
+            0.0019,
+            -0.0067
+          ],
+          [
+            0.0048,
+            -0.0064
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887053,
+        "track": "line",
+        "speed": 0.3706,
+        "phase": 4.2787,
+        "direction": -1,
+        "center": [
+          0.4663,
+          -0.0134
+        ],
+        "stands": [
+          [
+            0.0002,
+            0.0021
+          ],
+          [
+            0.0081,
+            -0.0053
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887054,
+        "track": "line",
+        "speed": 0.4442,
+        "phase": 1.2135,
+        "direction": 1,
+        "center": [
+          0.4589,
+          -0.0204
+        ],
+        "stands": [
+          [
+            0.0055,
+            0.0051
+          ],
+          [
+            -0.0005,
+            -0.008
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887055,
+        "track": "line",
+        "speed": 0.297,
+        "phase": 5.1343,
+        "direction": 1,
+        "center": [
+          0.4611,
+          0.0069
+        ],
+        "stands": [
+          [
+            0.0061,
+            0.0067
+          ],
+          [
+            0.002,
+            -0.009
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887056,
+        "track": "line",
+        "speed": 0.4428,
+        "phase": 1.5256,
+        "direction": -1,
+        "center": [
+          0.4592,
+          0.0038
+        ],
+        "stands": [
+          [
+            0.0016,
+            -0.0045
+          ],
+          [
+            0.0044,
+            -0.0004
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887057,
+        "track": "line",
+        "speed": 0.5566,
+        "phase": 4.7004,
+        "direction": 1,
+        "center": [
+          0.4587,
+          -0.0072
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0023
+          ],
+          [
+            0.0045,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887058,
+        "track": "line",
+        "speed": 0.4202,
+        "phase": 3.9569,
+        "direction": 1,
+        "center": [
+          0.465,
+          -0.0026
+        ],
+        "stands": [
+          [
+            0,
+            0.0016
+          ],
+          [
+            0.0063,
+            -0.0069
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887059,
+        "track": "line",
+        "speed": 0.5908,
+        "phase": 2.5682,
+        "direction": 1,
+        "center": [
+          0.4611,
+          0.0029
+        ],
+        "stands": [
+          [
+            0.0024,
+            0.0056
+          ],
+          [
+            0.0051,
+            0.0037
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887060,
+        "track": "line",
+        "speed": 0.4088,
+        "phase": 3.3769,
+        "direction": -1,
+        "center": [
+          0.464,
+          -0.0102
+        ],
+        "stands": [
+          [
+            0.0058,
+            0.0057
+          ],
+          [
+            0.0076,
+            0.0018
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887061,
+        "track": "line",
+        "speed": 0.4043,
+        "phase": 1.9699,
+        "direction": -1,
+        "center": [
+          0.4581,
+          0.0207
+        ],
+        "stands": [
+          [
+            0.0019,
+            -0.0047
+          ],
+          [
+            0.0052,
+            -0.0084
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887062,
+        "track": "line",
+        "speed": 0.4569,
+        "phase": 0.6478,
+        "direction": 1,
+        "center": [
+          0.4595,
+          0.0038
+        ],
+        "stands": [
+          [
+            0.0002,
+            0.0023
+          ],
+          [
+            0.0003,
+            -0.001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887063,
+        "track": "line",
+        "speed": 0.405,
+        "phase": 2.7122,
+        "direction": 1,
+        "center": [
+          0.457,
+          -0.0058
+        ],
+        "stands": [
+          [
+            0.0067,
+            0.0048
+          ],
+          [
+            0.0085,
+            0.0023
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887064,
+        "track": "line",
+        "speed": 0.4903,
+        "phase": 6.1882,
+        "direction": -1,
+        "center": [
+          0.46,
+          -0.0107
+        ],
+        "stands": [
+          [
+            0.0011,
+            0.0071
+          ],
+          [
+            0.0023,
+            -0.0078
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887065,
+        "track": "line",
+        "speed": 0.5397,
+        "phase": 4.7981,
+        "direction": -1,
+        "center": [
+          0.4656,
+          -0.0193
+        ],
+        "stands": [
+          [
+            0.008,
+            0.0068
+          ],
+          [
+            -0.0002,
+            0.0044
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887066,
+        "track": "line",
+        "speed": 0.5381,
+        "phase": 0.4263,
+        "direction": -1,
+        "center": [
+          0.4541,
+          -0.0096
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0079
+          ],
+          [
+            0.0033,
+            -0.001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887067,
+        "track": "line",
+        "speed": 0.4592,
+        "phase": 5.453,
+        "direction": -1,
+        "center": [
+          0.4661,
+          0.0203
+        ],
+        "stands": [
+          [
+            0.0013,
+            0.0025
+          ],
+          [
+            0.0014,
+            0.0027
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887068,
+        "track": "line",
+        "speed": 0.5265,
+        "phase": 1.8175,
+        "direction": 1,
+        "center": [
+          0.4601,
+          0.004
+        ],
+        "stands": [
+          [
+            0.006,
+            -0.0037
+          ],
+          [
+            0.0079,
+            -0.0071
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887069,
+        "track": "line",
+        "speed": 0.4723,
+        "phase": 4.8172,
+        "direction": 1,
+        "center": [
+          0.4549,
+          0.008
+        ],
+        "stands": [
+          [
+            0.0042,
+            0.002
+          ],
+          [
+            0.0018,
+            -0.0067
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887070,
+        "track": "line",
+        "speed": 0.5751,
+        "phase": 2.1624,
+        "direction": -1,
+        "center": [
+          0.4678,
+          -0.0206
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0052
+          ],
+          [
+            0.0055,
+            0.0006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887071,
+        "track": "line",
+        "speed": 0.3873,
+        "phase": 2.9472,
+        "direction": -1,
+        "center": [
+          0.4656,
+          0.0154
+        ],
+        "stands": [
+          [
+            -0.0006,
+            -0.0087
+          ],
+          [
+            0.009,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887072,
+        "track": "line",
+        "speed": 0.4877,
+        "phase": 3.7601,
+        "direction": -1,
+        "center": [
+          0.4523,
+          0.0113
+        ],
+        "stands": [
+          [
+            0.0089,
+            0.0066
+          ],
+          [
+            0.0016,
+            0.0057
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887073,
+        "track": "line",
+        "speed": 0.5071,
+        "phase": 4.9319,
+        "direction": 1,
+        "center": [
+          0.4537,
+          0.0017
+        ],
+        "stands": [
+          [
+            0.007,
+            0.0004
+          ],
+          [
+            0.0007,
+            0.0053
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887074,
+        "track": "line",
+        "speed": 0.4245,
+        "phase": 0.6252,
+        "direction": 1,
+        "center": [
+          0.463,
+          0.0016
+        ],
+        "stands": [
+          [
+            -0.0003,
+            -0.0016
+          ],
+          [
+            0.0041,
+            0.0064
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887075,
+        "track": "line",
+        "speed": 0.3505,
+        "phase": 4.1683,
+        "direction": 1,
+        "center": [
+          0.4633,
+          0.0181
+        ],
+        "stands": [
+          [
+            0.0026,
+            -0.0028
+          ],
+          [
+            0.0081,
+            0.0076
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887076,
+        "track": "line",
+        "speed": 0.4225,
+        "phase": 2.7538,
+        "direction": -1,
+        "center": [
+          0.4642,
+          -0.0078
+        ],
+        "stands": [
+          [
+            0.0033,
+            0.0089
+          ],
+          [
+            0.0048,
+            -0.0067
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887077,
+        "track": "line",
+        "speed": 0.4844,
+        "phase": 1.3177,
+        "direction": 1,
+        "center": [
+          0.4522,
+          -0.018
+        ],
+        "stands": [
+          [
+            0.0047,
+            -0.0046
+          ],
+          [
+            0.0052,
+            -0.0006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887078,
+        "track": "line",
+        "speed": 0.3206,
+        "phase": 3.0094,
+        "direction": -1,
+        "center": [
+          0.4665,
+          0.0049
+        ],
+        "stands": [
+          [
+            0.0028,
+            0.0083
+          ],
+          [
+            0.0089,
+            0.0008
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887079,
+        "track": "line",
+        "speed": 0.5146,
+        "phase": 1.5894,
+        "direction": -1,
+        "center": [
+          0.4532,
+          -0.0132
+        ],
+        "stands": [
+          [
+            0.0052,
+            0.0003
+          ],
+          [
+            0.0087,
+            -0.0072
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887080,
+        "track": "line",
+        "speed": 0.6181,
+        "phase": 5.0098,
+        "direction": 1,
+        "center": [
+          0.4572,
+          0.0023
+        ],
+        "stands": [
+          [
+            -0.0004,
+            0.0056
+          ],
+          [
+            0.0041,
+            0.0012
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887081,
+        "track": "line",
+        "speed": 0.2952,
+        "phase": 0.0168,
+        "direction": -1,
+        "center": [
+          0.4546,
+          0.0037
+        ],
+        "stands": [
+          [
+            0.0006,
+            -0.0045
+          ],
+          [
+            0.006,
+            0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887082,
+        "track": "line",
+        "speed": 0.4136,
+        "phase": 1.7617,
+        "direction": -1,
+        "center": [
+          0.4631,
+          0.0136
+        ],
+        "stands": [
+          [
+            0.008,
+            -0.0058
+          ],
+          [
+            0.0019,
+            -0.0062
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887083,
+        "track": "line",
+        "speed": 0.6087,
+        "phase": 0.0735,
+        "direction": 1,
+        "center": [
+          0.4551,
+          0.006
+        ],
+        "stands": [
+          [
+            0.0008,
+            0.003
+          ],
+          [
+            0.0019,
+            -0.0084
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887084,
+        "track": "line",
+        "speed": 0.46,
+        "phase": 0.9345,
+        "direction": 1,
+        "center": [
+          0.4627,
+          -0.0073
+        ],
+        "stands": [
+          [
+            0.0087,
+            -0.0067
+          ],
+          [
+            -0.0003,
+            -0.008
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887085,
+        "track": "line",
+        "speed": 0.3924,
+        "phase": 3.2211,
+        "direction": 1,
+        "center": [
+          0.4576,
+          -0.0035
+        ],
+        "stands": [
+          [
+            0.0013,
+            -0.0061
+          ],
+          [
+            0.0075,
+            0.0079
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887086,
+        "track": "line",
+        "speed": 0.4665,
+        "phase": 5.7536,
+        "direction": 1,
+        "center": [
+          0.4648,
+          -0.0152
+        ],
+        "stands": [
+          [
+            0.0013,
+            -0.0029
+          ],
+          [
+            0.0084,
+            0.0054
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "line",
+      "scene": {
+        "seed": 2008887087,
+        "track": "line",
+        "speed": 0.6142,
+        "phase": 2.0229,
+        "direction": 1,
+        "center": [
+          0.4535,
+          -0.0105
+        ],
+        "stands": [
+          [
+            0.0005,
+            -0.0018
+          ],
+          [
+            0.0007,
+            0.0026
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888040,
+        "track": "wave",
+        "speed": 0.4764,
+        "phase": 3.4639,
+        "direction": 1,
+        "center": [
+          0.4548,
+          0.004
+        ],
+        "stands": [
+          [
+            0.0027,
+            -0.0036
+          ],
+          [
+            0.0031,
+            -0.006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888041,
+        "track": "wave",
+        "speed": 0.5626,
+        "phase": 4.6976,
+        "direction": -1,
+        "center": [
+          0.454,
+          0.005
+        ],
+        "stands": [
+          [
+            0.006,
+            0.0072
+          ],
+          [
+            0.0065,
+            -0.0071
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888042,
+        "track": "wave",
+        "speed": 0.5298,
+        "phase": 3.7484,
+        "direction": 1,
+        "center": [
+          0.4597,
+          -0.0219
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0073
+          ],
+          [
+            0.0055,
+            0.0067
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888043,
+        "track": "wave",
+        "speed": 0.4668,
+        "phase": 3.975,
+        "direction": 1,
+        "center": [
+          0.4655,
+          -0.0043
+        ],
+        "stands": [
+          [
+            0.0066,
+            -0.0048
+          ],
+          [
+            0.0027,
+            0.0013
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888044,
+        "track": "wave",
+        "speed": 0.6114,
+        "phase": 1.9251,
+        "direction": -1,
+        "center": [
+          0.4679,
+          0.0149
+        ],
+        "stands": [
+          [
+            0.0054,
+            0.0003
+          ],
+          [
+            0.0066,
+            -0.001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888045,
+        "track": "wave",
+        "speed": 0.6082,
+        "phase": 4.9836,
+        "direction": 1,
+        "center": [
+          0.4545,
+          0.0065
+        ],
+        "stands": [
+          [
+            0.0087,
+            0.0049
+          ],
+          [
+            0.0028,
+            0.0065
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888046,
+        "track": "wave",
+        "speed": 0.5364,
+        "phase": 4.2145,
+        "direction": 1,
+        "center": [
+          0.4654,
+          0.0045
+        ],
+        "stands": [
+          [
+            0.0059,
+            -0.0049
+          ],
+          [
+            0.0065,
+            0.0001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888047,
+        "track": "wave",
+        "speed": 0.3775,
+        "phase": 6.1874,
+        "direction": 1,
+        "center": [
+          0.4547,
+          -0.0135
+        ],
+        "stands": [
+          [
+            0.007,
+            0.0087
+          ],
+          [
+            0.0055,
+            0.0008
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888048,
+        "track": "wave",
+        "speed": 0.3156,
+        "phase": 3.5902,
+        "direction": 1,
+        "center": [
+          0.4591,
+          -0.0012
+        ],
+        "stands": [
+          [
+            0.0053,
+            0.0065
+          ],
+          [
+            -0.0006,
+            -0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888049,
+        "track": "wave",
+        "speed": 0.5901,
+        "phase": 4.9557,
+        "direction": -1,
+        "center": [
+          0.4637,
+          -0.0202
+        ],
+        "stands": [
+          [
+            0.0022,
+            0.0017
+          ],
+          [
+            0.0035,
+            0.0028
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888050,
+        "track": "wave",
+        "speed": 0.4755,
+        "phase": 5.4555,
+        "direction": -1,
+        "center": [
+          0.464,
+          -0.001
+        ],
+        "stands": [
+          [
+            -0.0006,
+            -0.0058
+          ],
+          [
+            0.0064,
+            0.0031
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888051,
+        "track": "wave",
+        "speed": 0.4145,
+        "phase": 1.2128,
+        "direction": 1,
+        "center": [
+          0.455,
+          -0.018
+        ],
+        "stands": [
+          [
+            0.0005,
+            -0.0034
+          ],
+          [
+            0.0025,
+            0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888052,
+        "track": "wave",
+        "speed": 0.3918,
+        "phase": 0.8235,
+        "direction": 1,
+        "center": [
+          0.4616,
+          0.0012
+        ],
+        "stands": [
+          [
+            0.0084,
+            0.0078
+          ],
+          [
+            0.0057,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888053,
+        "track": "wave",
+        "speed": 0.4421,
+        "phase": 0.0629,
+        "direction": 1,
+        "center": [
+          0.4526,
+          -0.0195
+        ],
+        "stands": [
+          [
+            0.0055,
+            0.0079
+          ],
+          [
+            0.0023,
+            0.001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888054,
+        "track": "wave",
+        "speed": 0.5275,
+        "phase": 6.1526,
+        "direction": -1,
+        "center": [
+          0.4528,
+          0.0073
+        ],
+        "stands": [
+          [
+            0.0046,
+            -0.0037
+          ],
+          [
+            0.0014,
+            0.0044
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888055,
+        "track": "wave",
+        "speed": 0.4462,
+        "phase": 2.3693,
+        "direction": -1,
+        "center": [
+          0.4664,
+          -0.0099
+        ],
+        "stands": [
+          [
+            0.0038,
+            -0.0042
+          ],
+          [
+            0.0053,
+            0.0033
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888056,
+        "track": "wave",
+        "speed": 0.6197,
+        "phase": 0.8126,
+        "direction": 1,
+        "center": [
+          0.4549,
+          -0.0079
+        ],
+        "stands": [
+          [
+            0.0008,
+            -0.0089
+          ],
+          [
+            0.0015,
+            -0.0061
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888057,
+        "track": "wave",
+        "speed": 0.3036,
+        "phase": 3.6376,
+        "direction": 1,
+        "center": [
+          0.463,
+          -0.0076
+        ],
+        "stands": [
+          [
+            -0.0008,
+            -0.0082
+          ],
+          [
+            0.0063,
+            -0.0072
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888058,
+        "track": "wave",
+        "speed": 0.6211,
+        "phase": 0.3702,
+        "direction": 1,
+        "center": [
+          0.4539,
+          -0.0086
+        ],
+        "stands": [
+          [
+            0.0012,
+            0.0078
+          ],
+          [
+            0.0058,
+            -0.0023
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888059,
+        "track": "wave",
+        "speed": 0.5451,
+        "phase": 5.6899,
+        "direction": -1,
+        "center": [
+          0.4593,
+          -0.0065
+        ],
+        "stands": [
+          [
+            0.009,
+            -0.0015
+          ],
+          [
+            -0.001,
+            0.0045
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888060,
+        "track": "wave",
+        "speed": 0.4388,
+        "phase": 3.2591,
+        "direction": 1,
+        "center": [
+          0.4663,
+          -0.0118
+        ],
+        "stands": [
+          [
+            0.0034,
+            -0.0051
+          ],
+          [
+            0.0046,
+            0.0075
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888061,
+        "track": "wave",
+        "speed": 0.5622,
+        "phase": 0.0889,
+        "direction": -1,
+        "center": [
+          0.465,
+          0.0045
+        ],
+        "stands": [
+          [
+            0.0032,
+            0.0082
+          ],
+          [
+            0.0057,
+            0.0049
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888062,
+        "track": "wave",
+        "speed": 0.4521,
+        "phase": 5.5512,
+        "direction": -1,
+        "center": [
+          0.4619,
+          -0.0125
+        ],
+        "stands": [
+          [
+            0.0081,
+            0.0029
+          ],
+          [
+            0.0023,
+            -0.0047
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888063,
+        "track": "wave",
+        "speed": 0.4472,
+        "phase": 1.8694,
+        "direction": -1,
+        "center": [
+          0.4643,
+          -0.0166
+        ],
+        "stands": [
+          [
+            0.0028,
+            0.0063
+          ],
+          [
+            0.0053,
+            0.0006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888064,
+        "track": "wave",
+        "speed": 0.3563,
+        "phase": 2.8119,
+        "direction": -1,
+        "center": [
+          0.4625,
+          0.012
+        ],
+        "stands": [
+          [
+            0.0085,
+            0.0026
+          ],
+          [
+            -0.0001,
+            -0.0076
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888065,
+        "track": "wave",
+        "speed": 0.3101,
+        "phase": 1.7905,
+        "direction": 1,
+        "center": [
+          0.4598,
+          0.0145
+        ],
+        "stands": [
+          [
+            -0.0007,
+            -0.0011
+          ],
+          [
+            0.0025,
+            -0.0003
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888066,
+        "track": "wave",
+        "speed": 0.3229,
+        "phase": 6.0821,
+        "direction": -1,
+        "center": [
+          0.4621,
+          0.0108
+        ],
+        "stands": [
+          [
+            0.0027,
+            0.0063
+          ],
+          [
+            0.0048,
+            -0.0032
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888067,
+        "track": "wave",
+        "speed": 0.5239,
+        "phase": 3.7097,
+        "direction": 1,
+        "center": [
+          0.4531,
+          -0.0225
+        ],
+        "stands": [
+          [
+            -0.0009,
+            -0.0051
+          ],
+          [
+            0.0054,
+            0.005
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888068,
+        "track": "wave",
+        "speed": 0.282,
+        "phase": 5.3063,
+        "direction": 1,
+        "center": [
+          0.4566,
+          -0.009
+        ],
+        "stands": [
+          [
+            -0.001,
+            -0.0032
+          ],
+          [
+            0.0046,
+            -0.0056
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888069,
+        "track": "wave",
+        "speed": 0.5587,
+        "phase": 2.0348,
+        "direction": 1,
+        "center": [
+          0.4643,
+          -0.0069
+        ],
+        "stands": [
+          [
+            0.0053,
+            -0.002
+          ],
+          [
+            0.0045,
+            0.0076
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888070,
+        "track": "wave",
+        "speed": 0.3302,
+        "phase": 1.3115,
+        "direction": -1,
+        "center": [
+          0.4607,
+          0.0205
+        ],
+        "stands": [
+          [
+            0.0064,
+            -0.0039
+          ],
+          [
+            0.0056,
+            0.0023
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888071,
+        "track": "wave",
+        "speed": 0.388,
+        "phase": 3.5222,
+        "direction": -1,
+        "center": [
+          0.4667,
+          -0.0122
+        ],
+        "stands": [
+          [
+            -0.0003,
+            0.001
+          ],
+          [
+            0.0087,
+            -0.0024
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888072,
+        "track": "wave",
+        "speed": 0.416,
+        "phase": 2.1654,
+        "direction": 1,
+        "center": [
+          0.4536,
+          -0.0129
+        ],
+        "stands": [
+          [
+            -0.0005,
+            0.0084
+          ],
+          [
+            0.0059,
+            0.0013
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888073,
+        "track": "wave",
+        "speed": 0.4184,
+        "phase": 0.1029,
+        "direction": 1,
+        "center": [
+          0.4594,
+          0.016
+        ],
+        "stands": [
+          [
+            0.0059,
+            -0.0027
+          ],
+          [
+            -0.0009,
+            0.0022
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888074,
+        "track": "wave",
+        "speed": 0.3388,
+        "phase": 4.0612,
+        "direction": 1,
+        "center": [
+          0.457,
+          0.0146
+        ],
+        "stands": [
+          [
+            0.0025,
+            -0.0011
+          ],
+          [
+            0.0082,
+            -0.0007
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888075,
+        "track": "wave",
+        "speed": 0.4823,
+        "phase": 4.1318,
+        "direction": 1,
+        "center": [
+          0.4631,
+          -0.0172
+        ],
+        "stands": [
+          [
+            0.0056,
+            -0.0064
+          ],
+          [
+            0.0029,
+            -0.0051
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888076,
+        "track": "wave",
+        "speed": 0.529,
+        "phase": 1.9684,
+        "direction": 1,
+        "center": [
+          0.4651,
+          -0.0104
+        ],
+        "stands": [
+          [
+            -0.0005,
+            -0.0014
+          ],
+          [
+            -0.0005,
+            -0.0087
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888077,
+        "track": "wave",
+        "speed": 0.391,
+        "phase": 0.5882,
+        "direction": 1,
+        "center": [
+          0.4597,
+          0.0004
+        ],
+        "stands": [
+          [
+            0.0062,
+            0.0029
+          ],
+          [
+            0.0018,
+            -0.0007
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888078,
+        "track": "wave",
+        "speed": 0.5052,
+        "phase": 5.0111,
+        "direction": -1,
+        "center": [
+          0.4629,
+          -0.0012
+        ],
+        "stands": [
+          [
+            0.0038,
+            -0.0073
+          ],
+          [
+            0.0079,
+            -0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888079,
+        "track": "wave",
+        "speed": 0.4716,
+        "phase": 4.2941,
+        "direction": 1,
+        "center": [
+          0.465,
+          0.0065
+        ],
+        "stands": [
+          [
+            0.0087,
+            -0.0037
+          ],
+          [
+            -0.0002,
+            0.0068
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888080,
+        "track": "wave",
+        "speed": 0.3609,
+        "phase": 4.2229,
+        "direction": 1,
+        "center": [
+          0.4605,
+          -0.0118
+        ],
+        "stands": [
+          [
+            0.0002,
+            -0.0067
+          ],
+          [
+            0.0043,
+            0.0055
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888081,
+        "track": "wave",
+        "speed": 0.4473,
+        "phase": 3.6617,
+        "direction": 1,
+        "center": [
+          0.4608,
+          0.0213
+        ],
+        "stands": [
+          [
+            0.0063,
+            0.0011
+          ],
+          [
+            0.0026,
+            -0.0029
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888082,
+        "track": "wave",
+        "speed": 0.5859,
+        "phase": 2.8778,
+        "direction": -1,
+        "center": [
+          0.4575,
+          0.0124
+        ],
+        "stands": [
+          [
+            0.0058,
+            0.0039
+          ],
+          [
+            0.0011,
+            -0.0078
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888083,
+        "track": "wave",
+        "speed": 0.4742,
+        "phase": 6.0971,
+        "direction": 1,
+        "center": [
+          0.4606,
+          0.0095
+        ],
+        "stands": [
+          [
+            0.0036,
+            -0.0004
+          ],
+          [
+            0.0083,
+            -0.0021
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888084,
+        "track": "wave",
+        "speed": 0.3895,
+        "phase": 5.9896,
+        "direction": -1,
+        "center": [
+          0.4648,
+          -0.0105
+        ],
+        "stands": [
+          [
+            0.0074,
+            -0.0076
+          ],
+          [
+            0.0032,
+            0.0066
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888085,
+        "track": "wave",
+        "speed": 0.4573,
+        "phase": 5.19,
+        "direction": -1,
+        "center": [
+          0.4645,
+          -0.0112
+        ],
+        "stands": [
+          [
+            0.0077,
+            -0.0032
+          ],
+          [
+            0.0027,
+            0.0088
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888086,
+        "track": "wave",
+        "speed": 0.4119,
+        "phase": 3.9964,
+        "direction": 1,
+        "center": [
+          0.4528,
+          0.0171
+        ],
+        "stands": [
+          [
+            0.0083,
+            -0.0006
+          ],
+          [
+            0.0049,
+            0.0027
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "wave",
+      "scene": {
+        "seed": 2008888087,
+        "track": "wave",
+        "speed": 0.4423,
+        "phase": 3.3568,
+        "direction": 1,
+        "center": [
+          0.4587,
+          0.0208
+        ],
+        "stands": [
+          [
+            0.0082,
+            0.002
+          ],
+          [
+            0.0001,
+            0.0071
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889040,
+        "track": "bend",
+        "speed": 0.287,
+        "phase": 0.8919,
+        "direction": -1,
+        "center": [
+          0.4619,
+          -0.0013
+        ],
+        "stands": [
+          [
+            0.0032,
+            0.0083
+          ],
+          [
+            0.0048,
+            -0.0021
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889041,
+        "track": "bend",
+        "speed": 0.4781,
+        "phase": 1.3228,
+        "direction": 1,
+        "center": [
+          0.4526,
+          -0.0138
+        ],
+        "stands": [
+          [
+            0.0054,
+            -0.0057
+          ],
+          [
+            0.0078,
+            0.0007
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889042,
+        "track": "bend",
+        "speed": 0.5753,
+        "phase": 2.3248,
+        "direction": -1,
+        "center": [
+          0.4553,
+          -0.0055
+        ],
+        "stands": [
+          [
+            -0.0001,
+            -0.0005
+          ],
+          [
+            0.0027,
+            -0.0065
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889043,
+        "track": "bend",
+        "speed": 0.4016,
+        "phase": 2.818,
+        "direction": -1,
+        "center": [
+          0.4612,
+          0.004
+        ],
+        "stands": [
+          [
+            -0.0006,
+            0.0009
+          ],
+          [
+            0.0076,
+            0.0019
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889044,
+        "track": "bend",
+        "speed": 0.3805,
+        "phase": 5.7875,
+        "direction": 1,
+        "center": [
+          0.4621,
+          0.0108
+        ],
+        "stands": [
+          [
+            0.0051,
+            -0.0021
+          ],
+          [
+            0.0017,
+            -0.0053
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889045,
+        "track": "bend",
+        "speed": 0.4965,
+        "phase": 3.7075,
+        "direction": -1,
+        "center": [
+          0.4553,
+          -0.0138
+        ],
+        "stands": [
+          [
+            0.0072,
+            0.0059
+          ],
+          [
+            0.0027,
+            0.0072
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889046,
+        "track": "bend",
+        "speed": 0.4592,
+        "phase": 1.9476,
+        "direction": 1,
+        "center": [
+          0.4589,
+          0.0164
+        ],
+        "stands": [
+          [
+            0.0034,
+            -0.0049
+          ],
+          [
+            0.0042,
+            0.0087
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889047,
+        "track": "bend",
+        "speed": 0.3167,
+        "phase": 2.3757,
+        "direction": 1,
+        "center": [
+          0.4647,
+          0.0062
+        ],
+        "stands": [
+          [
+            0.0086,
+            -0.0025
+          ],
+          [
+            0.006,
+            -0.0046
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889048,
+        "track": "bend",
+        "speed": 0.4822,
+        "phase": 1.1394,
+        "direction": -1,
+        "center": [
+          0.4527,
+          -0.0072
+        ],
+        "stands": [
+          [
+            0.0012,
+            0.0052
+          ],
+          [
+            0.004,
+            0.004
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889049,
+        "track": "bend",
+        "speed": 0.5115,
+        "phase": 4.4212,
+        "direction": 1,
+        "center": [
+          0.4638,
+          0.0141
+        ],
+        "stands": [
+          [
+            0.0008,
+            0.0073
+          ],
+          [
+            0.003,
+            -0.0063
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889050,
+        "track": "bend",
+        "speed": 0.3066,
+        "phase": 6.2227,
+        "direction": 1,
+        "center": [
+          0.4673,
+          0.0111
+        ],
+        "stands": [
+          [
+            0.0046,
+            0.0072
+          ],
+          [
+            0.0068,
+            0.0056
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889051,
+        "track": "bend",
+        "speed": 0.521,
+        "phase": 3.2618,
+        "direction": 1,
+        "center": [
+          0.4658,
+          -0.0081
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0002
+          ],
+          [
+            0.0073,
+            -0.0005
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889052,
+        "track": "bend",
+        "speed": 0.5682,
+        "phase": 4.8305,
+        "direction": 1,
+        "center": [
+          0.466,
+          -0.0162
+        ],
+        "stands": [
+          [
+            0.0045,
+            -0.0043
+          ],
+          [
+            0.0028,
+            -0.0038
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889053,
+        "track": "bend",
+        "speed": 0.4629,
+        "phase": 1.4765,
+        "direction": -1,
+        "center": [
+          0.4595,
+          0.0048
+        ],
+        "stands": [
+          [
+            0.0049,
+            0.003
+          ],
+          [
+            0.0046,
+            -0.0042
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889054,
+        "track": "bend",
+        "speed": 0.4343,
+        "phase": 5.389,
+        "direction": -1,
+        "center": [
+          0.4636,
+          0.0042
+        ],
+        "stands": [
+          [
+            -0.0004,
+            -0.0058
+          ],
+          [
+            0.0067,
+            0.0045
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889055,
+        "track": "bend",
+        "speed": 0.3791,
+        "phase": 0.7001,
+        "direction": 1,
+        "center": [
+          0.4558,
+          -0.0101
+        ],
+        "stands": [
+          [
+            0.0025,
+            0.0072
+          ],
+          [
+            0.004,
+            0.0009
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889056,
+        "track": "bend",
+        "speed": 0.5072,
+        "phase": 1.7125,
+        "direction": -1,
+        "center": [
+          0.4621,
+          -0.0201
+        ],
+        "stands": [
+          [
+            0.0045,
+            -0.0049
+          ],
+          [
+            -0.0002,
+            0.0062
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889057,
+        "track": "bend",
+        "speed": 0.4881,
+        "phase": 4.5337,
+        "direction": -1,
+        "center": [
+          0.4628,
+          -0.0163
+        ],
+        "stands": [
+          [
+            0.0063,
+            -0.0075
+          ],
+          [
+            0.0078,
+            -0.0078
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889058,
+        "track": "bend",
+        "speed": 0.5839,
+        "phase": 4.8008,
+        "direction": -1,
+        "center": [
+          0.4579,
+          -0.0211
+        ],
+        "stands": [
+          [
+            -0.001,
+            0.0011
+          ],
+          [
+            0.0045,
+            0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889059,
+        "track": "bend",
+        "speed": 0.5175,
+        "phase": 1.143,
+        "direction": -1,
+        "center": [
+          0.4523,
+          0.0082
+        ],
+        "stands": [
+          [
+            0.0081,
+            -0.0077
+          ],
+          [
+            0.0069,
+            -0.0071
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889060,
+        "track": "bend",
+        "speed": 0.4769,
+        "phase": 4.986,
+        "direction": -1,
+        "center": [
+          0.4652,
+          0.0145
+        ],
+        "stands": [
+          [
+            0.0025,
+            -0.0004
+          ],
+          [
+            0.0023,
+            -0.008
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889061,
+        "track": "bend",
+        "speed": 0.2814,
+        "phase": 3.3573,
+        "direction": 1,
+        "center": [
+          0.4593,
+          -0.0095
+        ],
+        "stands": [
+          [
+            0.0061,
+            -0.0003
+          ],
+          [
+            0.0071,
+            -0.0021
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889062,
+        "track": "bend",
+        "speed": 0.4491,
+        "phase": 1.9766,
+        "direction": -1,
+        "center": [
+          0.4613,
+          -0.0153
+        ],
+        "stands": [
+          [
+            0.0077,
+            -0.0071
+          ],
+          [
+            0.0044,
+            -0.001
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889063,
+        "track": "bend",
+        "speed": 0.3304,
+        "phase": 0.2859,
+        "direction": -1,
+        "center": [
+          0.4652,
+          -0.0029
+        ],
+        "stands": [
+          [
+            0.0077,
+            0.0022
+          ],
+          [
+            0.0058,
+            0.0009
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889064,
+        "track": "bend",
+        "speed": 0.4681,
+        "phase": 5.0817,
+        "direction": 1,
+        "center": [
+          0.4562,
+          -0.0061
+        ],
+        "stands": [
+          [
+            0.0009,
+            -0.0041
+          ],
+          [
+            -0.0008,
+            -0.0085
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889065,
+        "track": "bend",
+        "speed": 0.5592,
+        "phase": 4.0768,
+        "direction": 1,
+        "center": [
+          0.4575,
+          0.0112
+        ],
+        "stands": [
+          [
+            0.0006,
+            -0.001
+          ],
+          [
+            0.0083,
+            0.0069
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889066,
+        "track": "bend",
+        "speed": 0.5182,
+        "phase": 5.0515,
+        "direction": 1,
+        "center": [
+          0.4572,
+          -0.0087
+        ],
+        "stands": [
+          [
+            0.0002,
+            -0.0018
+          ],
+          [
+            0.0057,
+            -0.0003
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889067,
+        "track": "bend",
+        "speed": 0.288,
+        "phase": 4.1947,
+        "direction": 1,
+        "center": [
+          0.4643,
+          0.0201
+        ],
+        "stands": [
+          [
+            -0.0006,
+            -0.001
+          ],
+          [
+            0.0014,
+            0.0013
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889068,
+        "track": "bend",
+        "speed": 0.4052,
+        "phase": 3.177,
+        "direction": -1,
+        "center": [
+          0.453,
+          0.0089
+        ],
+        "stands": [
+          [
+            0.006,
+            -0.0049
+          ],
+          [
+            0.0062,
+            -0.0059
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889069,
+        "track": "bend",
+        "speed": 0.5268,
+        "phase": 0.7428,
+        "direction": -1,
+        "center": [
+          0.4617,
+          -0.0008
+        ],
+        "stands": [
+          [
+            0.0037,
+            -0.0027
+          ],
+          [
+            0.0062,
+            -0.0059
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889070,
+        "track": "bend",
+        "speed": 0.4855,
+        "phase": 4.3338,
+        "direction": -1,
+        "center": [
+          0.4615,
+          0.0168
+        ],
+        "stands": [
+          [
+            0.0008,
+            0.0069
+          ],
+          [
+            0.0009,
+            -0.0006
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889071,
+        "track": "bend",
+        "speed": 0.3545,
+        "phase": 0.1084,
+        "direction": -1,
+        "center": [
+          0.4562,
+          0.0078
+        ],
+        "stands": [
+          [
+            0.0008,
+            0.008
+          ],
+          [
+            0.0068,
+            -0.0038
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889072,
+        "track": "bend",
+        "speed": 0.4156,
+        "phase": 2.1571,
+        "direction": -1,
+        "center": [
+          0.4572,
+          -0.0178
+        ],
+        "stands": [
+          [
+            0.0012,
+            -0.0044
+          ],
+          [
+            0.0079,
+            0.0022
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889073,
+        "track": "bend",
+        "speed": 0.2818,
+        "phase": 1.2165,
+        "direction": -1,
+        "center": [
+          0.4584,
+          -0.0047
+        ],
+        "stands": [
+          [
+            0.0028,
+            -0.0019
+          ],
+          [
+            0.0067,
+            0.0071
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889074,
+        "track": "bend",
+        "speed": 0.4819,
+        "phase": 0.6474,
+        "direction": 1,
+        "center": [
+          0.462,
+          0.0038
+        ],
+        "stands": [
+          [
+            0.0041,
+            0.0062
+          ],
+          [
+            0.001,
+            0.0004
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889075,
+        "track": "bend",
+        "speed": 0.5478,
+        "phase": 1.7896,
+        "direction": 1,
+        "center": [
+          0.4663,
+          0.0201
+        ],
+        "stands": [
+          [
+            0.0069,
+            -0.0008
+          ],
+          [
+            0.0022,
+            0.0059
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889076,
+        "track": "bend",
+        "speed": 0.3742,
+        "phase": 1.6068,
+        "direction": -1,
+        "center": [
+          0.464,
+          0.0124
+        ],
+        "stands": [
+          [
+            0.0021,
+            -0.0002
+          ],
+          [
+            0.0017,
+            0.004
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889077,
+        "track": "bend",
+        "speed": 0.5237,
+        "phase": 1.7558,
+        "direction": -1,
+        "center": [
+          0.4634,
+          0.021
+        ],
+        "stands": [
+          [
+            0.0073,
+            0.0023
+          ],
+          [
+            0.0053,
+            0.0069
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889078,
+        "track": "bend",
+        "speed": 0.6249,
+        "phase": 3.7539,
+        "direction": -1,
+        "center": [
+          0.4521,
+          0.0103
+        ],
+        "stands": [
+          [
+            0.0032,
+            0.0037
+          ],
+          [
+            0.0046,
+            0.0088
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889079,
+        "track": "bend",
+        "speed": 0.498,
+        "phase": 5.3423,
+        "direction": -1,
+        "center": [
+          0.4594,
+          0.0124
+        ],
+        "stands": [
+          [
+            0.004,
+            0.0009
+          ],
+          [
+            0.0031,
+            -0.0038
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889080,
+        "track": "bend",
+        "speed": 0.3558,
+        "phase": 4.1743,
+        "direction": 1,
+        "center": [
+          0.4659,
+          -0.0128
+        ],
+        "stands": [
+          [
+            0.0046,
+            0.0041
+          ],
+          [
+            0.0017,
+            0.0005
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889081,
+        "track": "bend",
+        "speed": 0.3719,
+        "phase": 0.5515,
+        "direction": -1,
+        "center": [
+          0.456,
+          0.0072
+        ],
+        "stands": [
+          [
+            0.0051,
+            0.0028
+          ],
+          [
+            0.0068,
+            -0.0025
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889082,
+        "track": "bend",
+        "speed": 0.4891,
+        "phase": 1.6761,
+        "direction": 1,
+        "center": [
+          0.4542,
+          -0.0095
+        ],
+        "stands": [
+          [
+            0.0047,
+            -0.0047
+          ],
+          [
+            0.0022,
+            0.0059
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889083,
+        "track": "bend",
+        "speed": 0.5816,
+        "phase": 1.139,
+        "direction": 1,
+        "center": [
+          0.4528,
+          -0.0006
+        ],
+        "stands": [
+          [
+            0.0043,
+            0.0042
+          ],
+          [
+            0.0088,
+            0.0064
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889084,
+        "track": "bend",
+        "speed": 0.2975,
+        "phase": 4.6979,
+        "direction": 1,
+        "center": [
+          0.459,
+          0.0098
+        ],
+        "stands": [
+          [
+            0.0072,
+            -0.0021
+          ],
+          [
+            -0.001,
+            0.0052
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889085,
+        "track": "bend",
+        "speed": 0.5096,
+        "phase": 2.0404,
+        "direction": 1,
+        "center": [
+          0.4586,
+          -0.0026
+        ],
+        "stands": [
+          [
+            -0.0001,
+            0.0056
+          ],
+          [
+            0.0058,
+            -0.007
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889086,
+        "track": "bend",
+        "speed": 0.4192,
+        "phase": 3.4654,
+        "direction": -1,
+        "center": [
+          0.4581,
+          0.0041
+        ],
+        "stands": [
+          [
+            0.0074,
+            -0.0043
+          ],
+          [
+            0.0012,
+            -0.0011
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "bend",
+      "scene": {
+        "seed": 2008889087,
+        "track": "bend",
+        "speed": 0.3243,
+        "phase": 1.9702,
+        "direction": 1,
+        "center": [
+          0.4653,
+          0.0004
+        ],
+        "stands": [
+          [
+            0.0045,
+            0.0023
+          ],
+          [
+            0.0007,
+            -0.0056
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890040,
+        "track": "line",
+        "speed": 0.4098,
+        "phase": 2.4997,
+        "direction": -1,
+        "center": [
+          0.4561,
+          0.0226
+        ],
+        "stands": [
+          [
+            -0.0008,
+            0.0032
+          ],
+          [
+            0.0045,
+            0.0018
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 95,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890041,
+        "track": "line",
+        "speed": 0.3102,
+        "phase": 5.4561,
+        "direction": 1,
+        "center": [
+          0.4602,
+          0.0163
+        ],
+        "stands": [
+          [
+            0.0069,
+            0.0017
+          ],
+          [
+            0.0014,
+            -0.0001
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 84,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890042,
+        "track": "line",
+        "speed": 0.6298,
+        "phase": 0.5094,
+        "direction": 1,
+        "center": [
+          0.4601,
+          0.0145
+        ],
+        "stands": [
+          [
+            0.0089,
+            0.0051
+          ],
+          [
+            0.001,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 141,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890043,
+        "track": "line",
+        "speed": 0.4752,
+        "phase": 1.0524,
+        "direction": 1,
+        "center": [
+          0.4523,
+          -0.0023
+        ],
+        "stands": [
+          [
+            0.0019,
+            -0.0067
+          ],
+          [
+            0.0004,
+            0.0044
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 110,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890044,
+        "track": "line",
+        "speed": 0.5601,
+        "phase": 5.0976,
+        "direction": 1,
+        "center": [
+          0.4604,
+          -0.0165
+        ],
+        "stands": [
+          [
+            0.0004,
+            0.0057
+          ],
+          [
+            0.0056,
+            0.0073
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 134,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890045,
+        "track": "line",
+        "speed": 0.4545,
+        "phase": 2.8716,
+        "direction": 1,
+        "center": [
+          0.4581,
+          0.0108
+        ],
+        "stands": [
+          [
+            0.0054,
+            0.008
+          ],
+          [
+            0.0024,
+            -0.0019
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 73,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890046,
+        "track": "line",
+        "speed": 0.3928,
+        "phase": 4.6049,
+        "direction": 1,
+        "center": [
+          0.466,
+          -0.0063
+        ],
+        "stands": [
+          [
+            0.0055,
+            0.0083
+          ],
+          [
+            0.0039,
+            0.0088
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 113,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890047,
+        "track": "line",
+        "speed": 0.5761,
+        "phase": 5.5459,
+        "direction": -1,
+        "center": [
+          0.4585,
+          0.0196
+        ],
+        "stands": [
+          [
+            0.0076,
+            0.0009
+          ],
+          [
+            0.0044,
+            -0.0052
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 110,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890048,
+        "track": "line",
+        "speed": 0.3544,
+        "phase": 1.3744,
+        "direction": 1,
+        "center": [
+          0.463,
+          0.0109
+        ],
+        "stands": [
+          [
+            -0.0003,
+            -0.0009
+          ],
+          [
+            0.0084,
+            0.0001
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 67,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890049,
+        "track": "line",
+        "speed": 0.3733,
+        "phase": 0.7215,
+        "direction": -1,
+        "center": [
+          0.4661,
+          0.0121
+        ],
+        "stands": [
+          [
+            0.0075,
+            0.0087
+          ],
+          [
+            0.0075,
+            0.0088
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 121,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890050,
+        "track": "line",
+        "speed": 0.3231,
+        "phase": 5.3434,
+        "direction": 1,
+        "center": [
+          0.4558,
+          0.0016
+        ],
+        "stands": [
+          [
+            0.0075,
+            0.0056
+          ],
+          [
+            0.0078,
+            -0.0018
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 140,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890051,
+        "track": "line",
+        "speed": 0.4759,
+        "phase": 0.6861,
+        "direction": -1,
+        "center": [
+          0.4649,
+          -0.013
+        ],
+        "stands": [
+          [
+            0.0028,
+            0.0043
+          ],
+          [
+            -0.0002,
+            -0.0041
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 140,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890052,
+        "track": "line",
+        "speed": 0.6185,
+        "phase": 3.9983,
+        "direction": 1,
+        "center": [
+          0.459,
+          0.0147
+        ],
+        "stands": [
+          [
+            0.0083,
+            0.0054
+          ],
+          [
+            0.006,
+            0
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 125,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890053,
+        "track": "line",
+        "speed": 0.5233,
+        "phase": 4.0167,
+        "direction": -1,
+        "center": [
+          0.4603,
+          -0.0103
+        ],
+        "stands": [
+          [
+            0.0052,
+            0.0056
+          ],
+          [
+            0.0003,
+            -0.0046
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 144,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890054,
+        "track": "line",
+        "speed": 0.3842,
+        "phase": 3.9359,
+        "direction": 1,
+        "center": [
+          0.4613,
+          0.0023
+        ],
+        "stands": [
+          [
+            0.0032,
+            0.0009
+          ],
+          [
+            0.0051,
+            0.0006
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 99,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890055,
+        "track": "line",
+        "speed": 0.5182,
+        "phase": 0.6821,
+        "direction": 1,
+        "center": [
+          0.4583,
+          -0.0061
+        ],
+        "stands": [
+          [
+            0,
+            -0.0057
+          ],
+          [
+            0.0064,
+            -0.0031
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 90,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890056,
+        "track": "line",
+        "speed": 0.6234,
+        "phase": 5.1585,
+        "direction": 1,
+        "center": [
+          0.4605,
+          0.0071
+        ],
+        "stands": [
+          [
+            0.0057,
+            -0.0064
+          ],
+          [
+            0.001,
+            0.0054
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 92,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890057,
+        "track": "line",
+        "speed": 0.4368,
+        "phase": 5.3905,
+        "direction": -1,
+        "center": [
+          0.4589,
+          -0.0156
+        ],
+        "stands": [
+          [
+            0.0055,
+            -0.0076
+          ],
+          [
+            0.0053,
+            -0.005
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 136,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890058,
+        "track": "line",
+        "speed": 0.4735,
+        "phase": 4.2307,
+        "direction": 1,
+        "center": [
+          0.4621,
+          -0.0221
+        ],
+        "stands": [
+          [
+            0.0024,
+            0.0051
+          ],
+          [
+            0.0016,
+            0.0014
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 108,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890059,
+        "track": "line",
+        "speed": 0.524,
+        "phase": 5.7606,
+        "direction": -1,
+        "center": [
+          0.4668,
+          0.0223
+        ],
+        "stands": [
+          [
+            0.0024,
+            0.0057
+          ],
+          [
+            0.0087,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 82,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890060,
+        "track": "line",
+        "speed": 0.2858,
+        "phase": 0.7801,
+        "direction": -1,
+        "center": [
+          0.4621,
+          0.0193
+        ],
+        "stands": [
+          [
+            0.0071,
+            0.001
+          ],
+          [
+            0.0084,
+            0.0047
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 115,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890061,
+        "track": "line",
+        "speed": 0.5609,
+        "phase": 0.4152,
+        "direction": -1,
+        "center": [
+          0.4521,
+          -0.0062
+        ],
+        "stands": [
+          [
+            0.0004,
+            0.0057
+          ],
+          [
+            0.0087,
+            0.0061
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 85,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890062,
+        "track": "line",
+        "speed": 0.3777,
+        "phase": 2.5136,
+        "direction": -1,
+        "center": [
+          0.4524,
+          0.0105
+        ],
+        "stands": [
+          [
+            0.0005,
+            0.0014
+          ],
+          [
+            0.0054,
+            -0.0066
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 85,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890063,
+        "track": "line",
+        "speed": 0.317,
+        "phase": 2.1041,
+        "direction": 1,
+        "center": [
+          0.4642,
+          -0.0058
+        ],
+        "stands": [
+          [
+            -0.0004,
+            -0.0073
+          ],
+          [
+            0.0041,
+            -0.0084
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 85,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890064,
+        "track": "line",
+        "speed": 0.3748,
+        "phase": 3.8414,
+        "direction": -1,
+        "center": [
+          0.4529,
+          0.0113
+        ],
+        "stands": [
+          [
+            0.008,
+            0.0017
+          ],
+          [
+            -0.0007,
+            -0.0032
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 92,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890065,
+        "track": "line",
+        "speed": 0.611,
+        "phase": 5.918,
+        "direction": 1,
+        "center": [
+          0.4669,
+          0.0149
+        ],
+        "stands": [
+          [
+            -0.0003,
+            0.0045
+          ],
+          [
+            0.0061,
+            -0.0011
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 71,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890066,
+        "track": "line",
+        "speed": 0.4514,
+        "phase": 3.5249,
+        "direction": -1,
+        "center": [
+          0.4668,
+          0.0136
+        ],
+        "stands": [
+          [
+            0.0042,
+            -0.0072
+          ],
+          [
+            0.0012,
+            0.0013
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 136,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890067,
+        "track": "line",
+        "speed": 0.4307,
+        "phase": 1.0159,
+        "direction": 1,
+        "center": [
+          0.466,
+          0.0204
+        ],
+        "stands": [
+          [
+            0,
+            0.0052
+          ],
+          [
+            0.0029,
+            0.0052
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 98,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890068,
+        "track": "line",
+        "speed": 0.5381,
+        "phase": 4.6178,
+        "direction": -1,
+        "center": [
+          0.4626,
+          0.0148
+        ],
+        "stands": [
+          [
+            0.0083,
+            0.0014
+          ],
+          [
+            0.0035,
+            0.0083
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 86,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890069,
+        "track": "line",
+        "speed": 0.5171,
+        "phase": 5.9,
+        "direction": 1,
+        "center": [
+          0.4652,
+          0.0008
+        ],
+        "stands": [
+          [
+            0.0071,
+            0.005
+          ],
+          [
+            0.0027,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 96,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890070,
+        "track": "line",
+        "speed": 0.5931,
+        "phase": 3.3417,
+        "direction": -1,
+        "center": [
+          0.4679,
+          -0.0172
+        ],
+        "stands": [
+          [
+            0.007,
+            0.0062
+          ],
+          [
+            0.0084,
+            0.0071
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 109,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890071,
+        "track": "line",
+        "speed": 0.5572,
+        "phase": 1.2272,
+        "direction": -1,
+        "center": [
+          0.4599,
+          0.0178
+        ],
+        "stands": [
+          [
+            0.0032,
+            0.0062
+          ],
+          [
+            0.0021,
+            -0.0019
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 71,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890072,
+        "track": "line",
+        "speed": 0.6042,
+        "phase": 1.3988,
+        "direction": 1,
+        "center": [
+          0.4543,
+          0.0082
+        ],
+        "stands": [
+          [
+            0.0025,
+            0.0061
+          ],
+          [
+            0.0053,
+            -0.0022
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 104,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890073,
+        "track": "line",
+        "speed": 0.55,
+        "phase": 1.6099,
+        "direction": -1,
+        "center": [
+          0.4559,
+          -0.0227
+        ],
+        "stands": [
+          [
+            0.0062,
+            -0.001
+          ],
+          [
+            -0.0008,
+            0.0067
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 76,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890074,
+        "track": "line",
+        "speed": 0.2933,
+        "phase": 3.6834,
+        "direction": 1,
+        "center": [
+          0.4559,
+          0.0203
+        ],
+        "stands": [
+          [
+            0.0061,
+            0.0025
+          ],
+          [
+            0.0082,
+            -0.0022
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 103,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890075,
+        "track": "line",
+        "speed": 0.4951,
+        "phase": 0.2019,
+        "direction": -1,
+        "center": [
+          0.4646,
+          -0.0048
+        ],
+        "stands": [
+          [
+            0.0042,
+            0.0089
+          ],
+          [
+            0.0071,
+            0.0049
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 80,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890076,
+        "track": "line",
+        "speed": 0.5975,
+        "phase": 5.1501,
+        "direction": -1,
+        "center": [
+          0.4627,
+          0.0058
+        ],
+        "stands": [
+          [
+            0.0025,
+            -0.0035
+          ],
+          [
+            0.0044,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 107,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890077,
+        "track": "line",
+        "speed": 0.5546,
+        "phase": 1.5166,
+        "direction": 1,
+        "center": [
+          0.459,
+          0.0081
+        ],
+        "stands": [
+          [
+            0.0003,
+            -0.0072
+          ],
+          [
+            0.005,
+            -0.0068
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 83,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890078,
+        "track": "line",
+        "speed": 0.4795,
+        "phase": 2.0793,
+        "direction": 1,
+        "center": [
+          0.4545,
+          0.0079
+        ],
+        "stands": [
+          [
+            0.0078,
+            0.0033
+          ],
+          [
+            0.002,
+            0.007
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 75,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890079,
+        "track": "line",
+        "speed": 0.3445,
+        "phase": 4.6927,
+        "direction": 1,
+        "center": [
+          0.4668,
+          0.0113
+        ],
+        "stands": [
+          [
+            0.0013,
+            -0.0083
+          ],
+          [
+            0.005,
+            0.0086
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 100,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890080,
+        "track": "line",
+        "speed": 0.3058,
+        "phase": 0.1124,
+        "direction": -1,
+        "center": [
+          0.4559,
+          -0.0149
+        ],
+        "stands": [
+          [
+            0.0008,
+            0.0011
+          ],
+          [
+            0.0017,
+            -0.004
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 118,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890081,
+        "track": "line",
+        "speed": 0.3012,
+        "phase": 4.2356,
+        "direction": 1,
+        "center": [
+          0.4638,
+          -0.0023
+        ],
+        "stands": [
+          [
+            0.004,
+            0.0056
+          ],
+          [
+            0.0065,
+            -0.004
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 122,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890082,
+        "track": "line",
+        "speed": 0.5397,
+        "phase": 5.6194,
+        "direction": 1,
+        "center": [
+          0.4569,
+          -0.0112
+        ],
+        "stands": [
+          [
+            0.0003,
+            0.004
+          ],
+          [
+            -0.0003,
+            -0.0017
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 65,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890083,
+        "track": "line",
+        "speed": 0.6136,
+        "phase": 5.851,
+        "direction": -1,
+        "center": [
+          0.457,
+          -0.0027
+        ],
+        "stands": [
+          [
+            0.0024,
+            -0.0025
+          ],
+          [
+            0.0078,
+            0.0043
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 93,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890084,
+        "track": "line",
+        "speed": 0.3754,
+        "phase": 1.459,
+        "direction": 1,
+        "center": [
+          0.4535,
+          0.0002
+        ],
+        "stands": [
+          [
+            0,
+            0.0068
+          ],
+          [
+            0.0011,
+            0.0084
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 98,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890085,
+        "track": "line",
+        "speed": 0.545,
+        "phase": 0.614,
+        "direction": -1,
+        "center": [
+          0.462,
+          0.0215
+        ],
+        "stands": [
+          [
+            0.0077,
+            0.0064
+          ],
+          [
+            0.0039,
+            0.0016
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 107,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890086,
+        "track": "line",
+        "speed": 0.5856,
+        "phase": 6.2665,
+        "direction": 1,
+        "center": [
+          0.4587,
+          -0.0181
+        ],
+        "stands": [
+          [
+            0.0021,
+            -0.0027
+          ],
+          [
+            0.0011,
+            -0.0016
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 138,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "barrier",
+      "scene": {
+        "seed": 2008890087,
+        "track": "line",
+        "speed": 0.4947,
+        "phase": 1.9545,
+        "direction": 1,
+        "center": [
+          0.4624,
+          0.0087
+        ],
+        "stands": [
+          [
+            0.0059,
+            0.0028
+          ],
+          [
+            0.0031,
+            -0.002
+          ]
+        ],
+        "events": [
+          {
+            "kind": "barrier",
+            "tick": 88,
+            "up": true
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891040,
+        "track": "line",
+        "speed": 0.446,
+        "phase": 1.6,
+        "direction": -1,
+        "center": [
+          0.456,
+          0.003
+        ],
+        "stands": [
+          [
+            0.0076,
+            0.0002
+          ],
+          [
+            0.0076,
+            -0.0087
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 378
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891041,
+        "track": "line",
+        "speed": 0.5726,
+        "phase": 1.0169,
+        "direction": -1,
+        "center": [
+          0.461,
+          -0.0083
+        ],
+        "stands": [
+          [
+            0.0061,
+            -0.0004
+          ],
+          [
+            0.003,
+            -0.0072
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 263
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891042,
+        "track": "line",
+        "speed": 0.3123,
+        "phase": 1.9053,
+        "direction": -1,
+        "center": [
+          0.4546,
+          -0.0036
+        ],
+        "stands": [
+          [
+            0.0059,
+            0.0045
+          ],
+          [
+            0.0023,
+            0.0052
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 355
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891043,
+        "track": "line",
+        "speed": 0.4084,
+        "phase": 0.4325,
+        "direction": -1,
+        "center": [
+          0.4529,
+          0.0085
+        ],
+        "stands": [
+          [
+            0.0057,
+            0.0084
+          ],
+          [
+            0.0046,
+            0.0005
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 361
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891044,
+        "track": "line",
+        "speed": 0.5168,
+        "phase": 4.5082,
+        "direction": 1,
+        "center": [
+          0.453,
+          0.0053
+        ],
+        "stands": [
+          [
+            0.003,
+            -0.0082
+          ],
+          [
+            0.0083,
+            -0.0037
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 312
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891045,
+        "track": "line",
+        "speed": 0.5536,
+        "phase": 5.8066,
+        "direction": -1,
+        "center": [
+          0.4672,
+          0.0165
+        ],
+        "stands": [
+          [
+            0.0025,
+            0.0026
+          ],
+          [
+            0.0062,
+            -0.001
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 278
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891046,
+        "track": "line",
+        "speed": 0.3391,
+        "phase": 0.4009,
+        "direction": -1,
+        "center": [
+          0.4619,
+          0.0065
+        ],
+        "stands": [
+          [
+            0.007,
+            -0.0039
+          ],
+          [
+            0.0047,
+            0.0057
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 379
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891047,
+        "track": "line",
+        "speed": 0.5246,
+        "phase": 4.8417,
+        "direction": -1,
+        "center": [
+          0.4663,
+          0.0077
+        ],
+        "stands": [
+          [
+            0.0053,
+            0.0069
+          ],
+          [
+            -0.0007,
+            0.0034
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 227
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891048,
+        "track": "line",
+        "speed": 0.4501,
+        "phase": 1.8241,
+        "direction": 1,
+        "center": [
+          0.4646,
+          -0.0189
+        ],
+        "stands": [
+          [
+            0.0041,
+            0.0021
+          ],
+          [
+            0.0063,
+            -0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 314
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891049,
+        "track": "line",
+        "speed": 0.5649,
+        "phase": 1.4826,
+        "direction": 1,
+        "center": [
+          0.4677,
+          0.0045
+        ],
+        "stands": [
+          [
+            0.0073,
+            -0.0022
+          ],
+          [
+            0.008,
+            0.0021
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 337
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891050,
+        "track": "line",
+        "speed": 0.3766,
+        "phase": 1.5238,
+        "direction": -1,
+        "center": [
+          0.4578,
+          0.0177
+        ],
+        "stands": [
+          [
+            -0.0009,
+            0.0068
+          ],
+          [
+            0.002,
+            -0.0089
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 224
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891051,
+        "track": "line",
+        "speed": 0.4027,
+        "phase": 3.4838,
+        "direction": -1,
+        "center": [
+          0.4614,
+          -0.0212
+        ],
+        "stands": [
+          [
+            0.0081,
+            -0.0065
+          ],
+          [
+            -0.0002,
+            -0.0017
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 387
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891052,
+        "track": "line",
+        "speed": 0.3603,
+        "phase": 0.2371,
+        "direction": 1,
+        "center": [
+          0.4576,
+          0.0152
+        ],
+        "stands": [
+          [
+            0.004,
+            0.0061
+          ],
+          [
+            -0.0003,
+            0.0049
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 392
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891053,
+        "track": "line",
+        "speed": 0.3888,
+        "phase": 4.7611,
+        "direction": -1,
+        "center": [
+          0.4653,
+          -0.0213
+        ],
+        "stands": [
+          [
+            0.0068,
+            0.0088
+          ],
+          [
+            0.0049,
+            -0.002
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 275
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891054,
+        "track": "line",
+        "speed": 0.4583,
+        "phase": 6.2167,
+        "direction": 1,
+        "center": [
+          0.4663,
+          -0.0025
+        ],
+        "stands": [
+          [
+            0.0031,
+            -0.005
+          ],
+          [
+            0.0025,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 358
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891055,
+        "track": "line",
+        "speed": 0.4295,
+        "phase": 1.3825,
+        "direction": -1,
+        "center": [
+          0.457,
+          -0.0201
+        ],
+        "stands": [
+          [
+            0.0077,
+            0.0061
+          ],
+          [
+            0.0083,
+            0.0025
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 346
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891056,
+        "track": "line",
+        "speed": 0.3949,
+        "phase": 1.8097,
+        "direction": -1,
+        "center": [
+          0.4613,
+          0.0198
+        ],
+        "stands": [
+          [
+            0.001,
+            -0.0066
+          ],
+          [
+            0.0006,
+            -0.0043
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 340
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891057,
+        "track": "line",
+        "speed": 0.5703,
+        "phase": 5.8673,
+        "direction": 1,
+        "center": [
+          0.4587,
+          0.0174
+        ],
+        "stands": [
+          [
+            0.0082,
+            -0.0033
+          ],
+          [
+            0.005,
+            -0.0031
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 356
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891058,
+        "track": "line",
+        "speed": 0.423,
+        "phase": 2.992,
+        "direction": -1,
+        "center": [
+          0.4574,
+          -0.0102
+        ],
+        "stands": [
+          [
+            0.0069,
+            -0.0003
+          ],
+          [
+            0.0071,
+            -0.0022
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 222
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891059,
+        "track": "line",
+        "speed": 0.4242,
+        "phase": 3.4195,
+        "direction": 1,
+        "center": [
+          0.4661,
+          0.0032
+        ],
+        "stands": [
+          [
+            0.0034,
+            0.0006
+          ],
+          [
+            0.0033,
+            0.0056
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 385
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891060,
+        "track": "line",
+        "speed": 0.4822,
+        "phase": 3.9885,
+        "direction": 1,
+        "center": [
+          0.4635,
+          0.022
+        ],
+        "stands": [
+          [
+            -0.0006,
+            0.0077
+          ],
+          [
+            0.0087,
+            0.0032
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 246
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891061,
+        "track": "line",
+        "speed": 0.3385,
+        "phase": 4.7588,
+        "direction": -1,
+        "center": [
+          0.4638,
+          0.0193
+        ],
+        "stands": [
+          [
+            0.0007,
+            -0.0065
+          ],
+          [
+            0.0011,
+            -0.0031
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 339
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891062,
+        "track": "line",
+        "speed": 0.4005,
+        "phase": 5.5283,
+        "direction": 1,
+        "center": [
+          0.4618,
+          0.0172
+        ],
+        "stands": [
+          [
+            0.0049,
+            -0.0089
+          ],
+          [
+            0.0073,
+            0.0018
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 252
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891063,
+        "track": "line",
+        "speed": 0.4286,
+        "phase": 5.7039,
+        "direction": 1,
+        "center": [
+          0.4582,
+          -0.0205
+        ],
+        "stands": [
+          [
+            0.0037,
+            -0.0078
+          ],
+          [
+            0.007,
+            0.006
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 259
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891064,
+        "track": "line",
+        "speed": 0.5005,
+        "phase": 0.7371,
+        "direction": 1,
+        "center": [
+          0.466,
+          -0.0126
+        ],
+        "stands": [
+          [
+            0.0051,
+            0.0022
+          ],
+          [
+            0.0017,
+            0.0007
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 224
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891065,
+        "track": "line",
+        "speed": 0.6285,
+        "phase": 1.1592,
+        "direction": 1,
+        "center": [
+          0.4557,
+          0.0135
+        ],
+        "stands": [
+          [
+            0.0001,
+            0.0071
+          ],
+          [
+            0.0074,
+            -0.0033
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 336
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891066,
+        "track": "line",
+        "speed": 0.4334,
+        "phase": 6.2368,
+        "direction": -1,
+        "center": [
+          0.4666,
+          -0.0206
+        ],
+        "stands": [
+          [
+            0.0031,
+            0.0075
+          ],
+          [
+            0.0043,
+            0.0003
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 282
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891067,
+        "track": "line",
+        "speed": 0.4672,
+        "phase": 3.0759,
+        "direction": 1,
+        "center": [
+          0.4636,
+          0.0174
+        ],
+        "stands": [
+          [
+            0.0049,
+            0.0018
+          ],
+          [
+            -0.0002,
+            0.0064
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 351
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891068,
+        "track": "line",
+        "speed": 0.5182,
+        "phase": 1.2054,
+        "direction": 1,
+        "center": [
+          0.4529,
+          0.0198
+        ],
+        "stands": [
+          [
+            0.0026,
+            -0.0032
+          ],
+          [
+            0.0021,
+            -0.002
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 322
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891069,
+        "track": "line",
+        "speed": 0.4701,
+        "phase": 3.5606,
+        "direction": -1,
+        "center": [
+          0.4528,
+          -0.0206
+        ],
+        "stands": [
+          [
+            -0.0003,
+            -0.0084
+          ],
+          [
+            0.004,
+            0.0075
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 319
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891070,
+        "track": "line",
+        "speed": 0.5791,
+        "phase": 3.8048,
+        "direction": 1,
+        "center": [
+          0.4662,
+          0.0221
+        ],
+        "stands": [
+          [
+            0.0034,
+            -0.0018
+          ],
+          [
+            0,
+            0.0044
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 329
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891071,
+        "track": "line",
+        "speed": 0.4074,
+        "phase": 2.8593,
+        "direction": 1,
+        "center": [
+          0.4542,
+          0.0225
+        ],
+        "stands": [
+          [
+            0.0063,
+            -0.0038
+          ],
+          [
+            0.0087,
+            -0.0086
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 364
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891072,
+        "track": "line",
+        "speed": 0.3164,
+        "phase": 2.3367,
+        "direction": -1,
+        "center": [
+          0.4629,
+          -0.0223
+        ],
+        "stands": [
+          [
+            0.0063,
+            -0.0021
+          ],
+          [
+            0.0078,
+            0.006
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 289
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891073,
+        "track": "line",
+        "speed": 0.3593,
+        "phase": 2.8544,
+        "direction": 1,
+        "center": [
+          0.4539,
+          0.0015
+        ],
+        "stands": [
+          [
+            0.0072,
+            -0.0002
+          ],
+          [
+            0.0004,
+            0.0039
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 316
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891074,
+        "track": "line",
+        "speed": 0.2971,
+        "phase": 0.397,
+        "direction": -1,
+        "center": [
+          0.4642,
+          -0.0183
+        ],
+        "stands": [
+          [
+            0.0016,
+            -0.0009
+          ],
+          [
+            0.0076,
+            -0.0006
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 398
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891075,
+        "track": "line",
+        "speed": 0.559,
+        "phase": 0.642,
+        "direction": -1,
+        "center": [
+          0.4541,
+          -0.0044
+        ],
+        "stands": [
+          [
+            0.0078,
+            0.0035
+          ],
+          [
+            0.0016,
+            0.0061
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 306
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891076,
+        "track": "line",
+        "speed": 0.6148,
+        "phase": 5.4872,
+        "direction": -1,
+        "center": [
+          0.4602,
+          0.0167
+        ],
+        "stands": [
+          [
+            0.0064,
+            0.0039
+          ],
+          [
+            0.0088,
+            -0.0031
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 334
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891077,
+        "track": "line",
+        "speed": 0.3711,
+        "phase": 6.0066,
+        "direction": 1,
+        "center": [
+          0.4552,
+          -0.0032
+        ],
+        "stands": [
+          [
+            0.0057,
+            -0.0035
+          ],
+          [
+            0.0052,
+            0.0053
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 333
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891078,
+        "track": "line",
+        "speed": 0.5321,
+        "phase": 4.42,
+        "direction": -1,
+        "center": [
+          0.4631,
+          -0.0072
+        ],
+        "stands": [
+          [
+            0.0004,
+            -0.0048
+          ],
+          [
+            0.0063,
+            -0.0079
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 297
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891079,
+        "track": "line",
+        "speed": 0.4611,
+        "phase": 1.1581,
+        "direction": 1,
+        "center": [
+          0.4571,
+          -0.0149
+        ],
+        "stands": [
+          [
+            0.0065,
+            -0.0058
+          ],
+          [
+            0.0032,
+            0
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 259
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891080,
+        "track": "line",
+        "speed": 0.5932,
+        "phase": 0.5477,
+        "direction": -1,
+        "center": [
+          0.467,
+          -0.0147
+        ],
+        "stands": [
+          [
+            0.0027,
+            -0.003
+          ],
+          [
+            0.0025,
+            0.0069
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 394
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891081,
+        "track": "line",
+        "speed": 0.4044,
+        "phase": 0.6877,
+        "direction": 1,
+        "center": [
+          0.4643,
+          -0.0045
+        ],
+        "stands": [
+          [
+            -0.0004,
+            -0.0002
+          ],
+          [
+            0.0087,
+            -0.0082
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 393
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891082,
+        "track": "line",
+        "speed": 0.4863,
+        "phase": 4.1883,
+        "direction": -1,
+        "center": [
+          0.4623,
+          0.0097
+        ],
+        "stands": [
+          [
+            0.0002,
+            0.0084
+          ],
+          [
+            -0.0007,
+            -0.0044
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 267
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891083,
+        "track": "line",
+        "speed": 0.4204,
+        "phase": 4.3622,
+        "direction": -1,
+        "center": [
+          0.4539,
+          0.0083
+        ],
+        "stands": [
+          [
+            0.0056,
+            -0.0048
+          ],
+          [
+            0.0086,
+            0.0057
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 353
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891084,
+        "track": "line",
+        "speed": 0.3111,
+        "phase": 0.3963,
+        "direction": -1,
+        "center": [
+          0.4604,
+          -0.0215
+        ],
+        "stands": [
+          [
+            0.0081,
+            0.0047
+          ],
+          [
+            0.0051,
+            -0.004
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 320
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891085,
+        "track": "line",
+        "speed": 0.5098,
+        "phase": 5.5799,
+        "direction": 1,
+        "center": [
+          0.456,
+          0.0038
+        ],
+        "stands": [
+          [
+            0.0065,
+            0.001
+          ],
+          [
+            0.0042,
+            0.0003
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 330
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891086,
+        "track": "line",
+        "speed": 0.4923,
+        "phase": 5.0014,
+        "direction": 1,
+        "center": [
+          0.4655,
+          0.0138
+        ],
+        "stands": [
+          [
+            0.0023,
+            0.0072
+          ],
+          [
+            0.0016,
+            0.0028
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 253
+          }
+        ]
+      }
+    },
+    {
+      "group": "reverse",
+      "scene": {
+        "seed": 2008891087,
+        "track": "line",
+        "speed": 0.4076,
+        "phase": 1.5484,
+        "direction": -1,
+        "center": [
+          0.4659,
+          0.0061
+        ],
+        "stands": [
+          [
+            0.0042,
+            0.0032
+          ],
+          [
+            0.0089,
+            -0.0065
+          ]
+        ],
+        "events": [
+          {
+            "kind": "reverse",
+            "tick": 256
+          }
+        ]
+      }
+    }
+  ]
+}

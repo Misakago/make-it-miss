@@ -1,0 +1,43 @@
+# Browser regression test
+
+[The script](browser.mjs) launches an isolated headless Chrome profile with Playwright, an English US locale and `?lang=en`. It runs the actual WebGL renderer, physics worker and Material controls. The only mocked response is a Chat Completions message carrying the [archived controller](../../experiments/learning.json).
+
+## Run locally
+
+Use Node.js 22 and an installed Google Chrome with WebGL 2 support. From the repository root, start the app in one terminal.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run the test in another terminal. Keep the app sources unchanged during the run, since a Vite reload resets a trial.
+
+```sh
+node tools/qa/browser.mjs
+```
+
+The default target is `http://127.0.0.1:38905/`. To test a production build, run `npm run build` followed by `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Then use the applicable command below.
+
+```sh
+PAGE_URL=http://127.0.0.1:4173/ node tools/qa/browser.mjs
+```
+
+```powershell
+$env:PAGE_URL = 'http://127.0.0.1:4173/'
+node tools/qa/browser.mjs
+```
+
+`PAGE_URL` can also point at a deployed copy of this app. Use the final page URL without credentials. The runner replaces the query and fragment. A remote target loads its own assets over the network. The default run needs only the loopback server after installation.
+
+## What a pass covers
+
+- The starter misses by 108.6 mm. The saved program passes all six validation cases. The split replay runs at quarter speed and ends with a miss beside a catch.
+- The speed intervention at 2.82 s produces a 112.9 mm miss. A local repair adds an acceleration check, passes six replays and catches the ball.
+- Chrome follows a real challenge URL from the share dialog. The decoded fragment preserves the speed event and controller. The new document catches the ball and produces the same share link.
+- Changing among the five languages preserves a custom draft and updates the primary action.
+- Connection, typing, Enter in the task field and the transport button send no model request. An explicit **Generate & run** permits exactly one simulated POST. The controller runs, the share payload excludes the task and provider settings, and disconnecting restores a local run.
+
+The runner registers network interception before opening the page. Unexpected cross-origin requests and sockets fail the test. The only simulated endpoint is `https://example.invalid/v1/chat/completions`. Playwright handles it locally with a fixed fake credential. No real API key or provider account is needed. The test watches Web Storage mutations and compares cookies, local storage, session storage and IndexedDB across the model workflow, after the language preference has been set.
+
+A failing assertion exits with a nonzero code. The test covers this desktop Chrome flow. It does not test real provider availability, billing, cross-origin configuration, mobile layouts or the full [240-scene experiment](../../docs/experiment.md).

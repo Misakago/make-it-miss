@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Make It Miss – stage optics</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body,canvas{margin:0;width:100%;height:100%;display:block;touch-action:none;background:#eee}</style>
+<canvas></canvas>
+<script type="module">
+import { createScene } from '../../src/scene/index.ts'
+import { createSim } from '../../src/sim/index.ts'
+import { initialScenario, Drive, pathPoints } from '../../src/lab/track.ts'
+import { predictivePolicy, classicPolicy, compilePolicy } from '../../src/policy/index.ts'
+
+const query=new URLSearchParams(location.search)
+const canvas=document.querySelector('canvas')
+const [stage,sim]=await Promise.all([createScene(canvas),createSim()])
+const scene=initialScenario()
+if(query.has('wave')) scene.track='wave'
+if(query.has('block')) scene.events.push({tick:123,kind:'barrier',up:true})
+const drive=new Drive(scene)
+const policy=structuredClone(query.has('miss') ? classicPolicy:predictivePolicy)
+if(query.has('all')) policy.steps.push({ball:'red',cup:'white'})
+if(query.has('red')) policy.steps.reverse()
+const config={...policy,start:drive.start(),seed:scene.seed,anchor:scene.center}
+let frame=sim.reset(config,compilePolicy(policy))
+if(query.has('drop')) {
+  while(frame.t<15 && !frame.result && !frame.events.some(e=>e.type==='release')) frame=sim.step(drive.next())
+}
+for(let i=0;i<Number(query.get('ticks')) && !frame.result;i++) frame=sim.step(drive.next())
+sim.dispose()
+stage.setFrame(frame)
+stage.setPath(pathPoints(scene))
+stage.setCamera(query.get('view') || 'main',0)
+stage.render()
+Object.assign(window,{stage,frame})
+canvas.onpointermove=e=>{if(e.buttons){ stage.orbit(e.movementX,e.movementY); stage.render() }}
+canvas.onwheel=e=>{stage.zoom(Math.exp(-e.deltaY*.001)); stage.render()}
+onresize=()=>{stage.resize(); stage.render()}
+</script></html>

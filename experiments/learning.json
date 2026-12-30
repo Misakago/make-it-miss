@@ -1,0 +1,296 @@
+{
+  "time": "2026-12-30T12:20:15.918Z",
+  "scenario": {
+    "seed": 23897,
+    "track": "line",
+    "speed": 0.5,
+    "phase": 0.78,
+    "direction": 1,
+    "center": [
+      0.46,
+      0
+    ],
+    "stands": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "events": []
+  },
+  "request": {
+    "task": "Drop the orange ball into the moving blue cup.",
+    "previous": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "x": "cupX",
+        "y": "cupY",
+        "miss": "hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "anchorY"
+      ],
+      "release": "miss <= 0.01"
+    },
+    "failure": {
+      "reason": "Missed cup",
+      "failedStep": 0,
+      "distanceAtRim": 0.10861,
+      "events": [
+        [
+          "grasp",
+          0.74,
+          0.04969
+        ],
+        [
+          "lift",
+          1.23,
+          "orange"
+        ],
+        [
+          "release",
+          3.23,
+          "orange"
+        ],
+        [
+          "detach",
+          3.233,
+          0.003
+        ],
+        [
+          "rim",
+          3.46934,
+          0.10861
+        ],
+        [
+          "miss",
+          3.86,
+          0.10861
+        ]
+      ],
+      "nearestWhileHolding": {
+        "at": 3.23,
+        "cup": [
+          0.46,
+          -0.00844
+        ],
+        "v": [
+          0,
+          0.49965
+        ],
+        "a": [
+          0,
+          0.03859
+        ],
+        "ball": [
+          0.46014,
+          0,
+          0.40054
+        ],
+        "velocity": [
+          0,
+          0,
+          -0.00003
+        ],
+        "openingDelay": 0.003,
+        "rim": 0.12,
+        "clearance": 0.045,
+        "anchor": [
+          0.46,
+          0
+        ]
+      },
+      "release": {
+        "at": 3.23,
+        "cup": [
+          0.46,
+          -0.00844
+        ],
+        "v": [
+          0,
+          0.49965
+        ],
+        "a": [
+          0,
+          0.03859
+        ],
+        "ball": [
+          0.46014,
+          0,
+          0.40054
+        ],
+        "velocity": [
+          0,
+          0,
+          -0.00003
+        ],
+        "openingDelay": 0.003,
+        "rim": 0.12,
+        "clearance": 0.045,
+        "anchor": [
+          0.46,
+          0
+        ]
+      },
+      "rimCrossing": {
+        "at": 3.47,
+        "cup": [
+          0.46,
+          0.10892
+        ],
+        "v": [
+          0,
+          0.46621
+        ],
+        "a": [
+          0,
+          -0.2995
+        ],
+        "ball": [
+          0.45991,
+          0,
+          0.11845
+        ],
+        "velocity": [
+          -0.00095,
+          0,
+          -2.34766
+        ],
+        "openingDelay": 0.003,
+        "rim": 0.12,
+        "clearance": 0.045,
+        "anchor": [
+          0.46,
+          0
+        ]
+      }
+    }
+  },
+  "repair": {
+    "source": "model",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "attempts": 1,
+    "elapsedMs": 5608,
+    "policy": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(0.0, ballZ - rim)",
+        "t": "delay + sqrt(2.0 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "anchorY"
+      ],
+      "release": "miss <= 0.01"
+    }
+  },
+  "wallMs": 6544,
+  "validationMs": 1857,
+  "tests": {
+    "pairs": [
+      {
+        "name": "Same input",
+        "before": {
+          "success": false,
+          "reason": "Missed cup",
+          "error": 0.10861203314531252
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.013763582034383163
+        }
+      },
+      {
+        "name": "Stationary",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.00020947727226042833
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.00020947727226042833
+        }
+      },
+      {
+        "name": "New starting point",
+        "before": {
+          "success": false,
+          "reason": "Missed cup",
+          "error": 0.12441020583589821
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.011317007237165317
+        }
+      },
+      {
+        "name": "Opposite direction",
+        "before": {
+          "success": false,
+          "reason": "Missed cup",
+          "error": 0.12321532328591984
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.01184870674085601
+        }
+      },
+      {
+        "name": "Curved path",
+        "before": {
+          "success": false,
+          "reason": "Missed cup",
+          "error": 0.10382504783809456
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.010967419878427082
+        }
+      },
+      {
+        "name": "Raised barrier",
+        "before": {
+          "success": false,
+          "reason": "Missed cup",
+          "error": 0.10486095683866276
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.008936758140388934
+        }
+      }
+    ],
+    "accepted": true
+  }
+}

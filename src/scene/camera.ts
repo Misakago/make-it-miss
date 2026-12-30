@@ -1,0 +1,131 @@
+import * as T from 'three'
+import type { Vec2, Vec3 } from '../contract'
+
+export type View = 'main' | 'close' | 'top' | 'side' | 'rim'
+type Angle = { az:number; el:number; target:Vec3; extent:number }
+
+const views:Record<View,Angle> = {
+  main:{ az:-34, el:27, target:[.294,-.028,.255], extent:1.096 },
+  top:{ az:90, el:62, target:[.262,0,.08], extent:1.16 },
+  side:{ az:43, el:13, target:[.315,0,.29], extent:1.10 },
+  close:{ az:49, el:17, target:[.472,0,.207], extent:.654 },
+  rim:{ az:65, el:65, target:[.46,0,.09], extent:.52 },
+}
+const rad = Math.PI / 180
+const mix = T.MathUtils.lerp
+const clamp = T.MathUtils.clamp
+
+export class Lens {
+  camera = new T.PerspectiveCamera(29,1,.02,26)
+  private dual = false
+  private view:View|null = 'main'
+  private state = views.main
+  private initial = this.state
+  private final = this.state
+  private start = 0
+  private duration = 0
+  private fixed = false
+  private plane = new T.Plane(new T.Vector3(0,0,1))
+  private ray = new T.Raycaster()
+  private canvas:HTMLCanvasElement
+
+  constructor(canvas:HTMLCanvasElement) {
+    this.canvas=canvas
+    this.camera.up.set(0,0,1)
+    this.update()
+  }
+  get moving() {return this.duration > 0}
+  private update() {
+    const {target,az,el,extent}=this.state
+    const {camera}=this
+    const distance = extent*.5 / Math.tan(camera.fov * rad * .5) * Math.max(1,1.01/camera.aspect)
+    this.place(new T.Vector3(
+      Math.sin(az*rad)*Math.cos(el*rad),
+      -Math.cos(az*rad)*Math.cos(el*rad),
+      Math.sin(el*rad)
+    ).multiplyScalar(distance).add(new T.Vector3(...target)),target)
+  }
+  private place(eye:T.Vector3,target:Vec3) {
+    this.camera.position.copy(eye)
+    this.camera.lookAt(...target)
+    this.camera.updateProjectionMatrix()
+    this.camera.updateMatrixWorld()
+  }
+  resize(width:number,height:number) {
+    this.camera.aspect = width/height
+    if (this.fixed) this.camera.updateProjectionMatrix()
+    else this.update()
+  }
+  shot(eye:Vec3,target:Vec3,fov=30) {
+    this.view=null
+    this.duration=0
+    this.fixed=true
+    this.camera.fov=fov
+    this.place(new T.Vector3(...eye),target)
+  }
+  /** A second cup sits behind the shoulder in the normal three-quarter view. */
+  setDual(enabled:boolean) {
+    if (this.dual===enabled) return
+    this.dual=enabled
+    if(this.view==='main') this.set('main',0)
+  }
+  set(view:View,duration=560,cup?:Vec3) {
+    this.view=view
+    this.fixed=false
+    this.camera.fov=29
+    this.initial=this.state
+    this.final=view==='main' && this.dual ? {...views.main,az:-18,el:30}:views[view]
+    if(view==='rim' && cup) this.final={...views.rim,target:[cup[0],cup[1]*.83,.09]}
+    this.duration=duration
+    this.start=performance.now()
+    this.tick()
+    if (duration<=0) {
+      this.state=this.final
+      this.update()
+    }
+  }
+  orbit(dx:number,dy:number) {
+    this.view=null
+    this.fixed=false
+    this.duration=0
+    const scale=140/Math.max(300,this.canvas.clientWidth)
+    this.state={
+      ...this.state,
+      el:clamp(this.state.el+dy*scale,11,86),
+      az:this.state.az-dx*scale,
+    }
+    this.update()
+  }
+  zoom(factor:number) {
+    this.view=null
+    this.duration=0
+    this.fixed=false
+    this.state={...this.state,extent:clamp(this.state.extent/factor,.46,1.95)}
+    this.update()
+  }
+  tick() {
+    if (!this.moving) return
+    const t=clamp((performance.now()-this.start)/this.duration,0,1)
+    const u=t*t*(3-2*t)
+    const a=this.initial,b=this.final
+    const azimuth = ((b.az-a.az)%360 + 540)%360 - 180
+    this.state={
+      target: a.target.map((v,i)=>mix(v,b.target[i],u)) as Vec3,
+      az:a.az+azimuth*u,el:mix(a.el,b.el,u),extent:mix(a.extent,b.extent,u)
+    }
+    if (t>=1) this.duration=0
+    this.update()
+  }
+  project(world:Vec3):Vec2 {
+    const {width,height,left,top}=this.canvas.getBoundingClientRect()
+    const p=new T.Vector3(...world).project(this.camera)
+    return [left+(1+p.x)*width/2,top+(1-p.y)*height/2]
+  }
+  screenToTable(x:number,y:number):Vec2|null {
+    const {width,height,left,top}=this.canvas.getBoundingClientRect()
+    const coords = new T.Vector2(2*(x-left)/width-1,1-2*(y-top)/height)
+    this.ray.setFromCamera(coords,this.camera)
+    const p=this.ray.ray.intersectPlane(this.plane,new T.Vector3())
+    return p ? [p.x,p.y] : null
+  }
+}

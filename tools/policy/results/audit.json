@@ -1,0 +1,545 @@
+{
+  "total": 20,
+  "intents": 20,
+  "successfulEpisodes": 20,
+  "servedFresh": 20,
+  "firstTry": 19,
+  "workerMedianMs": 4697.5,
+  "workerP95Ms": 8369,
+  "rows": [
+    {
+      "id": 1,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5312,
+      "elapsedMs": 4417,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013763582034383163
+      }
+    },
+    {
+      "id": 2,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5427,
+      "elapsedMs": 4459,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 1,
+      "timingTotal": 1,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.00011054369673791785
+      }
+    },
+    {
+      "id": 3,
+      "status": 200,
+      "source": "model",
+      "wallMs": 31509,
+      "elapsedMs": 30658,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 1,
+      "timingTotal": 1,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0006020595281549814
+      }
+    },
+    {
+      "id": 4,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5200,
+      "elapsedMs": 4344,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013739202885836342
+      }
+    },
+    {
+      "id": 5,
+      "status": 200,
+      "source": "model",
+      "wallMs": 6285,
+      "elapsedMs": 5415,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013962427547836193
+      }
+    },
+    {
+      "id": 6,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5796,
+      "elapsedMs": 4973,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0002193828760482393
+      }
+    },
+    {
+      "id": 7,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5358,
+      "elapsedMs": 4376,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0008211407171436644
+      }
+    },
+    {
+      "id": 8,
+      "status": 200,
+      "source": "model",
+      "wallMs": 7258,
+      "elapsedMs": 6443,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.01394367509064249
+      }
+    },
+    {
+      "id": 9,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5825,
+      "elapsedMs": 4872,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 4,
+      "timingTotal": 4,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.01240649264077361
+      }
+    },
+    {
+      "id": 10,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5512,
+      "elapsedMs": 4546,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0008205057595880738
+      }
+    },
+    {
+      "id": 11,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5987,
+      "elapsedMs": 4976,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.009942845776896775
+      }
+    },
+    {
+      "id": 12,
+      "status": 200,
+      "source": "model",
+      "wallMs": 7271,
+      "elapsedMs": 6386,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 1,
+      "timingTotal": 1,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.00008877770671005417
+      }
+    },
+    {
+      "id": 13,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5019,
+      "elapsedMs": 3977,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013739202885836342
+      }
+    },
+    {
+      "id": 14,
+      "status": 200,
+      "source": "model",
+      "wallMs": 6193,
+      "elapsedMs": 5298,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 1,
+      "timingTotal": 1,
+      "events": [
+        "grasp",
+        "lift",
+        "blocked",
+        "clear",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0006109855742437391
+      }
+    },
+    {
+      "id": 15,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5310,
+      "elapsedMs": 4292,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "blocked",
+        "clear",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013777468543468582
+      }
+    },
+    {
+      "id": 16,
+      "status": 200,
+      "source": "model",
+      "wallMs": 9374,
+      "elapsedMs": 8369,
+      "attempts": 2,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013739202885836342
+      }
+    },
+    {
+      "id": 17,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5346,
+      "elapsedMs": 4387,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 1,
+      "timingTotal": 1,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.00011054369673791785
+      }
+    },
+    {
+      "id": 18,
+      "status": 200,
+      "source": "model",
+      "wallMs": 4963,
+      "elapsedMs": 4052,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 2,
+      "timingTotal": 2,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013763582034383163
+      }
+    },
+    {
+      "id": 19,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5634,
+      "elapsedMs": 4649,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "blocked",
+        "clear",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.013276490306149804
+      }
+    },
+    {
+      "id": 20,
+      "status": 200,
+      "source": "model",
+      "wallMs": 5644,
+      "elapsedMs": 4746,
+      "attempts": 1,
+      "wrong": [],
+      "timingPasses": 3,
+      "timingTotal": 3,
+      "events": [
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught",
+        "grasp",
+        "lift",
+        "release",
+        "detach",
+        "rim",
+        "caught"
+      ],
+      "result": {
+        "success": true,
+        "reason": "Ball retained for 0.5 s",
+        "error": 0.0008211407171436644
+      }
+    }
+  ]
+}

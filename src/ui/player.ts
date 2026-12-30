@@ -1,0 +1,385 @@
+import type { Frame,Policy } from '../contract'
+import type { Experiment, Evaluation, TestPair } from '../lab/experiment'
+import type { Intervention } from '../lab/track'
+import { addEvent, clamp, pathPoints } from '../lab/track'
+import type { FromLab, ToLab } from '../lab/protocol'
+import { createScene, type Stage } from '../scene'
+import { el, show, text, views, icon, type ViewName } from './ui'
+import { t } from '../i18n'
+import {sensors} from './timing'
+
+interface Listeners {
+  boot():void
+  state():void
+  feedback(message:string):void
+  inputs():void
+  done():void
+  fault(error:string):void
+}
+interface Recording {evaluation:Evaluation; frames:Frame[]}
+interface Pending {
+  resolve:(recording:Recording)=>void
+  report:(pair:TestPair)=>void
+  reject:(error:Error)=>void
+}
+
+/** Wall time only advances the cursor. Every episode uses 10 ms ticks in a worker. */
+export class Player {
+  private worker=new Worker(new URL('../lab/physics.worker.ts',import.meta.url), {type:'module'})
+  private id=0
+  private live=true
+  private init=true
+  private outstanding=0
+  private lastAt=0
+  private due=0
+  private pending:Intervention[]=[]
+  private evaluation?:Pending
+  private stage?:Stage
+  private left?:Stage
+  private before?:Frame[]
+  private redraw=true
+  private size=new ResizeObserver(()=>this.resize())
+  private primaryView=el('primary-view')
+  private stepSlider=el<HTMLElementTagNameMap['md-slider']>('scrub')
+  private comparisonId=0
+  private manual=false
+  private autoRate=false
+  private readonly events:Listeners
+  frames:Frame[]=[]
+  index=0
+  playing=false
+  ready=false
+  speed=1
+  view:ViewName='main'
+  spec!:Experiment
+  error=false
+  get result(){return this.frames.at(-1)?.result}
+  get current(){return this.frames[this.index]}
+  get comparing(){return !!this.before}
+  get finished(){return !!this.result && this.index===this.frames.length-1}
+  get hasStarted(){return this.frames.length>1 || this.playing}
+
+  constructor(events:Listeners) {
+    this.events=events
+    this.worker.onmessage=(e:MessageEvent<FromLab>)=>this.receive(e.data)
+    this.worker.onerror=()=>this.fail('Unable to start the physics worker.')
+    this.stepSlider.oninput=()=>this.seek(this.stepSlider.value??0)
+    this.size.observe(el('views'))
+    this.wireOrbit(el('views'))
+    document.addEventListener('visibilitychange',()=>{
+      this.lastAt=performance.now()
+      if (document.hidden && this.playing) this.pause()
+    })
+    createScene(el<HTMLCanvasElement>('stage')).then(s=>{
+      this.stage=s
+      if (this.spec) s.setPath(pathPoints(this.spec.scenario))
+      this.tryBoot()
+      this.redraw=true
+    }).catch(()=>this.fail('WebGL 2 could not start. Enable hardware acceleration and reload.'))
+    requestAnimationFrame(this.tick)
+  }
+
+  private fail(message:string){
+    this.error=true;this.playing=false
+    this.evaluation?.reject(new Error(message));this.evaluation=undefined
+    this.events.fault(message)
+  }
+  private tryBoot(){
+    if (!this.stage || !this.frames.length) return
+    if (this.init) {
+      this.init=false
+      this.ready=true
+      this.events.boot()
+    }
+  }
+  private send(data:ToLab){this.worker.postMessage(data)}
+  private receive(message:FromLab){
+    if (message.id!==this.id) return
+    switch (message.kind) {
+      case 'error': this.fail(message.error); break
+      case 'pair': this.evaluation?.report(message.pair);break
+      case 'evaluated':this.evaluation?.resolve(message); this.evaluation=undefined;break
+      case 'frames':{
+        const initial=!this.frames.length
+        const prior=this.index
+        this.outstanding=0
+        if (!message.frames.length) return
+        this.frames.push(...message.frames)
+        if (initial || this.playing) this.index=this.frames.length-1
+        if(!initial && this.playing)this.changes(prior)
+        this.redraw=true
+        this.tryBoot()
+        if (!this.result) return
+        this.playing=false
+        this.live=false
+        this.index=this.frames.length-1
+        this.transport()
+        this.reveal()
+        this.events.done()
+        break
+      }
+    }
+  }
+
+  private tick=(now:number)=>{
+    requestAnimationFrame(this.tick)
+    const delta=Math.min(120,Math.max(0,now-this.lastAt))
+    this.lastAt=now
+    if (!this.stage||!this.frames.length) return
+    if (this.playing) {
+      this.due=Math.min(16,this.due+delta*.1*this.speed)
+      const ticks=Math.floor(this.due)
+      if (ticks && !this.outstanding) {
+        this.due-=ticks
+        if (this.index<this.frames.length-1 || !this.live) {
+          const prior=this.index
+          this.index=Math.min(this.frames.length-1,this.index+ticks)
+          this.changes(prior)
+          if (!this.live && this.finished) {
+            this.reveal()
+            this.pause()
+          }
+          this.redraw=true
+        } else {
+          this.outstanding=ticks
+          this.send({kind:'advance',id:this.id,ticks,changes:this.pending})
+          this.pending=[]
+        }
+      }
+    }
+    if (this.redraw || this.stage.moving || this.left?.moving) this.render()
+  }
+  private changes(prior:number){
+    const input=this.spec.scenario.events.find(e=>e.tick>prior&&e.tick<=this.index)
+    if(input){
+      this.events.inputs()
+      if(input.kind==='speed'&&!this.comparing)this.events.feedback('Speed changed')
+    }
+    if(this.comparing)return
+    const cues:Record<string,string>={
+      nudge:'Ball nudged',slip:'Lost the grip',retry:'Retrying the grasp',
+      clear:'Route clear',pull:'Downward pull',blocked:'Path blocked',
+    }
+    const frames=this.frames.slice(prior+1,this.index+1)
+    const events=frames.flatMap(f=>f.events)
+    const cue=events.findLast(e=>cues[e.type])
+    if(cue)this.events.feedback(cues[cue.type])
+    else if(events.some(e=>e.type==='grasp')&&this.frames.slice(0,prior+1).some(f=>f.events.some(e=>e.type==='retry'))){
+      this.events.feedback('Grasp recovered')
+    }
+  }
+  private render(){
+    if (!this.stage || !this.current) return
+    const frame=this.current
+    if (this.redraw) {
+      if(!el('program').hidden)sensors(frame)
+      this.stage.setFrame(frame)
+      if (this.left && this.before){
+        const prior=this.before[Math.min(this.index,this.before.length-1)]
+        this.left.setFrame(prior)
+        for(const [which,f] of [['before',prior],['after',frame]] as const){
+          const label=el(which+'-label')
+          const released=f.phase==='flight'||f.phase==='release'||f.phase==='settle'
+          const done=this.finished || !!f.result
+          const passed=which==='after'
+          const result=(passed?this.frames:this.before).at(-1)?.result
+          let message=t(passed?'After':'Before')
+          if(done && result){
+            message+=' · '+t(result.success?'Caught':'Missed')
+          } else if(released) message+=' · '+t('Released')
+          text(label.id,message)
+          label.classList.toggle('pass',done&&passed)
+          label.classList.toggle('fail',done&&!passed)
+        }
+      }
+      text('elapsed',frame.t.toFixed(2)+' s')
+      const max=this.result?this.frames.length-1:Math.max(this.frames.length-1,this.spec.policy.steps.length*420)
+      this.stepSlider.max=max
+      this.stepSlider.value=this.index
+      this.stepSlider.valueLabel=frame.t.toFixed(2)+' s'
+      this.stepSlider.disabled=!this.result
+      const labels:Record<string,string>={approach:'Approaching',grasp:'Gripping',lift:'Lifting',carry:'Moving',avoid:'Avoiding wall',hover:'Aiming',release:'Releasing',flight:'In flight',settle:'Checking catch',success:'Caught',failure:frame.result?.reason||'Missed'}
+      text('status',t(this.finished?labels[frame.phase]:this.playing?labels[frame.phase]||'Running':this.index===0?'Ready':'Paused'))
+      el('arena').style.setProperty('--state',this.finished&&!this.result?.success?'#f2661f':this.playing?'#1547ef':'#0b9d63')
+    }
+    this.stage.render()
+    this.left?.render()
+    this.redraw=false
+  }
+  private resize(){
+    this.stage?.resize();this.left?.resize();this.redraw=true
+  }
+
+  private wireOrbit(container:HTMLElement) {
+    container.onkeydown=e=>{
+      const move:Record<string,[number,number]>={ArrowLeft:[-38,0],ArrowRight:[38,0],ArrowUp:[0,24],ArrowDown:[0,-24]}
+      if(move[e.key]) {
+        e.preventDefault()
+        this.each(s=>s.orbit(...move[e.key]))
+        this.manual=true
+        text('camera-label',t('Custom'))
+      }else if(e.key==='+'||e.key==='=')this.zoom(1.14)
+      else if(e.key==='-')this.zoom(1/1.14)
+      else if(e.key==='Home'){e.preventDefault();this.camera('main')}
+    }
+    const pts=new Map<number,[number,number]>()
+    const dist=()=>{
+      const [a,b]=[...pts.values()]
+      return a && b ? Math.hypot(a[0]-b[0],a[1]-b[1]):0
+    }
+    container.onpointerdown=e=>{
+      if (e.button!==0) return
+      container.setPointerCapture(e.pointerId)
+      pts.set(e.pointerId,[e.clientX,e.clientY])
+    }
+    container.onpointermove=e=>{
+      const old=pts.get(e.pointerId)
+      if (!old) return
+      const before=dist()
+      pts.set(e.pointerId,[e.clientX,e.clientY])
+      if (pts.size===1) {
+        this.each(s=>s.orbit(e.clientX-old[0],e.clientY-old[1]))
+        this.manual=true
+        text('camera-label',t('Custom'))
+      } else if(before) this.zoom(clamp(dist()/before,.8,1.25))
+    }
+    container.onpointerup=container.onpointercancel=container.onlostpointercapture=(e)=>{pts.delete(e.pointerId)}
+    container.addEventListener('wheel',e=>{
+      if(e.ctrlKey||matchMedia('(pointer:coarse)').matches) return
+      e.preventDefault()
+      this.zoom(Math.exp(-clamp(e.deltaY,-120,120)*.0017))
+    },{passive:false})
+  }
+  private each(fn:(stage:Stage)=>void) {
+    if(this.stage) fn(this.stage)
+    if(this.left) fn(this.left)
+    this.redraw=true
+  }
+  zoom(scale:number){this.manual=true;this.each(s=>s.zoom(scale))}
+  camera(view:ViewName,ms=430){
+    this.manual=view!=='main'
+    this.view=view
+    text('camera-label',t(views[view]))
+    const cup=this.spec?.policy.steps[this.current?.step??0]?.cup??'blue'
+    const focus=this.current?.bodies[cup]?.p
+    this.each(s=>s.setCamera(view,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms,focus))
+  }
+  private reveal(){
+    this.clearRate()
+    if (this.result?.success && !this.manual && this.comparing) this.camera('rim',740)
+  }
+  private clearRate(){
+    if(!this.autoRate) return
+    this.autoRate=false
+    this.speed=1
+    text('rate','1×')
+  }
+  /** Show the verified drop at quarter speed. The full synchronized run remains on the timeline. */
+  drop(){
+    if(!this.result)return
+    const release=this.frames.findLastIndex(frame=>frame.events.some(e=>e.type==='release'))
+    const previous=this.before?.findLastIndex(frame=>frame.events.some(e=>e.type==='release'))??-1
+    const first=previous>0?Math.min(previous,release):release
+    this.index=Math.max(0,(first>0?first:this.frames.length-1)-42)
+    this.camera('close',0)
+    this.manual=false
+    this.autoRate=true
+    this.speed=.25
+    text('rate','0.25×')
+    this.play()
+  }
+  async compare(frames:Frame[]){
+    this.single()
+    const id=++this.comparisonId
+    const before=document.createElement('div')
+    before.className='view';before.id='reference-view'
+    before.innerHTML='<canvas aria-label="Previous trial"></canvas><span id="before-label" class="compare-label">Before</span>'
+    this.primaryView.before(before)
+    show('after-label')
+    el('arena').classList.add('split')
+    const left=await createScene(before.querySelector('canvas')!)
+    if (id!==this.comparisonId) { left.dispose();return }
+    this.before=frames;this.left=left
+    this.resize()
+    left.setPath(pathPoints(this.spec.scenario))
+    this.camera('close',0)
+  }
+  single(){
+    this.comparisonId++
+    const active=!!this.left
+    this.left?.dispose()
+    this.clearRate()
+    this.before=this.left=undefined
+    el('reference-view')?.remove();show('after-label',false)
+    el('arena').classList.remove('split')
+    if(active){this.resize();this.camera('main',0)}
+  }
+  load(spec: Experiment,autoplay=false,keepCompare=false){
+    if (!keepCompare) this.single()
+    this.live=true;this.spec=spec
+    this.id++;this.frames=[];this.index=0
+    this.pending=[];this.outstanding=this.due=0
+    this.playing=autoplay
+    this.stage?.setPath(pathPoints(spec.scenario))
+    this.send({id:this.id,kind:'load',spec})
+    this.transport()
+  }
+
+  playArchive(spec:Experiment,frames:Frame[],autoplay=true,keepComparison=false) {
+    if(!keepComparison)this.single()
+    this.live=false;this.spec=spec;this.id++
+    this.pending=[];this.outstanding=this.due=0
+    this.frames=frames;this.index=0
+    this.stage?.setPath(pathPoints(spec.scenario))
+    this.playing=autoplay
+    this.transport()
+  }
+  validate(spec:Experiment,candidate:Policy,report:(pair:TestPair)=>void) {
+    this.pause()
+    this.live=false
+    this.id++
+    return new Promise<Recording>((resolve,reject)=>{
+      this.evaluation={resolve,report,reject}
+      this.send({kind:'validate',id:this.id,spec,candidate})
+    })
+  }
+  change(input:Intervention) {
+    if (!this.live || this.spec.scenario.events.length>=158) return false
+    input.tick=this.frames.length+this.outstanding
+    if(input.tick<1) input.tick=1
+    addEvent(this.spec.scenario,input)
+    this.pending.push(input)
+    return true
+  }
+  private transport(){
+    this.redraw=true
+    el('transport').innerHTML=icon(this.playing?'Pause':this.finished?'RefreshCw':'Play')
+  }
+  relabel(){
+    this.redraw=true
+    text('camera-label',t(views[this.view]))
+    if(this.left)el('reference-view').querySelector('canvas')!.setAttribute('aria-label',t('Before'))
+  }
+  pause(){this.playing=false;this.transport();this.events.state()}
+  play(){
+    if (!this.ready||this.evaluation) return
+    if(this.finished) {
+      this.index=0
+      if(this.comparing){this.camera('close',0);this.manual=false}
+    }
+    this.playing=true
+    this.transport();this.events.state()
+  }
+  seek(index:number){
+    this.playing=false
+    if(this.comparing&&this.view==='rim'&&index<this.frames.length-1){this.camera('close',0);this.manual=false}
+    this.index=clamp(index,0,Math.max(0,this.frames.length-1))
+    this.transport();this.events.state()
+  }
+  rate(){
+    this.autoRate=false
+    this.speed=this.speed===1?.5:this.speed===.5?.25:this.speed===.25?2:1
+    text('rate',this.speed+'×')
+    el('rate').setAttribute('aria-label',t('Playback speed')+' '+this.speed+'×')
+  }
+}

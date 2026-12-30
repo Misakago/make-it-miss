@@ -1,0 +1,388 @@
+{
+  "scenario": {
+    "seed": 421202,
+    "track": "bend",
+    "speed": 0.6,
+    "phase": 0.78,
+    "direction": 1,
+    "center": [
+      0.46,
+      0
+    ],
+    "stands": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "events": []
+  },
+  "request": {
+    "task": "Drop the orange ball into the moving cup.",
+    "previous": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        }
+      ],
+      "height": 0.4,
+      "retries": 1,
+      "onBlocked": "reroute",
+      "let": {
+        "h": "max(ballZ - rim, 0)",
+        "t": "delay + sqrt(2 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "anchorY"
+      ],
+      "release": "ready && !blocked && miss <= 0.01"
+    },
+    "failure": {
+      "reason": "No release window",
+      "failedStep": 0,
+      "events": [
+        [
+          "grasp",
+          0.74,
+          0.04969
+        ],
+        [
+          "lift",
+          1.23,
+          "orange"
+        ],
+        [
+          "miss",
+          9.39,
+          "No release window"
+        ]
+      ],
+      "nearestWhileHolding": {
+        "at": 4.25,
+        "cup": [
+          0.46,
+          0.00021
+        ],
+        "v": [
+          -0.00469,
+          -0.59995
+        ],
+        "a": [
+          0.87469,
+          -0.02568
+        ],
+        "ball": [
+          0.46013,
+          0,
+          0.40051
+        ],
+        "velocity": [
+          0,
+          0,
+          -0.00003
+        ],
+        "openingDelay": 0.003,
+        "rim": 0.12,
+        "clearance": 0.045,
+        "anchor": [
+          0.46,
+          0
+        ]
+      }
+    }
+  },
+  "before": {
+    "success": false,
+    "reason": "No release window"
+  },
+  "reply": {
+    "model": "@cf/qwen/qwen3.8-27b",
+    "source": "development",
+    "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 210,
+      "total_tokens": 1311,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 106.13182067871094
+    },
+    "requestTimeMs": 21689,
+    "policy": {
+      "steps": [
+        {
+          "ball": "orange",
+          "cup": "blue"
+        }
+      ],
+      "height": 0.4,
+      "onBlocked": "reroute",
+      "retries": 1,
+      "let": {
+        "h": "max(ballZ - rim, 0)",
+        "t": "delay + sqrt(2 * h / g)",
+        "x": "cupX + vx * t + 0.5 * ax * t * t",
+        "y": "cupY + vy * t + 0.5 * ay * t * t",
+        "miss": "hypot(ballX - x, ballY - y)"
+      },
+      "aim": [
+        "anchorX",
+        "anchorY"
+      ],
+      "release": "ready && !blocked && miss <= 0.05"
+    }
+  },
+  "policy": {
+    "steps": [
+      {
+        "ball": "orange",
+        "cup": "blue"
+      }
+    ],
+    "height": 0.4,
+    "retries": 1,
+    "onBlocked": "reroute",
+    "let": {
+      "h": "max(ballZ - rim, 0)",
+      "t": "delay + sqrt(2 * h / g)",
+      "x": "cupX + vx * t + 0.5 * ax * t * t",
+      "y": "cupY + vy * t + 0.5 * ay * t * t",
+      "miss": "hypot(ballX - x, ballY - y)"
+    },
+    "aim": [
+      "anchorX",
+      "anchorY"
+    ],
+    "release": "ready && !blocked && miss <= 0.05"
+  },
+  "diff": "  move orange -> blue\n  height 0.4 m\n  on block reroute\n  retries 1\n  h = max(ballZ - rim, 0)\n  t = delay + sqrt(2 * h / g)\n  x = cupX + vx * t + 0.5 * ax * t * t\n  y = cupY + vy * t + 0.5 * ay * t * t\n  miss = hypot(ballX - x, ballY - y)\n  aim (anchorX, anchorY)\n- release if ready && !blocked && (ready && !blocked && miss <= 0.01)\n+ release if ready && !blocked && (ready && !blocked && miss <= 0.05)",
+  "evaluated": {
+    "pairs": [
+      {
+        "name": "Same input",
+        "before": {
+          "success": false,
+          "reason": "No release window"
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.008105001394004732
+        }
+      },
+      {
+        "name": "Stationary",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.00020668128942304346
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.00020668128942304346
+        }
+      },
+      {
+        "name": "New starting point",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.009371823426679828
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.0362007628289226
+        }
+      },
+      {
+        "name": "Opposite direction",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.011409326843787853
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.03133875428617063
+        }
+      },
+      {
+        "name": "Curved path",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.008691920770291926
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.03785736483093523
+        }
+      },
+      {
+        "name": "Raised barrier",
+        "before": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.013632216927151174
+        },
+        "after": {
+          "success": true,
+          "reason": "Ball retained for 0.5 s",
+          "error": 0.033119183037713856
+        }
+      }
+    ],
+    "accepted": true
+  },
+  "after": {
+    "success": true,
+    "reason": "Ball retained for 0.5 s",
+    "error": 0.008105001394004732
+  },
+  "traceAfter": {
+    "reason": "Ball retained for 0.5 s",
+    "failedStep": 0,
+    "distanceAtRim": 0.00811,
+    "events": [
+      [
+        "grasp",
+        0.74,
+        0.04969
+      ],
+      [
+        "lift",
+        1.23,
+        "orange"
+      ],
+      [
+        "release",
+        2.48,
+        "orange"
+      ],
+      [
+        "detach",
+        2.483,
+        0.003
+      ],
+      [
+        "rim",
+        2.71907,
+        0.00811
+      ],
+      [
+        "caught",
+        3.27,
+        0.00811
+      ]
+    ],
+    "nearestWhileHolding": {
+      "at": 2.48,
+      "cup": [
+        0.47768,
+        -0.13073
+      ],
+      "v": [
+        -0.12113,
+        0.53513
+      ],
+      "a": [
+        -0.04395,
+        0.56292
+      ],
+      "ball": [
+        0.46019,
+        0.00006,
+        0.40099
+      ],
+      "velocity": [
+        -0.00058,
+        -0.0007,
+        -0.00473
+      ],
+      "openingDelay": 0.003,
+      "rim": 0.12,
+      "clearance": 0.045,
+      "anchor": [
+        0.46,
+        0
+      ]
+    },
+    "release": {
+      "at": 2.48,
+      "cup": [
+        0.47768,
+        -0.13073
+      ],
+      "v": [
+        -0.12113,
+        0.53513
+      ],
+      "a": [
+        -0.04395,
+        0.56292
+      ],
+      "ball": [
+        0.46019,
+        0.00006,
+        0.40099
+      ],
+      "velocity": [
+        -0.00058,
+        -0.0007,
+        -0.00473
+      ],
+      "openingDelay": 0.003,
+      "rim": 0.12,
+      "clearance": 0.045,
+      "anchor": [
+        0.46,
+        0
+      ]
+    },
+    "rimCrossing": {
+      "at": 2.72,
+      "cup": [
+        0.46009,
+        0.00856
+      ],
+      "v": [
+        0.00813,
+        0.59988
+      ],
+      "a": [
+        0.87692,
+        -0.01059
+      ],
+      "ball": [
+        0.45982,
+        -0.0001,
+        0.11781
+      ],
+      "velocity": [
+        -0.00153,
+        -0.00069,
+        -2.35222
+      ],
+      "openingDelay": 0.003,
+      "rim": 0.12,
+      "clearance": 0.045,
+      "anchor": [
+        0.46,
+        0
+      ]
+    }
+  }
+}

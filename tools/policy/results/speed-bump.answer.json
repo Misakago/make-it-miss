@@ -1,0 +1,37 @@
+{
+  "model": "@cf/qwen/qwen3.8-27b",
+  "source": "development",
+  "usage": {
+    "prompt_tokens": 1426,
+    "completion_tokens": 210,
+    "total_tokens": 1636,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 119.4272689819336
+  },
+  "requestTimeMs": 4736,
+  "policy": {
+    "steps": [
+      {
+        "ball": "orange",
+        "cup": "blue"
+      }
+    ],
+    "height": 0.4,
+    "onBlocked": "reroute",
+    "retries": 1,
+    "let": {
+      "h": "max(ballZ - rim, 0)",
+      "t": "delay + sqrt(2 * h / g)",
+      "x": "cupX + vx * t + 0.5 * ax * t * t",
+      "y": "cupY + vy * t + 0.5 * ay * t * t",
+      "miss": "hypot(ballX - x, ballY - y)"
+    },
+    "aim": [
+      "anchorX",
+      "anchorY"
+    ],
+    "release": "ready && !blocked && miss <= 0.01"
+  }
+}
