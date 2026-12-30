@@ -38,10 +38,13 @@ The program was frozen before the third primary draw finished. The [public rando
 * **Camera controls.** A separate 320 shifted layouts, 64 per task. The [capture-once protocol](../../tools/five/capture_once.py) fixes one raw opening per layout before the seven camera interventions. Keep the counts separate, including negative controls.
 * **Misalignment.** On 1,000 additional shifted starts per task, compare the 4,740 and 4,796 byte programs using an extra 3 mm translation at a random heading and a ±0.6° rotation of every image. Both programs see the same first transformed frame, then get their own live observations. Retain all wins and losses. The goal for the new program is more than 99% in each of five groups. This study is separate from the primary test.
 
+The [paired comparison protocol](../../tools/five/wrist/PAIRS.md) defines the order, camera transform, capture plan and failure accounting before the draw. It pairs opening images. Later observations depend on the actions each controller chooses.
+
 | File | SHA-256 |
 | --- | --- |
 | [policy.py](policy.py) | `f6e6464eb3730bf1086252ebc736fddfdda9b37aa725dd2d2b900d9f6c88a7e9` |
 | [registration.json](registration.json) | `aeb2e4aff3afc95486c6d36cd2d9c713f5dbb3d41050166ea927d8520ac1761a` |
+| [Paired camera comparison](pairs.json) | `4b08eb8c6ef9b05d051e983c281dbd2fb5a061335ac548a3d62a1ed25c66a841` |
 | [Development manifest](history/manifest.json) | `26d5d16994a768281b81253102c4af567af6df3bdddb56c4ef84f7eef2b7e8e0` |
 
 Use the repository root and [pinned native dependencies](../requirements.txt). Verify the development archive and assemble a separate rig with the registered source.
