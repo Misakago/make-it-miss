@@ -3,6 +3,9 @@ import {icon, type Glyph} from '../ui/icons'
 import {t,lang,languages, pick,type Lang} from './words'
 import {d} from './details'
 import {tasks,hints,repo,type Task} from './model'
+import {repairLabel} from './repair/words'
+import {editions,type Edition} from './edition'
+import './version.css'
 import Ear from '@material-symbols/svg-400/rounded/earbuds.svg?raw'
 import Pen from '@material-symbols/svg-400/rounded/ink_marker.svg?raw'
 import Blocks from '@material-symbols/svg-400/rounded/text_fields.svg?raw'
@@ -41,6 +44,14 @@ export function notify(text:string){
   $('notice').hidden=false
   clear=window.setTimeout(()=>$('notice').hidden=true,3200)
 }
+export function editionTitle(id:Edition){
+  const name=t('headline').replace('4,050',editions[id].bytes)
+  setText('heading',name)
+  setText('filmTime',id===3?'12s':'16s')
+  for(const el of document.querySelectorAll('.storyLink'))el.textContent=id===3?d('paintLink'):repairLabel
+  document.title=name+' · Make It Miss'
+  $<HTMLSelectElement>('version').value=String(id)
+}
 export function shell(){
   document.documentElement.lang=lang
   document.title=t('headline')+' · Make It Miss'
@@ -59,8 +70,18 @@ export function shell(){
     </header>
     <main>
       <div class="titlebar">
-        <div><h1>${t('headline')}</h1><div class="subhead"><p>${t('intro')}</p><button id="studyMobile">${t('method')}${icon('ChevronRight')}</button></div></div>
-        <md-filled-tonal-button id="learn">${icon('SplitSquareHorizontal','icon')}${t('method')}</md-filled-tonal-button>
+        <div><div class="editionTitle">
+          <h1 id="heading">${t('headline')}</h1>
+          <label title="${d('version')}">${icon('ChevronDown')}<select id="version" aria-label="${d('version')}">
+            <option value="1">${d('originalVersion')} · 4,050 B</option>
+            <option value="2">${d('secondVersion')} · 4,405 B</option>
+            <option value="3">${d('thirdVersion')} · 4,740 B</option>
+          </select></label>
+        </div><div class="subhead"><p>${t('intro')}</p><button id="repairMobile"><span class="storyLink">${repairLabel}</span>${icon('ChevronRight')}</button></div></div>
+        <div class="lessonLinks">
+          <md-text-button id="learn">${t('method')}</md-text-button>
+          <md-filled-tonal-button id="repair">${icon('SplitSquareHorizontal','icon')}<span class="storyLink">${repairLabel}</span></md-filled-tonal-button>
+        </div>
       </div>
       <section id="console" aria-label="${t('simulation')}">
         <section class="stage">
@@ -116,6 +137,11 @@ export function shell(){
             <button id="shifted">${icon('Check')}${t('shifted')}</button>
           </div>
           <md-filled-button id="run">${icon('Shuffle','icon')}<span id="runText">${t('fresh')}</span></md-filled-button>
+          <div id="runSeed" hidden></div>
+            <div class="challengeActions">
+              <button id="harder" type="button" hidden>${icon('RotateCcw')}<span></span></button>
+              <button id="aim" type="button" hidden>${icon('SlidersHorizontal')}<span>${d('setAngles')}</span></button>
+            </div>
           <div class="download"><span id="disclosure">${t('transfer')}</span>
             <button id="example" hidden>${t('exampleBack')}</button>
             <button id="cancel" hidden>${d('cancel')}</button>
@@ -124,8 +150,9 @@ export function shell(){
       </section>
     </main>
     <footer>
+      <button id="studyMobile">${icon('SplitSquareHorizontal')}${t('method')}</button>
       <a href="/">${t('original')} ${icon('ArrowUpRight')}</a>
-      <button id="watch">${icon('Play')}${d('film')} · 16s</button>
+      <button id="watch">${icon('Play')}${d('film')} · <span id="filmTime">16s</span></button>
       <span>${t('simulation')}</span>
       <div class="flex"></div>
       ${outside(repo+'/tree/main/five','GitHub')}

@@ -1,0 +1,36 @@
+import {lang,languages} from '../words'
+const i=Object.keys(languages).indexOf(lang)
+const words={
+  inspect:['Select a count to inspect the trials.','点数字核验逐局记录。','點選數字檢查逐局記錄。','数字を選ぶと各試行の記録を確認できます。','숫자를 누르면 개별 기록을 확인할 수 있습니다.'],
+  title:['Two dots gone. Zero moves.','声孔变白，一步也没动','聲孔變白，一步也沒動','黒い点が消えると一歩も動けない','점 두 개가 사라지자 한 번도 못 움직였다'],
+  read:['How the code finds left and right','程序怎样分辨左右？','程式如何分辨左右？','左右を見分ける仕組み','코드가 좌우를 구별하는 법'],
+  geometry:['Rotate each outline with the wide end up. The center of area ( + ) locates that end. The narrow stem sits off-center. Its offset points to the matching well.','沿长轴转正轮廓，加号标出面积重心。重心偏向宽端，让宽端朝上，再看细柄偏向哪侧，就知道该放进哪个槽。','沿長軸轉正輪廓，加號標出面積重心。重心偏向寬端，讓寬端朝上，再看細柄偏向哪一側，就知道該放進哪個槽。','輪郭の重心（＋）は太い端に寄ります。太い端を上に向けると、細い軸の偏りが左右どちらに収めるかを示します。','넓은 쪽에 가까운 무게중심(+)을 기준으로 넓은 끝이 위를 향하게 돌립니다. 가는 줄기가 중심에서 치우친 방향이 넣을 곳을 가리킵니다.'],
+  left:['Left well','左槽','左槽','左の穴','왼쪽 홈'],
+  right:['Right well','右槽','右槽','右の穴','오른쪽 홈'],
+  picture:['The controller takes a fresh photo for each grasp. The diagrams follow pickup order on the shell-colored trial.','每次抓取前拍一张新图。图示按同色声孔实验中的实际抓取顺序排列。','每次抓取前拍一張新圖。圖示依聲孔同色實驗的實際抓取順序排列。','つかむ前に毎回撮影。図は音孔を本体と同色にした試行での取得順です。','잡을 때마다 새 사진을 찍습니다. 본체와 같은 색으로 칠한 실험에서 집은 순서대로 표시했습니다.'],
+  code:['View the measurement code','查看测量代码','查看量測程式碼','測定コードを表示','측정 코드 보기'],
+  intro:['Paint the two speaker ports white in MuJoCo. The old program goes from 128 passes to zero.','在 MuJoCo 仿真中，把两个声孔涂成耳机外壳色，旧程序从 128 局全过变成了全败。','在 MuJoCo 模擬中，把兩個聲孔塗成耳機外殼色，舊程式從 128 局全過變成全敗。','MuJoCo でイヤホンの音孔を本体と同じ色に変更。旧版は128件すべて成功から、すべて失敗に。','MuJoCo에서 이어버드 구멍을 본체와 같은 색으로 칠하니 이전 버전은 128번 모두 성공하다가 모두 실패했습니다.'],
+  native:['Black dots','黑色声孔','黑色聲孔','黒い音孔','검은 점'],
+  shell:['White dots','声孔同色','聲孔同色','本体と同色','흰 점'],
+  delta:['Difference','像素差异','像素差異','差分','차이'],
+  crop:['Enlarged camera crops. Circles mark the speaker ports.','相机原图局部放大，圆圈标出声孔。','相機原圖局部放大，圓圈標出聲孔。','カメラ画像の拡大。丸は音孔の位置。','카메라 원본 확대. 원은 구멍의 위치입니다.'],
+  pixel:['pixels changed','个像素改变','個像素改變','画素が変化','픽셀 변경'],
+  select:['Opening layout','开局编号','開局編號','初期配置','초기 배치'],
+  repeat:['4,740 B retested on known layouts, outside the primary score.','4,740 字节版复测已知开局，不计入主测。','4,740 位元組版複測已知開局，不列入主測。','4,740 B 版で既知の配置を再検証。本評価の集計外です。','4,740 B 버전은 기존 배치에서 재시험했습니다. 본 평가에는 포함되지 않습니다.'],
+  trials:['Same 128 layouts','同一批 128 个开局','同一批 128 個開局','同じ初期配置128件','같은 초기 배치 128개'],
+  before:['Dark spot','找黑点','找黑點','黒い点','검은 점'],
+  after:['Outline','看轮廓','看輪廓','輪郭','윤곽'],
+  moves:['In this layout','本局动作','本局動作','この配置の動作','이 배치의 동작'],
+  why:['The old rule aimed at a dark spot. When it vanished the first target was invalid. Codex changed the program to read the outline and the offset of the stem.','旧规则瞄准黑点。黑点消失，第一个目标坐标就无效了。Codex 改写程序，从轮廓找宽端，再看细柄偏向哪边。','舊規則瞄準黑點。黑點消失，第一個目標座標就失效了。Codex 改寫程式，從輪廓找寬端，再看細柄偏向哪邊。','旧版は黒い点を狙っていたため、点が消えると最初の目標座標が無効になりました。Codex は輪郭から太い端を探し、軸の偏りを読むように書き換えました。','이전 규칙은 검은 점을 겨냥해서 점이 사라지면 첫 목표 좌표가 무효가 됐습니다. Codex가 윤곽에서 넓은 끝을 찾고 줄기의 치우침을 읽도록 코드를 바꿨습니다.'],
+  known:['The new rule gave the same 22 commands for both colors in every pair. Each retest started with a saved image, then used fresh renders.','新版在每对开局的两种配色下都发出了完全相同的 22 条指令。复测沿用存档首帧，之后实时渲染。','新版在每對開局的兩種配色下都發出了完全相同的 22 條指令。複測沿用存檔首幀，之後即時算繪。','新版では全配置で2色の間で22個の指令が一致しました。再検証の最初の画像は保存済みのものを使い、その後は都度描画しました。','새 버전은 모든 배치에서 색이 달라도 22개 명령이 일치했습니다. 재시험에서는 첫 이미지만 보관본을 쓰고 이후에는 실시간으로 렌더링했습니다.'],
+  try:['Try this layout in your browser','在浏览器里试这个开局','在瀏覽器試這個開局','この配置をブラウザで試す','브라우저에서 이 배치 실행'],
+  local:['A new rendering can give a different result.','本机重新渲染可能产生不同结果。','本機重新算繪可能產生不同結果。','再描画した画像では結果が変わることがあります。','다시 렌더링하면 결과가 달라질 수 있습니다.'],
+  source:['Experiment logs','逐局记录','逐局紀錄','全記録','전체 기록'],
+  first:['When E and P became J','把 E 和 P 看成 J 的那次失手','把 E 和 P 看成 J 的那次失誤','E と P が J に見えた失敗','E와 P를 J로 본 실패'],
+  report:['Separate test · five tasks','独立主测 · 五项任务','獨立主測 · 五項任務','別の評価 · 5つの課題','별도 평가 · 5가지 과제'],
+  harder:['Harder tests on new layouts','陌生开局加难测试','陌生開局加難測試','新規配置での追加試験','새 배치에서 더 어려운 시험'],
+  separate:['Four separate draws of 1,000 each. The same 4,740 bytes ran in all four. These trials are outside the main score.','每组独立抽取 1,000 个开局，使用同一份 4,740 字节程序，四组均不计入主成绩。','每組獨立抽取 1,000 個開局，使用同一份 4,740 位元組程式，四組均不計入主成績。','各組1,000件を別に抽出し、同じ4,740バイトのプログラムを使用。4組とも主評価には含めません。','각 그룹에 1,000개씩 새로 뽑아 같은 4,740바이트 프로그램으로 시험했습니다. 네 그룹 모두 주 평가에 포함되지 않습니다.'],
+  randomShell:['New layout · White dots','随机开局 · 同色声孔','隨機開局 · 同色聲孔','新しい配置 · 同色の音孔','새 배치 · 흰 점'],
+  randomWide:['New layout · ±60°','随机开局 · 推力 ±60°','隨機開局 · 推力 ±60°','新しい配置 · ±60°','새 배치 · ±60°']
+} as const
+export const w=(key:keyof typeof words)=>words[key][i]

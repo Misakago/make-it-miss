@@ -12,13 +12,17 @@ const args=process.argv.slice(2)
 const engine=args[0]||'chromium'
 const host=new URL(args[1]||'http://127.0.0.1:4173').origin
 const seed=Number(args[2]??41783)
+const revision=args.includes('--revision')
+const frontier=args.includes('--frontier')
+assert.ok(!revision||!frontier,'Select one controller')
+const v=frontier?'3':revision?'2':null
 assert(Number.isSafeInteger(seed)&&seed>=0)
 const options={
   chromium:{args:['--enable-unsafe-swiftshader'],channel:process.env.CHROME_CHANNEL},
   firefox:{firefoxUserPrefs:{'webgl.force-enabled':true}}, webkit:{}
 }
 const hash=b=>createHash('sha256').update(b).digest('hex')
-const expected=hash(readFileSync(new URL('../../five/policy.py',import.meta.url)))
+const expected=hash(readFileSync(new URL('../../five/'+(frontier?'frontier/':revision?'next/':'')+'policy.py',import.meta.url)))
 assert(Object.hasOwn(options,engine))
 const browser=await ({chromium,firefox,webkit}[engine]).launch({headless:true,...options[engine]})
 try{
@@ -31,8 +35,10 @@ try{
    if(['http:','https:'].includes(u.protocol)&&u.origin!==host)offsite.add(u.href)
  })
  const ready=()=>p.waitForSelector('#trial[aria-disabled="false"]',{timeout:30000})
- await p.goto(host+'/five/?lang=en',{waitUntil:'domcontentloaded'})
+ await p.goto(host+'/five/?lang=en'+(v?'&v='+v:''),{waitUntil:'domcontentloaded'})
  await ready()
+ assert.equal(await p.inputValue('#version'),v??'1')
+ console.log('Controller',expected)
  assert.equal(offsite.size,0)
  const counts=[]
  for(const mode of ['standard','shifted']){
@@ -47,6 +53,7 @@ try{
    await p.waitForFunction(()=>document.getElementById('cancel').hidden,null,{timeout:165000})
    assert.equal(await p.textContent('#origin'),'Browser run',await p.textContent('#notice'))
    assert.equal(new URL(p.url()).searchParams.get('seed'),String(seed))
+   assert.equal(new URL(p.url()).searchParams.get('v'),v)
    await p.click('#images')
    await p.waitForSelector('#raw:not([hidden])')
    const [dl]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.click('#receipt')])

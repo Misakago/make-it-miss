@@ -1,12 +1,15 @@
 """Private judge-side bridge for the five tasks. No state enters the RGB policy.
 
 The JS host runs physics, guards every integration step and passes the same
-post-step observations as bench.Experiment.tick. The original judges own
-all scoring decisions and the timing, direction and strength of shoves.
+post-step observations as bench.Experiment.tick. The optional challenges
+change only speaker paint or the angle of the two planned shoves. Scoring
+and force application stay with the original judges.
 """
 from collections import namedtuple
 from importlib import import_module
 import json
+import math
+import re
 from types import SimpleNamespace
 
 import numpy as np
@@ -21,22 +24,66 @@ def _json(value):
 _scene = _data = _judge = None
 
 
-def setup(task: str, shifted: bool, seed: int) -> str:
+def _shell(xml):
+    # cue.paint changes only the two disks' RGBA. The browser constructs its
+    # render geometry at model load, so set that same paint in the MJCF.
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(xml)
+    geoms = {g.get('name'): g for g in root.iter('geom')}
+    for i in (0, 1):
+        shell = geoms[f'bud{i}shell'].attrib['rgba']
+        disk = geoms[f'bud{i}speaker']
+        if disk.attrib['rgba'] == shell:
+            raise ValueError('Expected a contrasting speaker disk')
+        disk.set('rgba', shell)
+    return ET.tostring(root, encoding='unicode')
+
+
+def _parse_challenge(task, challenge):
+    if challenge is None:
+        return None
+    if type(challenge) is str:
+        if (task, challenge) in (('shoves', 'wide'), ('earbuds', 'shell')):
+            return challenge
+        if task == 'shoves':
+            match = re.fullmatch(r'aim:(0|-?[1-9][0-9]?),(0|-?[1-9][0-9]?)', challenge)
+            if match:
+                degrees = tuple(map(int, match.groups()))
+                if all(abs(a) <= 60 for a in degrees):
+                    return tuple(map(math.radians, degrees))
+    raise ValueError('Invalid challenge for this task')
+
+
+def _redirect(judge, mode):
+    # Keep both native draws. Wide uses transfer.widen's quantiles, while
+    # custom directions are absolute angles measured from -Y towards +X.
+    if len(judge.pending) != 2:
+        raise ValueError('Expected two pending pulses')
+    for i, (delay, (x, y), offset) in enumerate(judge.pending):
+        angle = math.atan2(x, -y) * ((math.pi / 3) / .27) if mode == 'wide' else mode[i]
+        acc = math.hypot(x, y) * np.array([math.sin(angle), -math.cos(angle)])
+        judge.pending[i] = delay, acc, offset
+
+
+def setup(task: str, shifted: bool, seed: int, challenge=None) -> str:
     """Mirror bench.world up to construction of the native model."""
     global _scene, _data, _judge
     _scene = _data = _judge = None
     if task not in ('letters', 'cube', 'pens', 'earbuds', 'shoves'):
         raise ValueError('Unknown task')
+    challenge = _parse_challenge(task, challenge)
     a, b, c = map(np.random.default_rng, np.random.SeedSequence(int(seed)).spawn(3))
     module = import_module('letters' if task == 'shoves' else task)
     objects = module.scene(a, shifted)
     xml = robot.xml(objects, b.uniform(.83, 1.10) if shifted else .96)
+    if challenge == 'shell':
+        xml = _shell(xml)
     options = dict(cameraXY=[0., 0.], ambient=1., light=1., cameraYaw=0.)
     if shifted:
         options.update(cameraXY=b.uniform(-.00035, .00035, 2).tolist(),
                        ambient=b.uniform(.89, 1.05), light=b.uniform(.75, 1.15),
                        cameraYaw=np.deg2rad(b.uniform(-.14, .14)))
-    _scene = (module, c, shifted, task == 'shoves')
+    _scene = (module, c, shifted, task == 'shoves', challenge)
     return _json(dict(xml=xml, options=options))
 
 
@@ -112,12 +159,14 @@ class _Data:
 def bind(meta_json: str, state) -> None:
     """Run once after the host's 120 ms gravity settle and mj_forward."""
     global _data, _judge
-    module, rng, shifted, shove = _scene
+    module, rng, shifted, shove, challenge = _scene
     meta = json.loads(meta_json)
     model = _Model(meta)
     _data = _Data(model, meta)
     _data.read(state)
     _judge = module.Judge(model, _data, rng, shifted, **({'shove': True} if shove else {}))
+    if shove and challenge is not None:
+        _redirect(_judge, challenge)
 
 
 def observe(state) -> str:

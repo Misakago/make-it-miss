@@ -14,9 +14,27 @@ A change smaller than 0.016% of the first picture was enough to stop a robot bef
 
 This is [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/) in the development loop. A coding agent read failures and rewrote a program. All five tasks use the same frozen source. Within a trial the policy can take more photos and issue new motor commands. No data or edits persist across trials. The [development archive](history/) includes two aborted launches, all 3,432 recorded development episodes and the exact source used for each batch. Layouts recur there. None contributes to the registered scores.
 
-## Prospective test
+## Results on new starts
 
-Drand [round 6,774,146](https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6774146) is scheduled for **30 December 2026 at 18:30 UTC**. The third registration precedes the complete second primary result. All three draws remain on record. Their different layouts preclude a paired estimate of the effect of an edit from the three totals.
+**50,000 / 50,000 in our native MuJoCo test.** This is a finite sample with a calibrated camera and known object families. The [registration](https://github.com/Misakago/make-it-miss/releases/tag/five-prereg-3) was public at 17:53:22 UTC on December 30, 2026. Public [round 6,774,146](https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6774146) supplied the seed at 18:30 UTC. We had also [committed to filming the first shifted trial of every task](SELECTION.md). [Inspect all five in 3D](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&take=1&task=cube).
+
+| Task | Standard | Shifted start | Further camera error, separate study |
+| --- | ---: | ---: | ---: |
+| Arrange JEPA | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=letters-standard) | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=letters-ood) | 64 / 64 |
+| Quarter turn | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=cube-standard) | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=cube-ood) | 60 / 64 |
+| Two markers | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=pens-standard) | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=pens-ood) | 64 / 64 |
+| Earbuds and lid | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=earbuds-standard) | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=earbuds-ood) | 61 / 64 |
+| Two pushes | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=shoves-standard) | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=shoves-ood) | 64 / 64 |
+
+The [primary audit](evidence/check.json) found no excluded starts. With binomial sampling the one-sided 95% simultaneous lower bounds across these ten groups are 99.894% each. The [100 fixed reruns](evidence/recheck.json) repeated every outcome and motor command. Four RGB streams and their combined trace hashes changed. The independent controller replay matched all 100 new transcripts. The SHA-256 of the primary summary is `fa83f90dd40516fddcdcdba0041b534a07edbeebfae3c5bdbea0508baa289a3e` and the [evidence manifest](evidence/SHA256SUMS) hashes to `1c32aa00d762d4a0435f5f08ea364e6cff20e4a25f77dd8ac0f9cc7256c121fe`. [Offline checks](evidence/REPLICATION.md).
+
+**Failures beyond the main test.** On [320 additional shifted starts](evidence/stress/summary.json), fresh images passed all 320. Blank images and frames from the preceding layout passed zero. Repeating the opening frame preserved all 64 cube runs only. Dimming and the small stickers each left all 320 successful. Translating the image by 3 mm and rotating it by ±0.6° left the seven misses in the last column. The face went too far on four turns. Three earbuds missed the 4 mm seating limit. We kept every outcome. [How much does the line help?](../analysis/rail/)
+
+The [wider pushes and white disks](SUPPLEMENT.md) passed all four sets of 1,000. The [physical audit](../analysis/pulses/) reran all 10,000 recovery trials. Both hands were clear at least 302 ms before each push. All 20,000 pushed letters moved at least 37.4 mm from force onset and were lifted again. All actions and scores repeated, although 1,020 RGB streams differed. Neither study changes the ten primary groups.
+
+## Design
+
+The third registration preceded the complete second primary result. All three draws remain on record. Their different layouts preclude a paired estimate of the effect of an edit from the three totals.
 
 * **Primary** · Five tasks, standard and shifted starts, 5,000 trials each. Success must be strictly above 99% in every cell. Count timeouts and errors as failures. All thirteen non-policy files match the original [rig and scoring contract](../README.md#task-and-scoring-contracts). Only the controller changes.
 * **Camera controls** · 320 other shifted layouts × seven interventions. Use the [capture-once procedure](../../tools/five/capture_once.py) from the start. Save one opening view for all variants of each layout. Report the seven conditions separately.
@@ -50,3 +68,5 @@ The new working copy lives in `five/runs/frontier-rig`. After the scheduled time
 字母任务还暴露了两种问题。加宽推力角度后，上个补丁救回了 33 局，也让原本通过的 2 局失败。相机平移和旋转也会影响抓取。第三版根据当下照片选落点周围更空的字母先搬，并利用场景原有的细线校正相机位置和角度。算法仍假设俯视相机的比例已知。
 
 这份 4,740 字节程序只收 RGB 图，五项任务共用一份源码。开发时由编程智能体根据反馈改写，评测时冻结。主测十组各 5,000 局，每组成功率须严格高于 99%。相机对照和四组更难的场景另外记分，全部失败、错误和超时都保留。不同轮次抽到的开局不同，不能凭总分差异给某一处修改归功。结果仅适用于这里公开的 MuJoCo 仿真和裁判。
+
+第三轮主测十组分别通过 5,000 / 5,000。另抽 320 个扰动开局，将画面额外平移 3 毫米并旋转 ±0.6° 时，魔方过转 4 次，耳机未入座 3 次。另测四组加宽推力或将声孔涂白的场景，各通过 1,000 / 1,000。100 局重新渲染中动作和结果全部一致，4 局像素哈希有差异。另把推移恢复任务的 10,000 局全部重跑。20,000 次施力前，夹手均已松开至少 302 毫秒。从施力开始算，字母最少移动了 37.4 毫米，之后都被再次夹起。

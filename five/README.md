@@ -1,18 +1,32 @@
 # Five manipulation tasks in one RGB policy
 
-[Policy](policy.py) · [Development record](history/README.md) · [Input audit](ISOLATION.md) · [Pre-registration](registration.json) · [中文](README.zh-CN.md)
+[Run the third controller](https://make-it-miss.togetherconsider.workers.dev/five/?v=3) · [Read it](frontier/policy.py) · [First development record](history/README.md) · [Input audit](ISOLATION.md) · [First registration](registration.json) · [中文](README.zh-CN.md)
 
-One Python file controls two grippers in MuJoCo. It sees 1040 × 768 RGB images and issues finite-duration motor targets. Every branch, pixel measurement, coordinate conversion, grip, retry and waypoint fits in **4,050 uncompressed bytes** including imports, comments, whitespace and the final newline. The limit here is 5,000 bytes.
+One Python file controls two grippers in MuJoCo. It sees 1040 × 768 RGB images and issues finite-duration motor targets. We count every branch, pixel measurement, coordinate conversion, grip, retry and waypoint, including imports, comments, whitespace and the final newline. Each complete controller is under **5,000 uncompressed bytes**.
 
 This is an independent simulation of [Jiayi Weng’s challenge](https://x.com/Trinkle23897/status/2137792253796175998), following [his additional start-position checks](https://x.com/Trinkle23897/status/2138156935421755597). The tasks come from [RoboParty’s INTACT-Zero demonstrations](https://roboparty.github.io/INTACT-Zero/) shared by [David Sun](https://x.com/DavidSunok47/status/2135715950850867289). We used those demonstrations to identify the tasks. No demonstration data, trajectories, learned weights or third-party controller code went into the policy.
 
 The simulator, robot, distributions and judges below are ours. The results describe this rig only. No physical hardware, official adjudication or matched comparison against INTACT-Zero is claimed.
 
-## Registered results
+## Three independent draws
+
+Each program was published before its own source of public randomness. One file does all five tasks in a draw. The apparatus, judges, per-group threshold and byte limit stay fixed. The table keeps different starts separate. An edit’s effect requires a comparison on shared inputs.
+
+| Controller | Standard plus shifted | Lowest of ten groups | What the agent changed |
+| --- | ---: | ---: | --- |
+| [4,050 bytes](policy.py) | [49,999 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=1&results=1) | 99.98% | [Look again after placing a letter](history/) |
+| [4,405 bytes](next/) | [49,999 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=2&results=1) | 99.98% | [Separate touching strokes by hue](https://make-it-miss.togetherconsider.workers.dev/five/miss/) |
+| [4,740 bytes](frontier/) | [50,000 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1) | 100.00% | [Read the outline](https://make-it-miss.togetherconsider.workers.dev/five/dots/), allow more room to place a letter and correct the camera against a visible line |
+
+[Watch the five preselected starts](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&take=1&task=cube) · [Set both push angles](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&task=shoves&mode=shifted&seed=41783&push=45%2C-60) · [All three draws in one offline kit](https://github.com/Misakago/make-it-miss/releases/download/v3.0.0/three-draws-audit.zip) · [Audit instructions](../tools/five/frontier/AUDIT.md)
+
+The third controller passed the [4,000 wider-push and white-speaker starts](frontier/SUPPLEMENT.md). It missed four cube turns and three earbud cases under [additional image translation and rotation](frontier/evidence/stress/summary.json). These checks and the [known-start retests](analysis/clearance/) are outside the main scores.
+
+## Original registered results
 
 **[Run it](https://make-it-miss.togetherconsider.workers.dev/five/)** · [Watch the first repair](https://make-it-miss.togetherconsider.workers.dev/five/?learn=1) · [50,000 records](https://make-it-miss.togetherconsider.workers.dev/five/?results=1) · [Download the audit kit](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-audit.zip) · [Browser implementation](BROWSER.md)
 
-The single frozen policy succeeded in **49,999 of 50,000** trials. Every group cleared the 99% target on its own. Select a count to verify the full archive and inspect a trial.
+The single frozen policy succeeded in **49,999 of 50,000** trials. Every group cleared the 99% target on its own. Select a count to verify that group's 5,000 records and inspect a trial. The offline verifier covers all ten groups.
 
 | Task | Standard | Shifted start |
 | --- | ---: | ---: |
@@ -78,7 +92,7 @@ Every object has a randomized position. Both columns of the main evaluation use 
 | [JEPA](letters.py) | Lift and deposit all four letters. Each must stand upright in the image, lie flat and be within 5 mm and 5° of its slot after release. Require at least 0.20 s of quiet. | Solid stroke geometry, shuffled paint, arbitrary planar angles. A fixed calibrated goal row. The shifted distribution adds 5–23 mm per piece and varies density. |
 | [Quarter turn](cube.py) | Support the lower two layers while turning the upper face +90° within 3°. At least 70° must occur with all four pads holding the right layers. Limit base movement and tilt. Release both grippers for 0.20 s. | A free cube with one passive mechanical face. This tests a bimanual turn, not puzzle solving. Shift 5–52 mm, vary dimensions, mass and hinge friction. |
 | [Two markers](pens.py) | Lift each entirely above 50 mm and insert both in the same movable cup. Require contact with its inner floor, tilt below 15° and 0.30 s of simultaneous stability. | Bevelled flat-sided markers with interchangeable ends. The cup has no inner guides. Shift each object 5–15 mm and vary dimensions and mass. |
-| [Earbuds](earbuds.py) | Lift both loose earbuds and seat each in the matching well within 4 mm, 1.8 mm depth error and 9°. Establish both seats before pushing the hinged lid closed. Hold for 0.35 s hands off. | Mirrored stems and acoustic openings. The case base is fixed at a randomized pose, its lid is passive. Shift the case and each bud by 12 mm. |
+| [Earbuds](earbuds.py) | Lift both loose earbuds and seat each in the matching well within 4 mm, 1.8 mm depth error and 9°. Before the lid drops below 70°, both buds must have been seated with the hands clear and the lid above 80°. Require contact with the lid and a final 0.35 s hands-off rest within 3° of closed. | Mirrored stems and acoustic openings. The case base is fixed at a randomized pose, its lid is passive. Shift the case and each bud by 12 mm. |
 | [JEPA after interference](letters.py) | The same initial task with two 40 ms force pulses on different deposited letters. Both must move at least 20 mm. Prior lift credit is cleared. Each displaced letter must be grasped and placed again. | Delay, direction, magnitude and offset vary. A low placement schedules the pulse within a forward cone after a 0.42–0.93 s delay. The judge measures from that placement to the logging tick. No flag or schedule is sent to the program. The shifted cell adds the same perturbations as JEPA. |
 
 The robot is a Cartesian rig, with yaw on both wrists and roll on the upper one. Only the cube requires both pairs of fingers simultaneously. The work surface is calibrated, paint is saturated and the object families are known. The policy uses geometric and appearance priors. It uses a single view for the cube and requests new views for the letters, pens and earbuds. It has no general-purpose semantic understanding of arbitrary scenes.

@@ -1,4 +1,5 @@
-import policy from '../../five/policy.py?raw'
+import {source} from './controllers'
+import {editions,identify,firstTakes,firstHref,reelHref,type Edition} from './edition'
 import repair from '../../five/history/02_rescan.py?raw'
 import {createPlayer,type Player} from './replay5/player'
 import {icon} from '../ui/icons'
@@ -6,7 +7,7 @@ import {d} from './details'
 import {t,lang,languages} from './words'
 import {$,listen,esc,outside,isDark,reduce,busy,setText} from './ui'
 import type {LocalLab} from './session'
-import {repo,frozen,path,newSeed,dataOf,type Example,type Meta,type Manifest} from './model'
+import {repo,path,newSeed,dataOf,type Example,type Meta,type Manifest} from './model'
 
 const docs=repo+'/tree/main/five'
 
@@ -47,10 +48,12 @@ export function showSeed(value:number,choose:(seed:number)=>void){
     choose(Number(s))
   }
 }
-export function showCode(){
-  showSheet('policy.py · 4,050 B','programSheet',`
+export function showCode(id:Edition=1){
+  const policy=source(id),entry=editions[id]
+  const frozen=repo+'/blob/'+entry.tag+entry.project
+  showSheet('policy.py · '+entry.bytes+' B','programSheet',`
     <p>${d('basics')}</p>
-    <p>${d('counted')}</p>
+    <p>${d('counted').replace('4,050',entry.bytes)}</p>
     <div class="sheetActions">${outside(frozen+'/policy.py','GitHub')}<a id="download" download="policy.py">${icon('Download')}${d('download')}</a></div>
     <pre tabindex="0"><code lang="en">${esc(policy)}</code></pre>
     <p>${d('frozen')}</p>`)
@@ -59,18 +62,65 @@ export function showCode(){
   $('sheet').addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
 }
 
-export function subtitles(){
-  return Object.entries(languages).map(([key,name])=>`<track kind="subtitles" label="${name}" src="/five/captions/${key}.vtt" srclang="${key}" ${key===lang&&lang!=='en'?'default':''}>`).join('')
+export function subtitles(prefix='/five'){
+  return Object.entries(languages).map(([key,name])=>`<track kind="subtitles" label="${name}" src="${prefix}/captions/${key}.vtt" srclang="${key}" ${key===lang&&lang!=='en'?'default':''}>`).join('')
 }
-export function showFilm(){
-  showSheet('Heuristic Learning · 16 s','filmSheet',`
-    <video id="trailer" controls playsinline poster="/five/cover.jpg" aria-label="${d('film')}">${subtitles()}</video>
-    <div class="sheetActions"><a download="five-tasks.mp4" href="/five/film.mp4">${icon('Download')} MP4</a>
-    ${outside(docs+'/history',d('changes'))}</div>`)
+// The static host can return a complete 200 even on a range request.
+// A local Blob provides a seekable source on browsers that require 206.
+export function playFilm(v:HTMLVideoElement,file:string,play:boolean,onError:()=>void){
+  const abort=new AbortController()
+  const {signal}=abort
+  let objectUrl='',failed=false
+  const fail=()=>{
+    if(!signal.aborted&&!failed){failed=true;v.removeAttribute('aria-busy');onError()}
+  }
+  v.setAttribute('aria-busy','true')
+  v.addEventListener('error',fail,{signal})
+  v.addEventListener('loadedmetadata',()=>v.removeAttribute('aria-busy'),{once:true,signal})
+  void (async()=>{
+    const response=await fetch(file,{signal,mode:'same-origin'})
+    if(!response.ok)throw Error('Unavailable video')
+    const data=await response.blob()
+    if(signal.aborted)return
+    objectUrl=URL.createObjectURL(data)
+    v.src=objectUrl
+    v.preload='auto'
+    if(play)void v.play().catch(()=>{})
+  })().catch(fail)
+  return ()=>{
+    abort.abort()
+    v.pause()
+    v.removeAttribute('src')
+    v.load()
+    if(objectUrl)URL.revokeObjectURL(objectUrl)
+  }
+}
+
+export const filmPath=(id:Edition)=>id===3?'/five/frontier':id===2?'/five/repair':'/five'
+export function showFilm(id:Edition=1,first=false){
+  const prefix=first?firstTakes.slice(0,-1):filmPath(id)
+  const file=prefix+'/film.mp4'
+  const title=first?'first-take':id===3?'123-pixels':id===2?'one-miss-320-pairs':'five-tasks'
+  showSheet((first?d('seeTakes'):'Heuristic Learning')+' · '+(id===3&&!first?12:16)+' s','filmSheet',`
+    <video id="trailer" controls playsinline poster="${prefix}/cover.jpg" aria-label="${d('film')}">${subtitles(prefix)}</video>
+      ${first?`<p class="note">${d('filmNote')}</p>`:''}
+      <div class="sheetActions">
+      ${first?`<md-filled-tonal-button id="exploreFive" href="${firstHref}&task=cube&lang=${lang}">${icon('Play','icon')}${d('firstIn3D')}</md-filled-tonal-button>`:
+          id===3?`<md-filled-tonal-button id="moreTasks" href="${reelHref}&lang=${lang}">${icon('Play','icon')}${d('seeTakes')} · 16 s</md-filled-tonal-button>`:''}
+      <a download="${title}.mp4" href="${file}">${icon('Download')} MP4</a>
+      ${first?outside(repo+'/blob/main/five/frontier/SELECTION.md',d('ruleForTakes')):outside(docs+(id===3?'/frontier':id===2?'/next':'/history'),d('changes'))}</div>`,()=>{
+        const url=new URL(location.href)
+        if(url.searchParams.has('film')){
+          url.searchParams.delete('film')
+          history.replaceState(history.state,'',url)
+        }
+      })
   const v=$<HTMLVideoElement>('trailer')
-  v.src='/five/film.mp4'
-  void v.play().catch(()=>{})
-  $('sheet').addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()},{once:true})
+  const clear=playFilm(v,file,true,()=>{
+    v.hidden=true
+    v.insertAdjacentHTML('afterend',`<p>${outside(file,d('retryMovie'))}</p>`)
+  })
+  $('sheet').addEventListener('close',clear,{once:true})
 }
 
 export function cameraSheet(meta:Meta,example:Example|undefined,frames:Uint8Array[],now:number){
@@ -85,7 +135,7 @@ export function cameraSheet(meta:Meta,example:Example|undefined,frames:Uint8Arra
     const raw=$<HTMLCanvasElement>('raw')
     const pic=$<HTMLImageElement>('capture')
     if(example){
-      pic.src=path+example.images[i].file
+      pic.src=(meta.source_row_sha256?firstTakes:editions[identify(meta.result.policy_sha256)].examples)+example.images[i].file
       pic.alt=d('frame')+' '+(i+1)+' · RGB'
     }else{
       pic.hidden=true
@@ -102,7 +152,8 @@ export function cameraSheet(meta:Meta,example:Example|undefined,frames:Uint8Arra
   }
   meta.views.forEach((_,i)=>listen('frame-'+i,()=>select(i)))
   const backend=meta.result.camera_backend==='software'?'CPU':'WebGL 2'
-  const captureLabel=meta.local?d('browserLog')+' · '+backend:d('nativeLog')
+  const captureLabel=meta.local?d('browserLog')+' · '+backend:
+    meta.source_row_sha256?d('takeLog')+(example?.differences?.length?' '+d('takeDrift'):''):d('nativeLog')
   const controls=document.createElement('div')
   controls.className='sheetActions'
   controls.innerHTML=`<md-text-button id="receipt">${icon('Download','icon')}<span>${d('receipt')}</span></md-text-button><small role="status">${captureLabel}</small>`

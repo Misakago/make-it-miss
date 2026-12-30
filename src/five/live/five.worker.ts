@@ -10,13 +10,14 @@ import cube from '../../../five/cube.py?raw'
 import earbuds from '../../../five/earbuds.py?raw'
 import letters from '../../../five/letters.py?raw'
 import pens from '../../../five/pens.py?raw'
-import current from '../../../five/policy.py?raw'
+import {source} from '../controllers'
+import {fingerprint,versions,type Edition} from '../edition'
 import initial from '../../../five/history/01_once.py?raw'
 import rescan from '../../../five/history/02_rescan.py?raw'
-import registration from '../../../five/registration.json'
 import dev from '../../../five/history/index.json'
 import type {Variant} from '../session'
-import type {Push} from '../model'
+import type {Push,Challenge} from '../model'
+import {angles} from '../aim/angles'
 
 const fileRoot = new URL('/py-314.0.8/',self.location.href).href
 const cvHash = '469a8ba6758ec4e0bce12436da977a1db3a953e320927c3f55ca6233a5d20acf'
@@ -40,7 +41,7 @@ async function verify(source:string,expected:string){
 
 async function prepare():Promise<Python>{
   announce('runtime')
-  await Promise.all([verify(current,registration.primary.files['policy.py']),
+  await Promise.all([...versions.map(id=>verify(source(id),fingerprint(id))),
     verify(initial,dev[0].sha256),verify(rescan,dev[1].sha256)])
   const [{loadPyodide},lock]=await Promise.all([
     import(/* @vite-ignore */ fileRoot+'pyodide.mjs'),
@@ -68,20 +69,22 @@ def execute(policy, sensor, motors):
   return py
 }
 
-type Request={task:string,shifted:boolean,seed:number,legacy?:boolean,pair?:boolean}
+type Request={task:string,shifted:boolean,seed:number,legacy?:boolean,pair?:boolean,edition?:Edition,challenge?:Challenge}
 let ready:Promise<Python>|undefined
 let busy=false
 
-async function simulate(py:Python,{task,shifted,seed,legacy}:Request,variant?:Variant){
+async function simulate(py:Python,{task,shifted,seed,legacy,edition=1,challenge}:Request,variant?:Variant){
   announce('compute',variant)
-  const program=variant==='rescan'?rescan:variant||legacy?initial:current
-  const policy_sha256=variant==='rescan'?dev[1].sha256:variant||legacy?dev[0].sha256:registration.primary.files['policy.py']
+  const program=variant==='rescan'?rescan:variant||legacy?initial:source(edition)
+  const policy_sha256=variant==='rescan'?dev[1].sha256:variant||legacy?dev[0].sha256:fingerprint(edition)
   const api=py.globals.get('adapter')
   const run=py.globals.get('execute')
   const tick=api.observe
   let sim:Live|undefined
   try{
-    const {xml,options}=JSON.parse(api.setup(task,!!shifted,seed))
+    // Intervention belongs to the host. The controller still gets just pixels.
+    const {xml,options}=JSON.parse(challenge===undefined
+      ?api.setup(task,!!shifted,seed):api.setup(task,!!shifted,seed,challenge))
     let audit:ReturnType<typeof meter>
     const pulses:[number,string][]=[]
     sim=await createLive(xml,{...options,guard(){audit.guard()},observe(s){
@@ -106,19 +109,27 @@ async function simulate(py:Python,{task,shifted,seed,legacy}:Request,variant?:Va
     }
     const motors=(...args:Parameters<Live['move']>)=>{
       if(!frames.length||actions.length>=96)throw Error('Motion limit')
-      actions.push([sim!.elapsed,...args] as number[])
+      const start=sim!.elapsed
       sim!.move(...args)
+      actions.push([start,...args] as number[])
     }
     let error:string|null=null
     try{run(program,sense,motors)}
-    catch(e){if(sensorError||!frames.length)throw sensorError||e;error=String(e).slice(-400)}
+    catch(e){
+      if(sensorError||!frames.length)throw sensorError||e
+      // Keep the failed policy's line numbers and reason. Worker script
+      // addresses and page-specific stack frames don't belong in a receipt.
+      const lines=String(e).trim().split(/\r?\n/)
+      error=[...lines.filter(s=>s.includes('File "<controller>"')),lines.at(-1)||'Control failed']
+        .join('\n').replace(/(?:https?|file|blob):\S+/g,'[source]').slice(-400)
+    }
     const seconds=sim.elapsed
     sim.settle()
     const score=JSON.parse(api.score())
     const stats=audit.status()
     const ok=!!score.ok&&!error&&!stats.arms_hit&&!stats.warnings&&stats.penetration_mm<=2&&
       sim.d.qpos.every(Number.isFinite)&&sim.d.qvel.every(Number.isFinite)
-    const result={task,shifted,seed,score,seconds,views:views.length,moves:actions.length,ok,error,...stats,policy_sha256,camera_backend:sim.cameraBackend}
+    const result={task,shifted,seed,...(challenge?{challenge}:{}),score,seconds,views:views.length,moves:actions.length,ok,error,...stats,policy_sha256,camera_backend:sim.cameraBackend}
     const trace=sim.trace({task,result,views,actions,local:true,legacy:!!legacy||!!variant,...(variant?{variant}:{})})
     return {trace,frames,actions,seconds,pulses,pushes:score.pushes as Push[]|undefined}
   }finally{
@@ -127,9 +138,11 @@ async function simulate(py:Python,{task,shifted,seed,legacy}:Request,variant?:Va
 }
 
 async function compute(request:Request){
-  const {task,shifted,seed,legacy,pair}=request
+  const {task,shifted,seed,legacy,pair,challenge}=request
   if(!['letters','shoves','pens','earbuds','cube'].includes(task)||!Number.isSafeInteger(seed)||seed<0||
       typeof shifted!=='boolean'||(pair&&task!=='shoves')||
+      (request.edition!==undefined&&(!versions.includes(request.edition)||legacy||pair))||
+      (challenge!==undefined&&(pair||legacy||!((challenge==='wide'||angles(challenge))&&task==='shoves'||challenge==='shell'&&task==='earbuds')))||
       (legacy&&task!=='shoves'&&task!=='letters'))throw Error('Invalid layout')
   const py=await (ready??=prepare())
   if(!pair){

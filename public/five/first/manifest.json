@@ -1,0 +1,129 @@
+{
+  "cube-ood": {
+    "bytes": 107154,
+    "differences": [],
+    "duration": 4.119999999999755,
+    "frames": 413,
+    "frames_sha256": "53e91bcdcd0934ab0ed0985ca278e5b35c3b8461bde906e866fb84c90e7f8d4a",
+    "images": [
+      {
+        "file": "cube-ood-0.png",
+        "sha256": "eb9115c3f278eeb99cf57b3721b45404fb0ada89681c65f8582ec5088d4d02ea"
+      }
+    ],
+    "result_sha256": "2d6adece83b59c3aecbd6aee181eee52f58c3ec2f046617f7f377409e72c96d7",
+    "sha256": "50d8f66096246fc22d1f85ad76d937cdeaab80b94576d601a6740c8db993eb75"
+  },
+  "earbuds-ood": {
+    "bytes": 232671,
+    "differences": [],
+    "duration": 9.09999999999975,
+    "frames": 911,
+    "frames_sha256": "de56e17a6f9b5b648a8176856af6a9b0e8b0e4a8d89a254882b68a87389902fa",
+    "images": [
+      {
+        "file": "earbuds-ood-0.png",
+        "sha256": "d32f3c64f5524037a529672dfbd8a40778510ad1773e8de36b307bdb17222c0d"
+      },
+      {
+        "file": "earbuds-ood-1.png",
+        "sha256": "47a64ebde1445e2b94fbfe18d4ef01d24de94ee83d239d34421c86a8a9cdf004"
+      },
+      {
+        "file": "earbuds-ood-2.png",
+        "sha256": "5d7cf46e5e6b8fb26d6fc64b808105b5be12e356e50160c8dcf4f5813d9e2ad1"
+      }
+    ],
+    "result_sha256": "1a85dd9657b6d4cbac8282bd5141da88a020b8fbccc93ae9259404e860c1d280",
+    "sha256": "8a7f757caa7fe0b02d010a8a83b0813a5a5ed7868eb90a23b756fb6ef9584182"
+  },
+  "letters-ood": {
+    "bytes": 464898,
+    "differences": [],
+    "duration": 14.960000000001706,
+    "frames": 1497,
+    "frames_sha256": "eb1b388577d387c05602beb7547169e6136f57e66929e093e8984f2ab1b9ffc2",
+    "images": [
+      {
+        "file": "letters-ood-0.png",
+        "sha256": "0d1595cbb75142d5b41092b6a205775a333bb1d2da187595200b0f7e34f39d56"
+      },
+      {
+        "file": "letters-ood-1.png",
+        "sha256": "4c5236b95ac76045450fef9a57ac8f70692bdefbe3fe913453c2d0d56e815514"
+      },
+      {
+        "file": "letters-ood-2.png",
+        "sha256": "a7f90bd4bc22e38c56dbe9806cf7e5fe14aef5d736b7776ce0b959d8ab16f4a3"
+      },
+      {
+        "file": "letters-ood-3.png",
+        "sha256": "7e4bb280a974c84e3a748a6b0aeb69de53093ece2f01d60ff33fba73c9e392c9"
+      },
+      {
+        "file": "letters-ood-4.png",
+        "sha256": "08c1e51c616c08a6de2cdb44309ead41c6f0f3b291d065e5cbe5b7e333f15aa9"
+      }
+    ],
+    "result_sha256": "44579e29af44fe86d80c113fcc6b154e04288f46a8fbecc46360b924976ea516",
+    "sha256": "ba576348ecc99b732776a6a79d116f99977cf93eb6df061f2bbcd2aef060047b"
+  },
+  "pens-ood": {
+    "bytes": 232938,
+    "differences": [],
+    "duration": 8.579999999999576,
+    "frames": 859,
+    "frames_sha256": "7d00221a3901447602ddf24cb20b8d26b0864fbca5c2e4bd43ad197bd2e26336",
+    "images": [
+      {
+        "file": "pens-ood-0.png",
+        "sha256": "8884bcec55bd2c231eb666c3a1939cefab9273f57dcee506102ca12a07391a78"
+      },
+      {
+        "file": "pens-ood-1.png",
+        "sha256": "11db5ca05bc9afe4a21aa8964b48814aaad65e3c12ee6a320d63f2455446cf7c"
+      }
+    ],
+    "result_sha256": "48b8711d61e7b5eb80d1dff7cff1020c6f85c1a5296f4e1d733e9bbe88d9ced6",
+    "sha256": "c67e3a460dbc6f10b346ccd4b2032f3146a83d2a42febea7c449eeaa9c54275b"
+  },
+  "shoves-ood": {
+    "bytes": 678972,
+    "differences": [],
+    "duration": 21.999999999998618,
+    "frames": 2201,
+    "frames_sha256": "d0bd679233c07be458fd7fabe9a5807f2b560d2598ebe602e8faf290705013ae",
+    "images": [
+      {
+        "file": "shoves-ood-0.png",
+        "sha256": "ff620be1d85804ed293f0da8a82408fbc7fd11744c722b3ac9657721c2b18060"
+      },
+      {
+        "file": "shoves-ood-1.png",
+        "sha256": "c4050a2f9e099016fa505136c280dc225ccd36a377360b587b68316731a1502e"
+      },
+      {
+        "file": "shoves-ood-2.png",
+        "sha256": "4df740a6760d4cb0b7b8349077624272cfad4ce05676d3f7be9745992f314265"
+      },
+      {
+        "file": "shoves-ood-3.png",
+        "sha256": "f7225344140706cfb237eaee7d8854b7831233aa1b0b125cf5e740e1736383c3"
+      },
+      {
+        "file": "shoves-ood-4.png",
+        "sha256": "d91ceaabb56926119852c5d8d32b2b0a15b79ee075db13dcd254907ee8216255"
+      },
+      {
+        "file": "shoves-ood-5.png",
+        "sha256": "9f9390d9a1f65bf7863855eb58c11ea988ff0a5a125c4b893e7090f2d427898f"
+      },
+      {
+        "file": "shoves-ood-6.png",
+        "sha256": "4bc4074ae71a55c3a1bf8dc8d017b25f952aa2f560a5514f570aa40960c1349b"
+      }
+    ],
+    "result_sha256": "680a0fccd2dfc8f0dffe9d21ccc0d94000d4727e976fed7a68e97257c7b07ba2",
+    "sha256": "d58d6ae5892983ec8f6bd369772501b294302f6d735214c85e71eb0bcfcb69bf"
+  }
+}

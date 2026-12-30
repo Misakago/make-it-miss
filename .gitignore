@@ -32,3 +32,10 @@ public/py-314.0.8/
 public/five/records/
 public/five/results.json
 public/five/stress.json
+public/five/next/
+public/five/frontier/records/
+public/five/frontier/results.json
+public/five/frontier/stress.json
+public/five/frontier/extra.json
+public/five/frontier/paint/
+public/five/frontier/clearance.bin

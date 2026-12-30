@@ -1,0 +1,244 @@
+{
+  "letters-standard": {
+    "sha256": "4fe4f173fdc44499e94f62642c6c8319bc47e874a9add1d98da39b2e3cbf92af",
+    "frames_sha256": "fd19fe248822ab6a5b42720a5e3a7cfccf642c495f1269a0014c2afa8f6fa404",
+    "frames": 1562,
+    "duration": 15.610000000001923,
+    "bytes": 485498,
+    "images": [
+      {
+        "file": "letters-standard-0.png",
+        "sha256": "a268a51e5e9bfeda5286dd4e52b4ec66ebfa6658fea5e82387216b2539b8bd2b"
+      },
+      {
+        "file": "letters-standard-1.png",
+        "sha256": "207486f893cfe8ddee0da409c1f6b441d6d0498673102c533e33cef0f1088006"
+      },
+      {
+        "file": "letters-standard-2.png",
+        "sha256": "465a2fd24aa90e3ed7f4c6f7b13fa50680304b04e224e783ddca3cb2cdf1cd90"
+      },
+      {
+        "file": "letters-standard-3.png",
+        "sha256": "4142b2f44857d239f755d44b98c100ef642dda3607818c6f135a0a13759cac2b"
+      },
+      {
+        "file": "letters-standard-4.png",
+        "sha256": "9cc2802ea581352f6f4dc2cee48fb82305e2a2c9b144afe99f0be684b0bcb068"
+      },
+      {
+        "file": "letters-standard-5.png",
+        "sha256": "91b07c2b960855e4fddff9846162cb2dfa1a79ba1f6e7063892ef59ff8d6b8cf"
+      }
+    ]
+  },
+  "letters-ood": {
+    "sha256": "c9465c6c78864ef2558faf785f37e500d6f194d5af18f2f5f880a0803237a98e",
+    "frames_sha256": "9c3a22f0b31d47babc05c55223f4ca70459a98fe8a99ee667e7d7394c17e2afd",
+    "frames": 1497,
+    "duration": 14.960000000001706,
+    "bytes": 460815,
+    "images": [
+      {
+        "file": "letters-ood-0.png",
+        "sha256": "c46592de7a13a326826ec2bdb9917e896df51050a749362070f107f3a3c77a38"
+      },
+      {
+        "file": "letters-ood-1.png",
+        "sha256": "643dd46d2d9e171d0c007a874afe6fda7aa5724b3ad29d8dc643cbc38487e531"
+      },
+      {
+        "file": "letters-ood-2.png",
+        "sha256": "542b5d78bd339f643e6efcb621e7aba3e9f35f28630c1d88108b135deae40891"
+      },
+      {
+        "file": "letters-ood-3.png",
+        "sha256": "583b7fd213af7147acbaa200920fd4d8854ebeab792658ff2639e8c00e30d652"
+      },
+      {
+        "file": "letters-ood-4.png",
+        "sha256": "6338cc1b6f95342d251a064ad80efb4b234d98fbbdfde90b44f419a7724dcd02"
+      }
+    ]
+  },
+  "cube-standard": {
+    "sha256": "a1aa2b30a392b1c55056e7cedecfaaa823eb1b9fbd88305abb73e4322f1996a9",
+    "frames_sha256": "f5e360d62578bd79eead821670b9fa784e7f047c6c09fb812d82cebf97d51035",
+    "frames": 413,
+    "duration": 4.119999999999755,
+    "bytes": 101902,
+    "images": [
+      {
+        "file": "cube-standard-0.png",
+        "sha256": "bdaa8625739e3e35a80943100fe1604cbe7ca36c70b9127f5501fe2e74893aa6"
+      }
+    ]
+  },
+  "cube-ood": {
+    "sha256": "28e7960f5937f6fb6ace9dacc5a5eb9fa7bb58efb4c27e79d4f2139cc910efff",
+    "frames_sha256": "883f743284dd03e164ac92a1ec3a34237879fada229a03251a8552640ed555c0",
+    "frames": 413,
+    "duration": 4.119999999999755,
+    "bytes": 106759,
+    "images": [
+      {
+        "file": "cube-ood-0.png",
+        "sha256": "a620e4ee6f5af6b6bbf58bdd55e0288b38154e5538867dff71953f80053a3f2c"
+      }
+    ]
+  },
+  "pens-standard": {
+    "sha256": "09388b14697f50c2eb5a252a6f260086ea476657951af6d1b17bb486d9f8fe2e",
+    "frames_sha256": "93c332010e1adf9f43dcabe383ebad3956a6231715cd248e208862f029c074fd",
+    "frames": 859,
+    "duration": 8.579999999999576,
+    "bytes": 225889,
+    "images": [
+      {
+        "file": "pens-standard-0.png",
+        "sha256": "ceee4eb73824f945cdeb735fd2887741ebebd0b6d8cad7f1cbd9a26487616f34"
+      },
+      {
+        "file": "pens-standard-1.png",
+        "sha256": "0973391249c7a78cabe015c46be295a218d5ee446580b76015a92bf4a7369b52"
+      }
+    ]
+  },
+  "pens-ood": {
+    "sha256": "d7831c8587c05080638305b8df9cdd2fc5e9d4c1d41e1047ce9a47396f107b4f",
+    "frames_sha256": "f451b7a0a217b819f7d3e29bf0cbf91819cd57e4949e09ded8eb3d393e9f299e",
+    "frames": 859,
+    "duration": 8.579999999999576,
+    "bytes": 215974,
+    "images": [
+      {
+        "file": "pens-ood-0.png",
+        "sha256": "e2ffda9530622a3226be24e6890ae1c0a0fbe78b3415b5fb5da32e756fcd23d8"
+      },
+      {
+        "file": "pens-ood-1.png",
+        "sha256": "bcbdcc862346349afe05d727c202345613169e61328013a5b9f613b53e0f6087"
+      }
+    ]
+  },
+  "earbuds-standard": {
+    "sha256": "3f34e07ea08206d6401b9e1f1b32f0f38e4314893b3210f1e4977defa1d6e332",
+    "frames_sha256": "53bc0a8af942d565e7e570eca8f6d5f727d98d824320813e44cc0fcf5ca718a8",
+    "frames": 911,
+    "duration": 9.09999999999975,
+    "bytes": 233097,
+    "images": [
+      {
+        "file": "earbuds-standard-0.png",
+        "sha256": "c4fd3576613cd9ec535bf68b75089088a6bf3641d61eb5e5cad6d424dc78da26"
+      },
+      {
+        "file": "earbuds-standard-1.png",
+        "sha256": "07c8a8f840a52fa5bfa937f465180305813569249a966a65ace8db8678e03747"
+      },
+      {
+        "file": "earbuds-standard-2.png",
+        "sha256": "0521d49c6984cd0c26bf42e25b7d4254a7a22f247282ed1911cb7115cca840e5"
+      }
+    ]
+  },
+  "earbuds-ood": {
+    "sha256": "8405064c420699d3e2b26e8bd6a459ddf46c313d5bfe73443268006c3ec29b96",
+    "frames_sha256": "bb19bc47c6aca9d7a6d08d5696f9aac6db1dd64971790ca679a3bbc9039e7b3d",
+    "frames": 911,
+    "duration": 9.09999999999975,
+    "bytes": 232282,
+    "images": [
+      {
+        "file": "earbuds-ood-0.png",
+        "sha256": "d4da33efe001ea1e3dfbeebd3349701f3b33774841cfb3b873cea4347c66839d"
+      },
+      {
+        "file": "earbuds-ood-1.png",
+        "sha256": "68db0463ba23bbb1338f0a217701b344fb380ecc2e3e51dafe220c932714b68e"
+      },
+      {
+        "file": "earbuds-ood-2.png",
+        "sha256": "fc0fcc85e734589cc5b4981182aebeb5858307d03e9051fd7449f34f62711a83"
+      }
+    ]
+  },
+  "shoves-standard": {
+    "sha256": "bec5bf8db026e313f3fccbec111954c4d5b541a675464ab5b1ca0218f18f9db6",
+    "frames_sha256": "4bb2ae49ee5256abe4beb4d6456aa65ba46a3643969e22035e225e18dc7b260d",
+    "frames": 2266,
+    "duration": 22.649999999998258,
+    "bytes": 705551,
+    "images": [
+      {
+        "file": "shoves-standard-0.png",
+        "sha256": "a268a51e5e9bfeda5286dd4e52b4ec66ebfa6658fea5e82387216b2539b8bd2b"
+      },
+      {
+        "file": "shoves-standard-1.png",
+        "sha256": "207486f893cfe8ddee0da409c1f6b441d6d0498673102c533e33cef0f1088006"
+      },
+      {
+        "file": "shoves-standard-2.png",
+        "sha256": "928853b0ff391c4775039bba8451454b50229e4707fedc35c138e741f237d487"
+      },
+      {
+        "file": "shoves-standard-3.png",
+        "sha256": "c6c3f552a43878fa9d1a67ebcdbaecb75f9cc21d24a419b91634f9af8d433212"
+      },
+      {
+        "file": "shoves-standard-4.png",
+        "sha256": "21baf90e99aa4d1ac5de6486e9a55048933fdef8fba9d8cde2e330853fbc03bd"
+      },
+      {
+        "file": "shoves-standard-5.png",
+        "sha256": "391e8b3ee667beb230928d8c2063a297ce39cc15d569652d53f026cbde8e7a1c"
+      },
+      {
+        "file": "shoves-standard-6.png",
+        "sha256": "a0996f30e7363b97cdc09ecab6b826f10d4dc1463c32b0fe516244b93d475dc6"
+      },
+      {
+        "file": "shoves-standard-7.png",
+        "sha256": "dae600c3231794929c8d79ef61f7af80b677b47d50eb8b2f42eca15418dd5226"
+      }
+    ]
+  },
+  "shoves-ood": {
+    "sha256": "5986dee54f5af2f18f3c8d9aea8081de8f29038f0175de50583558ad4569af53",
+    "frames_sha256": "58795ee78e2f934941e731faa503a6f7cd766a68bc64403d93a289cf82355050",
+    "frames": 2201,
+    "duration": 21.999999999998618,
+    "bytes": 678174,
+    "images": [
+      {
+        "file": "shoves-ood-0.png",
+        "sha256": "c46592de7a13a326826ec2bdb9917e896df51050a749362070f107f3a3c77a38"
+      },
+      {
+        "file": "shoves-ood-1.png",
+        "sha256": "3d6034314e59f6e01f3096960101514848d09ffbfa60b29aeb5b4eddae1b45fc"
+      },
+      {
+        "file": "shoves-ood-2.png",
+        "sha256": "cf25b5410657943c60414bfc864373be77d0f16d9e80117c54f1bf85bf73161e"
+      },
+      {
+        "file": "shoves-ood-3.png",
+        "sha256": "bf42a62535675e5740b74a385d5ea3ea3481d81cfaa05276f3cb293f712600ea"
+      },
+      {
+        "file": "shoves-ood-4.png",
+        "sha256": "e2e5f25c6893efd9cb825585c4feea750a36517094c19ecf9b9dba1414711887"
+      },
+      {
+        "file": "shoves-ood-5.png",
+        "sha256": "284342488e1229f11c21e2eaa6aed30f4f172a7026f9088ba46a5b30a0f5d634"
+      },
+      {
+        "file": "shoves-ood-6.png",
+        "sha256": "3d4c7e2ab1489ca593dd1335cd8dcb9d9534a620a3703acd7e20a445026b4188"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+.editionTitle,.lessonLinks,.editionTitle label{display:flex;align-items:center}
+.editionTitle{gap:7px;position:relative;width:fit-content}
+.editionTitle label{color:var(--muted);justify-content:center}
+.editionTitle select{opacity:0;position:absolute;inset:0;width:100%;height:100%;min-height:44px;cursor:pointer}
+.editionTitle:focus-within{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.editionTitle label .symbol{height:25px;width:25px}
+.lessonLinks{gap:10px}
+.challengeActions{display:flex;align-items:center;gap:2px 8px;flex-wrap:wrap;grid-column:1/-1}
+.challengeActions button{min-height:44px;font-size:.87rem;gap:5px;color:var(--accent);font-weight:555;flex:1;min-width:fit-content}
+.challengeActions svg{height:18px;width:18px}
+.challengeActions button:hover span{text-decoration:underline}
+.challengeActions:has(button:not([hidden]))+.download{padding-top:0;min-height:0}
+#console.fallback .challengeActions,.challengeActions:not(:has(button:not([hidden]))){display:none}
+#studyMobile{display:none}
+.chooseDraw{margin-bottom:14px;max-width:32rem}
+.chooseDraw[role=group] button{font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:6px 2px}
+.chooseDraw[role=group] button span+span{font-size:.8rem;font-weight:450}
+.chooseDraw[role=group] button:focus-visible{outline-offset:-4px}
+.linkCase{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:12px}
+.linkCase md-text-button{margin-inline-start:-6px}
+.whichTask{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.88rem}
+.whichTask select{font:inherit;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--md-sys-color-outline);border-radius:12px;min-height:44px;padding:6px 10px;max-width:75%}
+@media(max-width:1060px){
+  .titlebar h1{font-size:clamp(1.68rem,3vw,2rem)}
+  .lessonLinks{gap:0}
+}
+@media(max-width:850px){
+  .titlebar .lessonLinks{display:none}
+  #studyMobile{display:flex;gap:6px;min-height:44px}
+  .titlebar h1{font-size:clamp(1.55rem,5.8vw,2rem)}
+  .titlebar .editionTitle{gap:2px}
+  .editionTitle label .symbol{height:22px;width:22px}
+  .editionTitle select{top:50%;transform:translateY(-50%)}
+}
+@media(max-width:470px){
+  .chooseDraw[role=group] button{font-size:.8rem;line-height:1.3;text-wrap:balance}
+}

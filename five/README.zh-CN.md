@@ -1,10 +1,26 @@
-# 一份 4,050 字节的 RGB 机械控制程序
+# 一份程序，五项纯 RGB 机械操作任务
+
+## 三轮独立盲测
+
+每轮都在公开随机数产生前发布策略和评测规则。五项任务各有常规、额外起始位扰动两种开局，每组 5,000 局。所有组共用同一份冻结程序，独立要求超过 99%。各轮开局不同，不能用总分之差衡量一次改写的作用。
+
+| 版本 | 主测通过数 | 十组最低成功率 | Codex 根据失败做的修改 |
+| --- | ---: | ---: | --- |
+| [4,050 字节](policy.py) | [49,999 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=1&lang=zh-CN&results=1) | 99.98% | [每次放下字母后重新观察](history/) |
+| [4,405 字节](next/) | [49,999 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=2&lang=zh-CN&results=1) | 99.98% | [按色相拆开相贴的笔画](https://make-it-miss.togetherconsider.workers.dev/five/miss/?lang=zh-CN) |
+| [4,740 字节](frontier/) | [50,000 / 50,000](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=zh-CN&results=1) | 100.00% | [从轮廓辨别耳机](https://make-it-miss.togetherconsider.workers.dev/five/dots/?lang=zh-CN)，优先选择较空的落点，用可见细线校准画面 |
+
+[预先选定的五个开局](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=zh-CN&take=1&task=cube) · [自己选推力方向](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=zh-CN&task=shoves&mode=shifted&seed=41783&push=45%2C-60) · [三轮完整离线核验包](https://github.com/Misakago/make-it-miss/releases/download/v3.0.0/three-draws-audit.zip)
+
+第三版[另测 4,000 局](frontier/SUPPLEMENT.md)，加宽推力方向或把耳机声孔涂白的两项测试全部通过。另一组[相机校准对照](frontier/evidence/stress/summary.json)中，画面额外平移 3 毫米并旋转 ±0.6° 后，魔方失手 4 次，耳机失手 3 次。这些结果与主测、已知样本回归分开计算。
+
+## 第一轮的 4,050 字节策略
 
 [读完整策略](policy.py) · [开发记录与失败复现](history/README.md) · [预登记文件](registration.json) · [英文技术说明](README.md)
 
 这项实验回应 [Jiayi Weng 的机械臂挑战](https://x.com/Trinkle23897/status/2137792253796175998)及[追加的初始位置扰动检查](https://x.com/Trinkle23897/status/2138156935421755597)。任务来自 [RoboParty 的 INTACT-Zero 演示](https://roboparty.github.io/INTACT-Zero/)。我们从演示识别任务，自建 MuJoCo 场景、双夹爪和裁判。没有用示教轨迹训练，也没有调用在线模型。结果仅适用于这套仿真，尚无真机验证和原作者认证。
 
-## 正式结果
+## 第一轮正式结果
 
 [在线体验](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN) · [对比第一轮改写](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN&learn=1) · [逐局查证](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN&results=1) · [下载完整评测包](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-audit.zip)
 
@@ -43,7 +59,7 @@
 | JEPA 排列 | 字母颜色打乱、平面任意角度。每个都必须被两侧夹垫提起，位置误差不超过 5 毫米、偏航不超过 5°，松手后静稳。 |
 | 魔方转面 | 双手分别支撑下层和旋转上层，至少 70° 转动发生在四指同时受力时。最终 +90°，误差不超过 3°。模拟单面转动，没有求解整个魔方。 |
 | 双笔竖插 | 两支笔起初平躺，分别提离桌面 50 毫米以上，转直后插进同一个可移动、无隔板的笔筒。两支笔接触内底，倾角均低于 15°，释放后同时静稳。 |
-| 耳机入盒 | 根据镜像形状和声孔区分左右，插对两个孔，位置误差小于 4 毫米、深度误差小于 1.8 毫米、角度误差小于 9°。双耳先入座，再推合无驱动的盖子。盒体在随机位置固定。 |
+| 耳机入盒 | 根据镜像形状和声孔区分左右，插对两个孔，位置误差小于 4 毫米、深度误差小于 1.8 毫米、角度误差小于 9°。盖子首次低于 70° 前，必须出现双耳入座、夹爪脱离接触且盖角大于 80° 的状态。还要有机械手碰盖记录，最后无接触稳定合盖至少 0.35 秒，角度误差小于 3°。盒体在随机位置固定，盖子无驱动。 |
 | 摆好后被推乱 | 两个已放好的不同字母各受一次 40 毫秒外力，时机、方向和大小随机。实测位移均须至少 20 毫米，推后清除旧抓取记录，重新抓起并复位。 |
 
 五项各测常规和起始位置额外扰动。第五项在两个分组里都有两次执行中推力。另有夹垫摩擦、光照、相机外参以及特定物体尺寸、质量变化。所有任务逐 2 毫秒检测双臂互撞、碰桌与超过 2 毫米的穿透。每局限 64 张图、96 条指令、45 秒模拟时间，另静置 0.6 秒。超时、运行错误、物理异常计失败。

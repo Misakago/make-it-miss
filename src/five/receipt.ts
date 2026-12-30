@@ -1,6 +1,8 @@
 import {strToU8,zlibSync,zipSync,type Zippable} from 'fflate'
-import policy from '../../five/policy.py?raw'
-import {path,type Meta,type Example} from './model'
+import {source as controller} from './controllers'
+import {editions,identify,firstTakes} from './edition'
+import type {Meta,Example} from './model'
+import {traceJSON} from './trace-json'
 
 const W=1040,H=768,RGB=W*H*3,MOVE=57
 
@@ -104,15 +106,7 @@ physical success or authenticate the source of the archive.
 
 const nativeNote=`Native MuJoCo development example
 
-Extract this ZIP. From a checkout of the Make It Miss repository with the
-pinned native environment in five/requirements.txt, run the following command
-using the path to the extracted folder.
-
-python five/replay.py --pixels "path/to/folder"
-
-This runs the repository's policy.py on the saved photos and checks the
-recorded digests without running the physics simulator. Use the frozen
-five-prereg-1 revision of the repository to match this program.
+This trace illustrates the program. It is outside the registered draws.
 
 `
 const webNote=`Local browser run
@@ -122,18 +116,54 @@ simulation result. The control program ran in Pyodide. Rendering, image
 processing and numerical libraries can differ from the native benchmark.
 A native re-execution may therefore produce different command bytes and
 fail the strict replay check. This run is outside the registered evaluation.
+The optional challenge field records a change to the simulated environment.
+"shell" matches the two speaker disks to their shells and "wide" widens
+both push angles to ±60 degrees. "aim:a,b" sets the two push angles in
+degrees, with zero pointing toward negative Y and positive angles toward
+positive X. The policy receives none of these settings. Only accepted commands are exported.
+An error before the first valid command can produce an empty actions.bin.
+
+For a byte-for-byte check with the same Python and vision libraries as
+the browser, see tools/five/WASM.md. Run the first command once if the
+seven pinned dependencies are missing. The second command works offline.
+
+node tools/five/wasm_receipt.mjs --fetch
+node tools/five/wasm_receipt.mjs "episode.zip"
 
 `
 
 export async function downloadReceipt(meta:Meta,example:Example|undefined,frames:Uint8Array[]):Promise<void>{
   const {result,views,actions}=meta
-  const source=strToU8(policy)
+  const id=identify(result.policy_sha256)
+  const replay=meta.source_row_sha256
+  const source=strToU8(controller(id)),path=replay?firstTakes:editions[id].examples
   if(await sha(source)!==result.policy_sha256)throw Error('The selected recording uses a different policy')
   if(!!example===!!meta.local||result.views!==views.length||result.moves!==actions.length||
     (example?.images.length??frames.length)!==views.length||!views.length||views.length>64||actions.length>96)
     throw Error('Incomplete recording')
   const commands=pack(actions)
-  const files:Zippable={'README.txt':strToU8((example?nativeNote:webNote)+protocol),
+  const note=replay?`First shifted trial, index 0, fresh native reconstruction.
+Original row SHA-256: ${replay}
+Differences from that row: ${example?.differences?.join(', ')||'none'}.
+The original result remains authoritative. Check the archived record at
+https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1&cell=${result.task}-ood&trial=1
+
+`:example?nativeNote:webNote
+  const instructions=`Draw ${id} · ${editions[id].bytes} bytes
+
+${note}To check this ZIP, use a checkout of https://github.com/Misakago/make-it-miss
+(v3.0.0 or later) and the pinned environment in five/requirements.txt.
+Run from the repository root, supplying the original ZIP path.
+
+python -B tools/five/receipt.py "episode.zip"
+
+The checker compares the bundled program with a registered source and
+runs that local code on the stored RGB frames without a simulator. It checks
+commands and digests, including the specific pre-motion rejection in the
+4,405-byte shell experiment. It cannot verify the physical outcome.
+
+`
+  const files:Zippable={'README.txt':strToU8(instructions+protocol),
     'policy.py':source,'actions.bin':commands}
   const images=[]
   for(let i=0;i<views.length;i++){
@@ -157,17 +187,18 @@ export async function downloadReceipt(meta:Meta,example:Example|undefined,frames
   if(example&&(!('action_sha256' in result)||result.action_sha256!==await sha(commands)))
     throw Error('Motor command digest mismatch')
   const control={
-    origin:example?'native-development':'browser',
+    origin:replay?'native-reconstruction':example?'native-development':'browser',
+    ...(replay?{source_row_sha256:replay,index:0,differences:example?.differences}:{}),
     frames_s:views,images,
     action_fields:['time_s','arm','x_m','y_m','z_m','yaw_rad','gap_m','duration_s','roll_rad'],
     actions,
   }
-  files['record.json']=strToU8(JSON.stringify(record,null,2)+'\n')
-  files['control.json']=strToU8(JSON.stringify(control,null,2)+'\n')
+  files['record.json']=strToU8(traceJSON(record)+'\n')
+  files['control.json']=strToU8(traceJSON(control)+'\n')
   // The PNGs are already deflated. Avoid a second compression pass.
   const archive=zipSync(files,{level:0})
   const link=document.createElement('a')
-  link.download=['five',result.task,result.shifted?'ood':'standard',result.seed].join('-')+'.zip'
+  link.download=[id===1?'five':'five-v'+id,result.task,result.shifted?'ood':'standard',...(result.challenge?[result.challenge.replace(/[:,]/g,'_')]:[]),result.seed].join('-')+'.zip'
   link.href=URL.createObjectURL(new Blob([archive],{type:'application/zip'}))
   document.body.append(link)
   try{link.click()}finally{

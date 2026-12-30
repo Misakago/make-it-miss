@@ -1,5 +1,5 @@
 import {gunzipSync} from 'fflate'
-import registration from '../../five/registration.json'
+import {editions,identify} from './edition'
 import type {Result} from './model'
 
 export interface Trial extends Omit<Result,'seconds'|'penetration_mm'|'score'> {
@@ -13,6 +13,7 @@ export interface Trial extends Omit<Result,'seconds'|'penetration_mm'|'score'> {
   action_sha256:string
   trace_sha256:string
   row_sha256:string
+  intervention?:{planned?:[number,number,number,number][],original_rgba?:string,shell_rgba?:string}
 }
 type Summary={n:number,success:number,rows_sha256:string,gzip_sha256:string}
 const maxGzip=8*1024*1024, maxRaw=16*1024*1024
@@ -27,9 +28,10 @@ async function sha(bytes:Uint8Array<ArrayBuffer>){
 }
 
 function checkSummary(cell:string,s:Summary,policy:string){
-  const plan=registration.primary
-  check(plan.cells.includes(cell)&&policy===plan.files['policy.py'],'cell or program')
-  check(s.n===plan.per_cell&&count(s.success,s.n)&&digest(s.gzip_sha256)&&digest(s.rows_sha256),'summary')
+  const id=identify(policy),plan=editions[id].plan,extra=cell.startsWith('extra-')
+  check((extra?id===3&&/^extra-(shoves|earbuds)-(standard|ood)$/.test(cell):plan.cells.includes(cell))&&
+    policy===plan.files['policy.py'],'cell or program')
+  check(s.n===(extra?1000:plan.per_cell)&&count(s.success,s.n)&&digest(s.gzip_sha256)&&digest(s.rows_sha256),'summary')
 }
 
 // Python hashes sorted, compact JSON with its final newline. Keep the original
@@ -53,7 +55,7 @@ export async function verifyCell(bytes:Uint8Array<ArrayBuffer>,cell:string,summa
   check(raw.length===size&&await sha(raw)===summary.rows_sha256,'uncompressed digest')
   const lines=new TextDecoder('utf-8',{fatal:true}).decode(raw).split('\n')
   check(lines.pop()===''&&lines.length===summary.n,'row count')
-  const [task,mode]=cell.split('-')
+  const [task,mode]=cell.replace(/^extra-/,'').split('-')
   const rows:Trial[]=[],seeds=new Set<number>()
   let success=0
   for(let i=0;i<lines.length;i++){
@@ -62,6 +64,12 @@ export async function verifyCell(bytes:Uint8Array<ArrayBuffer>,cell:string,summa
     check(index===i&&row.task===task&&shifted===(mode==='ood')&&row.policy_sha256===policy&&
       Number.isSafeInteger(seed)&&seed>=1_000_000&&!seeds.has(seed)&&!('mode' in row),'input at '+i)
     seeds.add(seed)
+    if(cell.startsWith('extra-')){
+      const plan=row.intervention?.planned
+      check(task==='shoves'?plan?.length===2&&plan.every(p=>Array.isArray(p)&&p.length===4&&p.every(Number.isFinite))
+        :digest(row.intervention?.shell_rgba)&&digest(row.intervention?.original_rgba)&&
+          row.intervention?.shell_rgba!==row.intervention?.original_rgba,'intervention at '+i)
+    }else check(!('intervention' in row),'unexpected intervention at '+i)
     check([row.action_sha256,row.rgb_sha256,row.trace_sha256,row.row_sha256].every(digest),'digests at '+i)
     check(typeof ok==='boolean'&&typeof score?.ok==='boolean'&&(error===null||typeof error==='string')&&
       count(views,64)&&count(moves,96)&&(!moves||views>0),'status at '+i)
@@ -88,7 +96,7 @@ export async function verifyCell(bytes:Uint8Array<ArrayBuffer>,cell:string,summa
 
 export async function readCell(cell:string,summary:Summary,policy:string):Promise<Trial[]>{
   checkSummary(cell,summary,policy)
-  const response=await fetch('/five/records/'+cell+'.bin',{mode:'same-origin',redirect:'error'})
+  const response=await fetch(editions[identify(policy)].folder+'records/'+cell+'.bin',{mode:'same-origin',redirect:'error'})
   check(response.ok&&response.body&&Number(response.headers.get('content-length'))<=maxGzip,'response')
   const reader=response.body!.getReader()
   const chunks:Uint8Array<ArrayBuffer>[]=[]

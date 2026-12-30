@@ -1,16 +1,18 @@
-[![A pair of grippers turn one face of a cube. Five tasks, 4,050 bytes, RGB only.](public/five/cover.jpg)](https://make-it-miss.togetherconsider.workers.dev/five/)
+[![The white earbuds have lost the two dark dots the old program relied on.](public/five/frontier/social.jpg)](https://make-it-miss.togetherconsider.workers.dev/five/dots/)
 
-# Five tasks in 4,050 bytes
+# Five tasks in 4,740 bytes
 
-**[Try the five tasks](https://make-it-miss.togetherconsider.workers.dev/five/)** · [简体中文](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN) · [繁體中文](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-TW) · [日本語](https://make-it-miss.togetherconsider.workers.dev/five/?lang=ja) · [한국어](https://make-it-miss.togetherconsider.workers.dev/five/?lang=ko)
+**[Try it in your browser](https://make-it-miss.togetherconsider.workers.dev/five/?v=3)** · [简体中文](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=zh-CN) · [繁體中文](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=zh-TW) · [日本語](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=ja) · [한국어](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&lang=ko)
 
-Push two of the letters in **JEPA** out of place. The first version failed every one of 32 development trials. After inspecting the misses, Codex changed the loop to look again and pick up the misplaced pieces. It recovered 31. [Watch those two programs side by side](https://make-it-miss.togetherconsider.workers.dev/five/?learn=1).
+Paint the two dark dots on a pair of earbuds white. The robot goes from **128/128 to 0/128**. It never even moves. [Change the paint yourself](https://make-it-miss.togetherconsider.workers.dev/five/dots/).
 
-Eight prototypes led to [one Python policy](five/policy.py). We froze it before a public random draw. It passed **49,999 of 50,000 MuJoCo trials**, with **99.98% or better in every group**. The five tasks each have standard and shifted starts. No task ID, depth, demonstrations or learned weights. This is our own calibrated simulation with Cartesian grippers.
+Codex rewrote the controller to measure the outline and the offset of the stem. **128/128** on the same layouts, then **2,000/2,000** on new white pairs. [See the failures, the code change and the new tests](five/frontier/).
 
-[Watch 16 seconds](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-tasks.mp4) · [Inspect every result](https://make-it-miss.togetherconsider.workers.dev/five/?results=1) · [Find a miss](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=shoves-standard&trial=1372) · [Freeze the camera](https://make-it-miss.togetherconsider.workers.dev/five/?ablation=1) · [Run the audit kit](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-audit.zip) · [Methods and limitations](five/README.md)
+The [same RGB-only Python program](five/frontier/policy.py) passed all 5,000 standard and all 5,000 shifted starts **on each of five tasks** in our own MuJoCo setup. [Inspect all ten groups](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&results=1). When we shifted the camera image further in a separate diagnostic, it failed seven times. We kept those cases too.
 
-This is a [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/) experiment responding to [Jiayi Weng](https://x.com/Trinkle23897/status/2137792253796175998). The tasks are based on [RoboParty’s INTACT-Zero demonstrations](https://roboparty.github.io/INTACT-Zero/). The [original throwing experiment](https://make-it-miss.togetherconsider.workers.dev/) remains available below.
+[Watch all five first takes](https://github.com/Misakago/make-it-miss/releases/download/v3.0.0/first-take.mp4) · [See a miss that changed the code](https://make-it-miss.togetherconsider.workers.dev/five/miss/) · [Choose both pushes](https://make-it-miss.togetherconsider.workers.dev/five/?v=3&task=shoves&mode=shifted&seed=41783&push=45%2C-60) · [Audit three independent draws](https://github.com/Misakago/make-it-miss/releases/download/v3.0.0/three-draws-audit.zip) · [Methods](five/README.md)
+
+This is a [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/) experiment responding to [Jiayi Weng](https://x.com/Trinkle23897/status/2137792253796175998). The tasks come from [RoboParty’s INTACT-Zero demonstrations](https://roboparty.github.io/INTACT-Zero/). The controller gets RGB images and sends motion targets to two Cartesian grippers in a calibrated workspace. No task labels, demonstration trajectories or learned weights. [What the simulator simplifies](five/frontier/SCOPE.md) · [The original throwing experiment](https://make-it-miss.togetherconsider.workers.dev/)
 
 ---
 

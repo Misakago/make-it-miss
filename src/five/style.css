@@ -69,7 +69,7 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:non
 h1{font-size:clamp(2rem,3.25vw,3.05rem);font-weight:640;line-height:1.12;letter-spacing:-.058em}
 :lang(zh) h1,:lang(ja) h1,:lang(ko) h1{letter-spacing:-.036em}
 .titlebar p{margin-top:9px;font-size:clamp(.95rem,1.28vw,1.105rem);letter-spacing:-.014em}
-#learn{--md-filled-tonal-button-container-height:46px;--md-filled-tonal-button-container-color:var(--tint);--md-filled-tonal-button-label-text-color:var(--accent);--md-filled-tonal-button-icon-color:var(--accent)}
+#repair{--md-filled-tonal-button-container-height:46px;--md-filled-tonal-button-container-color:var(--tint);--md-filled-tonal-button-label-text-color:var(--accent);--md-filled-tonal-button-icon-color:var(--accent)}
 #console{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,374px);grid-template-rows:auto 1fr;column-gap:clamp(20px,2.3vw,35px);align-items:stretch}
 .stage{min-width:0;grid-area:1/1/3/2;align-self:stretch;display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--hair)}
 .viewport{background:var(--scene);overflow:hidden;position:relative;isolation:isolate;min-height:clamp(410px,54vh,620px);flex:1}
@@ -141,10 +141,11 @@ h1{font-size:clamp(2rem,3.25vw,3.05rem);font-weight:640;line-height:1.12;letter-
 .switch button[aria-pressed=true] svg{display:block}
 #run{display:flex;width:100%;margin-top:14px;--md-filled-button-container-height:51px;--md-filled-button-label-text-size:1rem;--md-filled-button-label-text-weight:580;min-height:49px}
 #runText{overflow-wrap:anywhere}
+#runSeed{font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:8px;text-align:center}
 .download{color:var(--muted);font-size:.78rem;line-height:1.5;padding:11px 5px 0;min-height:49px}
-.download button,#studyMobile{font-size:.92rem;color:var(--accent);font-weight:580;min-height:44px}
+.download button,#repairMobile{font-size:.92rem;color:var(--accent);font-weight:580;min-height:44px}
 .download:has(button:not([hidden])){text-align:center;padding-top:5px}
-#mobileHint,#studyMobile{display:none}
+#mobileHint,#repairMobile{display:none}
 footer{flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:.81rem;line-height:1.3;padding:18px 2px max(20px,env(safe-area-inset-bottom))}
 footer a{min-height:44px}
 #notice{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:14px 22px;background:var(--ink);color:var(--card);z-index:9;border-radius:18px;font-size:.95rem;max-width:min(480px,90vw);overflow-wrap:anywhere;width:max-content}
@@ -217,6 +218,9 @@ video::cue{font-family:Inter,system-ui,sans-serif;font-size:90%;background:#070b
 #trialPeek .sheetActions{gap:5px 12px}
 .cellRate{display:inline-flex;flex-direction:column;width:100%;align-items:flex-end;gap:0;padding:9px 5px 9px 1px;border-radius:13px;color:var(--accent)}
 .cellRate[aria-expanded=true]{background:var(--tint)}
+.extraRate{display:inline-flex;min-height:44px;width:100%;justify-content:flex-end;align-items:center;color:var(--accent);border-radius:12px;font-weight:565;white-space:nowrap}
+.extraRate:hover,.extraRate[aria-expanded=true]{background:var(--tint)}
+#expandedStudy td,#extraGroups td{padding-block:1px}
 #trialPeek{margin:0 0 18px;background:var(--page);padding:18px;border-radius:20px;scroll-margin-block:12px}
 #trialPeek:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 #trialPeek summary small{color:var(--muted);font-family:var(--mono)}
@@ -270,7 +274,7 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .titlebar{padding:21px 1px 16px}
   .titlebar p{margin-top:5px}
   h1{font-size:clamp(1.85rem,5.5vw,2.35rem)}
-  #learn{display:none}
+  #repair{display:none}
   #console{display:flex;flex-direction:column}
   #rail{order:-1;display:flex;gap:7px;align-items:center;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding:0 0 10px}
   .item{flex:none;margin:0}
@@ -283,11 +287,11 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   #mobileHint{grid-column:1/-1;display:block;font-size:.93rem;line-height:1.45;padding:0 4px;margin-bottom:3px}
   #run{margin:0;min-height:46px;--md-filled-button-container-height:46px;--md-filled-button-label-text-size:.96rem}
   .download{padding:0;text-align:center;min-height:0;grid-column:1/-1}
-  #studyMobile{display:flex;gap:0;white-space:nowrap;font-size:.86rem;flex-shrink:0;margin:-5px -6px -4px 0}
+  #repairMobile{display:flex;gap:0;white-space:nowrap;font-size:.86rem;flex-shrink:0;margin:-5px -6px -4px 0}
   .titlebar>div{width:100%}
   .subhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
   .subhead p{margin-top:0;line-height:1.42;text-wrap:balance}
-  #studyMobile .symbol{height:20px;width:20px}
+  #repairMobile .symbol{height:20px;width:20px}
   footer{margin-top:18px;border-top:1px solid var(--hair)}
   #console:is(:fullscreen,.expand) .viewport{flex:1 1 0;height:auto}
 }
@@ -318,12 +322,13 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .run{display:flex;flex-direction:column;gap:10px;margin-top:13px}
   #mobileHint{font-size:.9rem;margin-bottom:1px}
   #run{width:100%}
-  #studyMobile{align-self:center}
+  #repairMobile{align-self:center}
   .download{font-size:.73rem;text-align:left;padding:0 5px}
   .switch button{font-size:.86rem}
   footer{gap:4px 15px;font-size:.77rem;padding:8px 0 18px}
-  footer span{display:none}
+  footer>span{display:none}
   footer{justify-content:space-between;gap:0 12px}
+  footer #watch{gap:4px}
   footer .flex{display:none}
   #watch{font-size:.77rem}
   #counts th:first-child{width:39%}
@@ -375,7 +380,7 @@ details summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .topbar nav>*{transform:scale(.92);margin-left:-4px}
   .metadata{gap:7px}
   #moves{display:none}
-  #studyMobile{font-size:.8rem}
+  #repairMobile{font-size:.8rem}
   .subhead p{font-size:.835rem}
   .titlebar{padding:16px 0}
   h1{font-size:1.65rem}

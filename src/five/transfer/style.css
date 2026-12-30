@@ -1,0 +1,33 @@
+.transferSheet .contents>p:first-child{margin-top:0}
+.transferSheet .compareEdits{max-width:31rem;margin:0 auto 15px}
+.compareEdits button{padding-inline:10px;min-height:44px}
+.pushTimeline{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 18px}
+.pushTimeline div{font-size:.82rem;font-variant-numeric:tabular-nums;text-align:center;line-height:1.55;background:var(--sub);padding:7px 4px;border-radius:12px}
+.pushTimeline span{white-space:nowrap;display:inline-block;padding:0 .35rem}
+.transferLead,.pairStats,.pairStats span{display:flex;align-items:center}
+.transferLead{justify-content:space-between;gap:9px 15px;flex-wrap:wrap;padding:8px 0 12px}
+.transferLead strong{font-size:1.62rem;letter-spacing:-.048em;font-weight:640;line-height:1.25}
+.transferLead small{font-size:.84rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.pairStats{flex-wrap:wrap;gap:7px 13px;font-size:.82rem}
+.pairStats span{gap:5px;color:var(--ink)}
+.pairStats span::before{content:'';width:9px;height:9px;border-radius:3px;background:var(--swatch)}
+.transferSheet .gains{--swatch:var(--accent)}
+.transferSheet .losses{--swatch:var(--rp-warn)}
+.transferSheet .neither{--swatch:var(--muted)}
+.transferSheet .both{--swatch:color-mix(in srgb,var(--muted) 34%,var(--sub))}
+.transferSheet .contents .promptPair{text-align:center;margin:8px 0 9px;font-size:.87rem}
+.transferSheet .rpSwitch{max-width:485px}
+.transferSheet .rpSwitch button{min-height:40px}
+#transferBack svg{transform:rotate(180deg)}
+#pairMap{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin:12px 0 18px}
+#pairMap i{background:var(--swatch);aspect-ratio:1;border-radius:23%}
+#pairMap .point{outline:2px solid var(--ink);outline-offset:1px}
+#peekPair{min-height:25px;font-size:.89rem;margin-top:8px}
+#pairJson{font-size:.8rem;line-height:1.5;max-height:250px}
+@media(max-width:560px){
+  .transferLead{display:block;padding:0 0 5px}
+  .pairStats{display:grid;grid-template-columns:repeat(2,auto);gap:5px 14px;margin:10px 0 5px}
+  .transferSheet .rpSwitch button{font-size:.76rem;line-height:1.25;text-wrap:balance}
+  .transferSheet .contents .promptPair{font-size:.81rem}
+  #pairMap{grid-template-columns:repeat(20,1fr)}
+}
