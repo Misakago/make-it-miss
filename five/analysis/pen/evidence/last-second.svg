@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="1160" height="760" role="img" aria-labelledby="title detail">
+<title id="title">Why two upright markers missed the stability requirement</title>
+<desc id="detail">The red marker last exceeded both speed limits at 8.32 seconds. The clock reached 0.25 of the required 0.30 seconds.</desc>
+<rect width="1160" height="760" rx="18" fill="#fafbf9"/>
+<g font-family="Inter,Arial,sans-serif" fill="#142639">
+<text x="40" y="48" fill="#142639" font-size="31" font-weight="700" text-anchor="start">The last second in the cup</text>
+<text x="40" y="83" fill="#526474" font-size="19" font-weight="500" text-anchor="start">Red marker   /   Shifted start #4279   /   One sample every 10 ms</text>
+<text x="1100" y="48" fill="#a53c13" font-size="30" font-weight="700" text-anchor="end">250 of 300 ms</text>
+<text x="1100" y="83" fill="#526474" font-size="18" font-weight="500" text-anchor="end">Continuous stability at the end</text>
+<path d="M40 107L1120 107" stroke="#c7d1d5" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="850" y="158" width="250" height="532" fill="#d9f2e9"/>
+<text x="500" y="140" fill="#526474" font-size="17" font-weight="600" text-anchor="middle">7.98 s · Last move ends</text>
+<text x="830" y="140" fill="#a53c13" font-size="17" font-weight="700" text-anchor="end">8.32 s · Last breach</text>
+<text x="870" y="140" fill="#036953" font-size="17" font-weight="700" text-anchor="start">Stable from 8.33 s</text>
+<text x="100" y="179" fill="#142639" font-size="20" font-weight="700" text-anchor="start">Linear speed  ·  mm/s</text>
+<text x="84" y="199" fill="#526474" font-size="16" font-weight="500" text-anchor="end">50</text>
+<text x="84" y="306" fill="#526474" font-size="16" font-weight="500" text-anchor="end">0</text>
+<text x="84" y="263.2" fill="#a53c13" font-size="17" font-weight="700" text-anchor="end">20</text>
+<path d="M100 193L1100 193" stroke="#dce3e6" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M100 300L1100 300" stroke="#c7d1d5" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M500 187L500 300" stroke="#84939d" stroke-width="1.4" stroke-dasharray="3 5"/>
+<path d="M840 187L840 300" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M100 257.2L1100 257.2" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M100 234.94L110 212.43L120 220.75L130 243.15L140 264.78L150 285.97L160 293.02L170 271.92L180 250.47L190 228.41L200 208.95L210 233.21L220 255.29L230 276.79L240 298.0L250 280.82L260 259.41L270 237.48L280 214.78L290 231.51L300 253.87L310 275.63L320 297.08L330 281.51L340 259.86L350 237.72L360 214.8L370 240.61L380 262.91L390 284.73L400 293.65L410 271.95L420 249.89L430 227.21L440 235.17L450 257.76L460 279.77L470 298.48L480 276.71L490 254.66L500 232.03L510 239.26L520 261.96L530 284.17L540 293.81L550 271.72L560 249.28L570 229.58L580 253.68L590 276.15L600 298.3L610 279.58L620 257.2L630 234.29L640 251.28L650 273.92L660 296.21L670 281.55L680 259.07L690 236.09L700 257.57L710 280.25L720 297.33L730 274.88L740 252.11L750 250.45L760 273.41L770 296.01L780 281.44L790 258.66L800 253.98L810 277.03L820 299.78L830 277.46L840 254.42L850 271.11L860 294.08L870 283.01L880 259.89L890 277.83L900 299.11L910 276.04L920 273.83L930 297.04L940 279.78L950 280.17L960 296.57L970 276.2L980 293.5L990 285.23L1000 293.35L1010 287.12L1020 297.75L1030 297.55L1040 299.41L1050 299.91L1060 299.98L1070 300.0L1080 300.0L1090 300.0L1100 300.0" fill="none" stroke="#214b7d" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="840" cy="254.42" r="6.5" stroke="white" stroke-width="2.5" fill="#a53c13"/>
+<text x="860" y="238.42" fill="#a53c13" font-size="18" font-weight="700" text-anchor="start">21.298 mm/s</text>
+<text x="100" y="374" fill="#142639" font-size="20" font-weight="700" text-anchor="start">Angular speed  ·  rad/s</text>
+<text x="84" y="394" fill="#526474" font-size="16" font-weight="500" text-anchor="end">0.8</text>
+<text x="84" y="501" fill="#526474" font-size="16" font-weight="500" text-anchor="end">0</text>
+<text x="84" y="454.19" fill="#a53c13" font-size="17" font-weight="700" text-anchor="end">0.35</text>
+<path d="M100 388L1100 388" stroke="#dce3e6" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M100 495L1100 495" stroke="#c7d1d5" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M500 382L500 495" stroke="#84939d" stroke-width="1.4" stroke-dasharray="3 5"/>
+<path d="M840 382L840 495" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M100 448.19L1100 448.19" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M100 425.5L110 401.46L120 410.64L130 434.34L140 457.41L150 480.03L160 487.53L170 465.0L180 442.09L190 418.52L200 396.88L210 423.82L220 447.29L230 470.23L240 492.87L250 474.51L260 451.63L270 428.21L280 403.96L290 422.0L300 445.77L310 468.99L320 491.89L330 475.24L340 452.12L350 428.47L360 403.99L370 431.67L380 455.41L390 478.7L400 488.21L410 465.02L420 441.47L430 417.24L440 426.02L450 449.95L460 473.41L470 493.36L480 470.11L490 446.55L500 422.39L510 430.16L520 454.38L530 478.1L540 488.38L550 464.78L560 440.81L570 419.12L580 445.66L590 469.57L600 493.2L610 473.17L620 449.27L630 424.8L640 443.09L650 467.18L660 490.97L670 475.28L680 451.27L690 426.73L700 449.74L710 473.92L720 492.14L730 468.15L740 443.83L750 442.22L760 466.63L770 490.75L780 475.17L790 450.84L800 445.85L810 470.47L820 494.78L830 470.91L840 446.31L850 464.13L860 488.69L870 476.84L880 452.15L890 471.35L900 494.03L910 469.39L920 467.03L930 491.84L940 473.39L950 473.91L960 491.31L970 469.45L980 488.11L990 479.15L1000 487.89L1010 481.19L1020 492.57L1030 492.39L1040 494.37L1050 494.9L1060 494.98L1070 495.0L1080 495.0L1090 495.0L1100 495.0" fill="none" stroke="#214b7d" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="840" cy="446.31" r="6.5" stroke="white" stroke-width="2.5" fill="#a53c13"/>
+<text x="860" y="430.31" fill="#a53c13" font-size="18" font-weight="700" text-anchor="start">0.36407 rad/s</text>
+<text x="100" y="569" fill="#142639" font-size="20" font-weight="700" text-anchor="start">Stability clock  ·  s</text>
+<text x="84" y="589" fill="#526474" font-size="16" font-weight="500" text-anchor="end">0.4</text>
+<text x="84" y="696" fill="#526474" font-size="16" font-weight="500" text-anchor="end">0</text>
+<text x="84" y="615.75" fill="#a53c13" font-size="17" font-weight="700" text-anchor="end">0.30</text>
+<path d="M100 583L1100 583" stroke="#dce3e6" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M100 690L1100 690" stroke="#c7d1d5" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M500 577L500 690" stroke="#84939d" stroke-width="1.4" stroke-dasharray="3 5"/>
+<path d="M840 577L840 690" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M100 609.75L1100 609.75" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M100 690.0H110V690.0H120V690.0H130V690.0H140V690.0H150V687.33H160V684.65H170V681.98H180V690.0H190V690.0H200V690.0H210V690.0H220V690.0H230V690.0H240V687.33H250V684.65H260V681.98H270V690.0H280V690.0H290V690.0H300V690.0H310V690.0H320V687.33H330V684.65H340V681.98H350V690.0H360V690.0H370V690.0H380V690.0H390V687.33H400V684.65H410V681.98H420V690.0H430V690.0H440V690.0H450V690.0H460V687.33H470V684.65H480V681.98H490V690.0H500V690.0H510V690.0H520V690.0H530V687.33H540V684.65H550V681.98H560V690.0H570V690.0H580V690.0H590V690.0H600V687.33H610V684.65H620V690.0H630V690.0H640V690.0H650V690.0H660V687.33H670V684.65H680V681.98H690V690.0H700V690.0H710V687.33H720V684.65H730V681.98H740V690.0H750V690.0H760V690.0H770V687.33H780V684.65H790V681.98H800V690.0H810V690.0H820V687.33H830V684.65H840V690.0H850V690.0H860V687.33H870V684.65H880V681.98H890V679.3H900V676.62H910V673.95H920V671.27H930V668.6H940V665.92H950V663.25H960V660.58H970V657.9H980V655.23H990V652.55H1000V649.88H1010V647.2H1020V644.52H1030V641.85H1040V639.17H1050V636.5H1060V633.83H1070V631.15H1080V628.48H1090V625.8H1100V623.12" fill="none" stroke="#036953" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1100" cy="623.12" r="6.5" stroke="white" stroke-width="2.5" fill="#036953"/>
+<text x="1083" y="671.12" fill="#036953" font-size="18" font-weight="700" text-anchor="end">0.25 s</text>
+<text x="100" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">7.58</text>
+<text x="300" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">7.78</text>
+<text x="500" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">7.98</text>
+<text x="700" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">8.18</text>
+<text x="900" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">8.38</text>
+<text x="1100" y="720" fill="#526474" font-size="17" font-weight="500" text-anchor="middle">8.58</text>
+<text x="100" y="749" fill="#526474" font-size="16" font-weight="500" text-anchor="start">Time since control began (s)</text>
+<path d="M685 743L745 743" stroke="#a53c13" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="763" y="749" fill="#526474" font-size="16" font-weight="500" text-anchor="start">Required threshold</text>
+</g></svg>
