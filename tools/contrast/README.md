@@ -38,3 +38,11 @@ The two columns share one slow-motion playhead and identical cameras. Both episo
 The gripper loses contact 3 ms after each opening command. The original ball deflects before its center descends through the rim plane at 4.189014 s. The fitted rule's throw crosses at 4.257114 s. Each offset measures the horizontal distance between the centers of ball and cup at that crossing. The simulation interpolates the crossing between adjacent integration samples. The graphic reveals each value on the first displayed sample at or after the crossing.
 
 The closing chart uses manifest order, left to right and top to bottom. A dot is a catch and an orange cross a miss. The handwritten comparator also caught 96 of 96. The six candidates include the original predictor and five recalibrated predictors of orders two through six.
+
+## Repository preview
+
+The silent README preview uses the first 5.6 seconds of the matched replay. Its still alternative is the cover exported by the renderer. Browsers that request reduced motion receive the still.
+
+```sh
+ffmpeg -i .render/contrast/learned-throw.mp4 -an -t 5.6 -vf "fps=15,scale=560:560:flags=lanczos" -c:v libwebp_anim -quality 70 -compression_level 4 -loop 0 docs/learned-throw.webp
+```
