@@ -1,8 +1,24 @@
+[![A pair of grippers turn one face of a cube. Five tasks, 4,050 bytes, RGB only.](public/five/cover.jpg)](https://make-it-miss.togetherconsider.workers.dev/five/)
+
+# Five tasks in 4,050 bytes
+
+**[Try the five tasks](https://make-it-miss.togetherconsider.workers.dev/five/)** · [简体中文](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN) · [繁體中文](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-TW) · [日本語](https://make-it-miss.togetherconsider.workers.dev/five/?lang=ja) · [한국어](https://make-it-miss.togetherconsider.workers.dev/five/?lang=ko)
+
+Push two of the letters in **JEPA** out of place. The first version failed every one of 32 development trials. After inspecting the misses, Codex changed the loop to look again and pick up the misplaced pieces. It recovered 31. [Watch those two programs side by side](https://make-it-miss.togetherconsider.workers.dev/five/?learn=1).
+
+Eight prototypes led to [one Python policy](five/policy.py). We froze it before a public random draw. It passed **49,999 of 50,000 MuJoCo trials**, with **99.98% or better in every group**. The five tasks each have standard and shifted starts. No task ID, depth, demonstrations or learned weights. This is our own calibrated simulation with Cartesian grippers.
+
+[Watch 16 seconds](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-tasks.mp4) · [Inspect every result](https://make-it-miss.togetherconsider.workers.dev/five/?results=1) · [Find a miss](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=shoves-standard&trial=1372) · [Freeze the camera](https://make-it-miss.togetherconsider.workers.dev/five/?ablation=1) · [Run the audit kit](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-audit.zip) · [Methods and limitations](five/README.md)
+
+This is a [Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/) experiment responding to [Jiayi Weng](https://x.com/Trinkle23897/status/2137792253796175998). The tasks are based on [RoboParty’s INTACT-Zero demonstrations](https://roboparty.github.io/INTACT-Zero/). The [original throwing experiment](https://make-it-miss.togetherconsider.workers.dev/) remains available below.
+
+---
+
 [![Heuristic Learning. One miss. New code. A simulated Panda arm throws at a moving cup.](public/one-miss.jpg)](https://make-it-miss.togetherconsider.workers.dev/?shot=12&compare=wait&play=1)
 
 [**Try it in your browser**](https://make-it-miss.togetherconsider.workers.dev/) · [简体中文](https://make-it-miss.togetherconsider.workers.dev/?lang=zh-CN) · [繁體中文](https://make-it-miss.togetherconsider.workers.dev/?lang=zh-TW) · [日本語](https://make-it-miss.togetherconsider.workers.dev/?lang=ja) · [한국어](https://make-it-miss.togetherconsider.workers.dev/?lang=ko) · [Methods](docs/experiment.md) · [实验说明](docs/experiment.zh-CN.md)
 
-# Make It Miss
+# Make It Miss · The original throw
 
 **Heuristic Learning from a single missed throw.** A simulated robot misses by 122.4 mm. The browser uses that flight to rewrite the code that predicts where the cup will be. The gripper opens 140 ms later on the retry. The ball crosses the rim 5.6 mm off center.
 

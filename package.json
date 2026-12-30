@@ -6,6 +6,8 @@
   "license": "Apache-2.0",
   "description": "A robot control lab in your browser. Break a policy, inspect the patch, replay the same shot.",
   "scripts": {
+    "predev": "node tools/five/stage-records.mjs && node tools/five/runtime.mjs",
+    "prebuild": "node tools/five/stage-records.mjs && node tools/five/runtime.mjs",
     "dev": "vite --host 127.0.0.1 --port 38905 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

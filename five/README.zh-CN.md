@@ -4,6 +4,26 @@
 
 这项实验回应 [Jiayi Weng 的机械臂挑战](https://x.com/Trinkle23897/status/2137792253796175998)及[追加的初始位置扰动检查](https://x.com/Trinkle23897/status/2138156935421755597)。任务来自 [RoboParty 的 INTACT-Zero 演示](https://roboparty.github.io/INTACT-Zero/)。我们从演示识别任务，自建 MuJoCo 场景、双夹爪和裁判。没有用示教轨迹训练，也没有调用在线模型。结果仅适用于这套仿真，尚无真机验证和原作者认证。
 
+## 正式结果
+
+[在线体验](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN) · [对比第一轮改写](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN&learn=1) · [逐局查证](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN&results=1) · [下载完整评测包](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/five-audit.zip)
+
+同一份程序，**49,999 / 50,000** 局成功。十组分别计分，最低一组为 **99.98%**。点击数字可核验对应的 5,000 条原始记录。
+
+| 任务 | 常规 | 额外起始位扰动 |
+| --- | ---: | ---: |
+| 排列 JEPA | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=letters-standard&lang=zh-CN) · 100.00% | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=letters-ood&lang=zh-CN) · 100.00% |
+| 双手转魔方 | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=cube-standard&lang=zh-CN) · 100.00% | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=cube-ood&lang=zh-CN) · 100.00% |
+| 双笔竖插 | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=pens-standard&lang=zh-CN) · 100.00% | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=pens-ood&lang=zh-CN) · 100.00% |
+| 耳机入盒、合盖 | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=earbuds-standard&lang=zh-CN) · 100.00% | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=earbuds-ood&lang=zh-CN) · 100.00% |
+| 两次推乱后复位 | [4,999 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=shoves-standard&lang=zh-CN) · 99.98% | [5,000 / 5,000](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=shoves-ood&lang=zh-CN) · 100.00% |
+
+所有失手都保留在档案中，可直接查看 [shoves-standard #1372](https://make-it-miss.togetherconsider.workers.dev/five/?results=1&cell=shoves-standard&trial=1372&lang=zh-CN)。网站局号从 1 开始，程序索引从 0 开始。使用不同的设备和渲染器重跑时，轨迹可能出现差异。
+
+2026 年 12 月 30 日 15:54:26 UTC [公开登记](https://github.com/Misakago/make-it-miss/releases/tag/five-prereg-1)，16:00 UTC 使用 drand 第 6773846 轮随机数确定布局。登记的 14 份文件保持不变。[各组统计与区间](evidence/primary/summary.json)和[独立核算](evidence/check.json)可以下载。按二项抽样模型做补充检验，Bonferroni 校正后的十组单侧 95% 同时置信下界中，最低值至少为 **99.851%**。正式判定只使用实测成功率。
+
+**如果一直给程序看首帧，会发生什么？** [同步看两个夹爪的动作](https://make-it-miss.togetherconsider.workers.dev/five/?lang=zh-CN&ablation=1)。另取 320 个布局，正常取图全部通过。重复首帧后，仅魔方 64 局仍能完成，其余四项 0/256。把画面平移 3 毫米并旋转 ±0.6°，推乱复位降至 29/64。第一次相机对照因初始像素不完全一致而未通过配对校验。我们保留全部记录，改为预先采集每局首帧，再对同一批布局完整重测。[两次对照的区别与原始记录](evidence/REPLICATION.md)。这两批均不进入五万局正式成绩。
+
 ## 学习发生在哪里
 
 开发时，Coding Agent 读取失败图像、动作和接触日志，直接修改控制程序，再用失败样本回归。第一版只看开局，32 局普通摆字全过，32 局中途推乱全部失败。加入回看后救回 31 局。剩下一局暴露出相邻字母互相干涉，下一轮又改变夹取方向。耳机柄的阴影、遮挡和停放的夹爪也分别触发了程序改写。可以逐版查阅[源文件、完整记录和配对反例](history/README.md)。

@@ -2,6 +2,22 @@
 
 The [registered test](../registration.json) has a single success rule. Each of ten groups of 5,000 trials must exceed 99% observed success. The following checks supplement the primary record. They cannot change which runs count or what constitutes success. We specified the samples below while the original evaluation was still running, after seeing some completed groups. These are exploratory checks.
 
+## Findings on the first frozen controller
+
+The [sampling plan and analysis scripts](https://github.com/Misakago/make-it-miss/commit/145e29680894f694c9e76060d926e9c8f702d554) were published before the primary archive was sealed.
+
+| Matched recovery trials | First program | First repair | Fixed | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Historical development logs | 0/32 | 31/32 | 31 | 0 |
+| Same 32 starts, frozen apparatus | 0/32 | 31/32 | 31 | 0 |
+| 128 other starts, frozen apparatus | 0/128 | 126/128 | 126 | 0 |
+
+In [all 160 new pairs](first-patch.json), the two versions agreed on the opening image, first 32 commands, physical state at that point, applied wrenches, push times and displacements. These are outcomes for the two early versions. The 4,050-byte policy came later.
+
+On [200 independently instrumented replays](pulses.json), all 400 forces lasted 40 ms and started after release. The shortest interval clear of the gripper was 304 ms. No arm contacted the displaced letter during a pulse or between the pulse and the measurement. The smallest horizontal displacement measured from actual force onset was 37.86 mm. All 400 subsequent re-grasps met the independent lift check. All 200 scores and command digests matched. The input RGB digests matched in 177 of the 200 runs.
+
+The [101-row replay check](recheck.json) includes the only miss. All 101 outcomes and command digests matched. In 91 cases every measured field matched. The other ten differed in the image digest and the combined transcript digest. On the newly captured frames alone, the isolated policy reproduced all 101 command streams. The [downloadable examples](https://github.com/Misakago/make-it-miss/releases/download/v2.0.0/native-traces.zip) include a new rendering of the failure, `shoves-standard-1371`.
+
 ## Can the first repair survive another set of starts?
 
 [The first program](../history/01_once.py) works from one view. [Its successor](../history/02_rescan.py) retracts the gripper, looks again, checks which letters have moved, and tries to correct them. We compare three sets of results.

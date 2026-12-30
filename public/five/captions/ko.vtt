@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.280 line:10% size:94% align:center
+두 번씩 밀자 32번 모두 실패.
+
+2
+00:00:02.420 --> 00:00:03.980 line:10% size:94% align:center
+Codex가 제어 루프를 바꿨다.
+
+3
+00:00:04.050 --> 00:00:04.867 line:10% position:35% size:58% align:center
+다시 보고
+
+4
+00:00:04.867 --> 00:00:05.940 line:10% position:35% size:58% align:center
+밀린 글자를 제자리로.
+
+5
+00:00:06.050 --> 00:00:07.810 line:10% size:94% align:center
+31번은 제자리로 돌려놨다.
+
+6
+00:00:08.020 --> 00:00:09.400 line:10% size:94% align:center
+몇 차례 더 고친 뒤
+
+7
+00:00:09.450 --> 00:00:10.690 line:10% position:74.5% size:49% align:center
+코드를 확정했다.
+
+8
+00:00:10.840 --> 00:00:12.020 line:10% position:74.5% size:49% align:center
+약 4킬로바이트.
+
+9
+00:00:12.070 --> 00:00:13.880 line:10% size:94% align:center
+과제는 5개. 입력은 RGB뿐.
+
+10
+00:00:14.070 --> 00:00:15.800 line:10% size:94% align:center
+총 5만 회 실험.

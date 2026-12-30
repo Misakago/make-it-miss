@@ -1,0 +1,38 @@
+@media(min-width:611px){
+  dialog.ablationSheet{width:min(910px,100% - 40px);max-height:94dvh}
+}
+#cameraPair md-linear-progress{width:100%}
+#cameraPair .duo{gap:16px}
+#cameraPair figcaption{text-align:left;font-size:1rem;margin:2px 0 8px}
+#cameraPair canvas{pointer-events:none;touch-action:pan-y;aspect-ratio:1.35}
+#cameraPair .outcome{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:.85rem;color:var(--muted)}
+#cameraPair .outcome b{display:inline-flex;align-items:center;gap:5px;font-weight:620}
+#cameraPair .outcome small{font:500 .78rem/18px var(--mono)}
+#cameraPair .outcome svg{width:18px;height:18px}
+#cameraPair .solved{color:#076748}
+#cameraPair .missed{color:#a43320}
+:root[data-theme=dark] #cameraPair .solved{color:#77e2bd}
+:root[data-theme=dark] #cameraPair .missed{color:#ffad9f}
+#cameraPair .note{overflow-wrap:anywhere;border-top:1px solid var(--hair);padding-top:12px;margin-bottom:0}
+#cameraPair .cameraDetail{margin-top:0;font-size:.92rem}
+#cameraSplit{color:var(--accent);font-weight:590;margin:-4px 6px 0 -4px;gap:4px;vertical-align:middle}
+#cameraSplit:hover{text-decoration:underline}
+#cameraSplit .symbol{width:19px;height:19px}
+#compareReport .sheetActions{margin:3px 0 0 -10px}
+.pairTransport{display:flex;align-items:center;gap:14px;margin:18px 0 8px}
+.pairTransport input{flex:1;width:0;min-width:0;margin:0;min-height:44px;cursor:pointer;accent-color:var(--accent)}
+.pairTime,#cameraSpeed{white-space:nowrap;font:500 .79rem var(--mono)}
+#cameraSpeed{min-width:44px;background:var(--sub)}
+#cameraToggle{background:var(--tint);color:var(--accent);padding:0 16px;font-size:.88rem;font-weight:580;min-width:146px}
+@media(max-width:610px){
+  #cameraPair .duo{gap:8px}
+  #cameraPair canvas{border-radius:12px;aspect-ratio:1.1}
+  #cameraPair .outcome{font-size:.78rem;line-height:1.36;gap:3px}
+  #cameraPair .outcome span{width:100%}
+  #cameraPair figcaption{font-size:.9rem}
+  #cameraPair .note{font-size:.78rem}
+  .pairTransport{gap:10px;margin:11px 0}
+  .pairTime{font-size:.68rem}
+  #cameraToggle{padding:0;min-width:44px}
+  #cameraToggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

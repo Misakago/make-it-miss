@@ -2,8 +2,8 @@ Make It Miss
 Copyright 2026 Misakago and contributors
 Licensed under the Apache License, Version 2.0.
 
-The simulated arm and visual assets are adapted from the Franka Emika Panda
-model in Google DeepMind MuJoCo Menagerie at revision
+The throwing demo's simulated arm and visual assets are adapted from the
+Franka Emika Panda model in Google DeepMind MuJoCo Menagerie at revision
 0b8773ab17a2472e819ac366cd9f73d4df352435. See public/models/PANDA-NOTICE.txt
 and the change notice in public/physics/panda.xml.
 
@@ -11,5 +11,9 @@ MuJoCo is developed by Google DeepMind. Material Web and Material Symbols
 are developed by Google. Inter and IBM Plex Mono keep their SIL Open Font
 Licenses. Software and font notices are reproduced in public/notices.txt.
 
-The simulation has no affiliation with the hardware manufacturers or the
-authors of the research that inspired it.
+The five-task experiment uses a separately constructed Cartesian gripper
+rig. Browser Python, NumPy and OpenCV notices and upstream source locations
+are listed in public/five/THIRD-PARTY-NOTICES.txt.
+
+The simulations have no affiliation with the hardware manufacturers or the
+authors of the research that inspired them.

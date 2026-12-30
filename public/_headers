@@ -18,3 +18,13 @@
 
 /physics/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+/five/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; font-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'
+
+/assets/five.worker-*.js
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-eval' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:
+  Referrer-Policy: no-referrer
+
+/py-314.0.8/*
+  Cache-Control: public, max-age=31536000, immutable
