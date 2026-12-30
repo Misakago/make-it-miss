@@ -1,0 +1,499 @@
+{
+  "cells": {
+    "cube-ood": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_face_error_deg": 0.157,
+      "n": 5000,
+      "pass_ranges": {
+        "face_deg": [
+          89.843,
+          90.006
+        ],
+        "gripped_deg": [
+          89.841,
+          89.991
+        ],
+        "moves": [
+          11,
+          11
+        ],
+        "peak_move_mm": [
+          0.253,
+          1.374
+        ],
+        "peak_tilt_deg": [
+          0.0,
+          0.042
+        ],
+        "peak_yaw_deg": [
+          0.021,
+          0.957
+        ],
+        "penetration_mm": [
+          0.2351,
+          0.7303
+        ],
+        "seconds": [
+          3.52,
+          3.52
+        ],
+        "settled_s": [
+          0.99,
+          1.0
+        ],
+        "views": [
+          1,
+          1
+        ]
+      },
+      "single_view": 5000,
+      "single_view_passes": 5000,
+      "success": 5000
+    },
+    "cube-standard": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_face_error_deg": 0.097,
+      "n": 5000,
+      "pass_ranges": {
+        "face_deg": [
+          89.903,
+          89.948
+        ],
+        "gripped_deg": [
+          89.9,
+          89.945
+        ],
+        "moves": [
+          11,
+          11
+        ],
+        "peak_move_mm": [
+          0.253,
+          1.399
+        ],
+        "peak_tilt_deg": [
+          0.0,
+          0.016
+        ],
+        "peak_yaw_deg": [
+          0.029,
+          1.315
+        ],
+        "penetration_mm": [
+          0.2375,
+          0.7474
+        ],
+        "seconds": [
+          3.52,
+          3.52
+        ],
+        "settled_s": [
+          0.99,
+          0.99
+        ],
+        "views": [
+          1,
+          1
+        ]
+      },
+      "single_view": 5000,
+      "single_view_passes": 5000,
+      "success": 5000
+    },
+    "earbuds-ood": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_lid_error_deg": 0.0,
+      "n": 5000,
+      "pass_ranges": {
+        "axisDeg": [
+          0.0,
+          0.67
+        ],
+        "depthMm": [
+          0.001,
+          0.001
+        ],
+        "lidDeg": [
+          -0.0,
+          -0.0
+        ],
+        "liftMm": [
+          71.96,
+          74.41
+        ],
+        "moves": [
+          22,
+          22
+        ],
+        "penetrationMm": [
+          0.315,
+          1.165
+        ],
+        "penetration_mm": [
+          0.4724,
+          1.197
+        ],
+        "seatMm": [
+          0.018,
+          1.196
+        ],
+        "seconds": [
+          8.5,
+          8.5
+        ],
+        "stableS": [
+          1.01,
+          1.12
+        ],
+        "views": [
+          3,
+          3
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "earbuds-standard": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_lid_error_deg": 0.0,
+      "n": 5000,
+      "pass_ranges": {
+        "axisDeg": [
+          0.0,
+          0.66
+        ],
+        "depthMm": [
+          0.001,
+          0.001
+        ],
+        "lidDeg": [
+          -0.0,
+          -0.0
+        ],
+        "liftMm": [
+          72.04,
+          74.23
+        ],
+        "moves": [
+          22,
+          22
+        ],
+        "penetrationMm": [
+          0.307,
+          0.878
+        ],
+        "penetration_mm": [
+          0.453,
+          1.2769
+        ],
+        "seatMm": [
+          0.073,
+          0.926
+        ],
+        "seconds": [
+          8.5,
+          8.5
+        ],
+        "stableS": [
+          1.01,
+          1.12
+        ],
+        "views": [
+          3,
+          3
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "letters-ood": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_yaw_error_deg": 0.507,
+      "n": 5000,
+      "pass_ranges": {
+        "error_mm": [
+          0.001,
+          3.448
+        ],
+        "moves": [
+          37,
+          64
+        ],
+        "penetration_mm": [
+          0.1872,
+          0.405
+        ],
+        "quiet_s": [
+          1.6,
+          1.63
+        ],
+        "seconds": [
+          14.36,
+          24.92
+        ],
+        "tilt_deg": [
+          0.001,
+          0.001
+        ],
+        "views": [
+          5,
+          8
+        ],
+        "yaw_deg": [
+          -0.507,
+          0.17
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "letters-standard": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_yaw_error_deg": 0.632,
+      "n": 5000,
+      "pass_ranges": {
+        "error_mm": [
+          0.0,
+          3.145
+        ],
+        "moves": [
+          37,
+          64
+        ],
+        "penetration_mm": [
+          0.2096,
+          0.3559
+        ],
+        "quiet_s": [
+          1.6,
+          1.63
+        ],
+        "seconds": [
+          14.36,
+          24.92
+        ],
+        "tilt_deg": [
+          0.001,
+          0.001
+        ],
+        "views": [
+          5,
+          8
+        ],
+        "yaw_deg": [
+          -0.632,
+          0.179
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "pens-ood": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "n": 5000,
+      "pass_ranges": {
+        "blue_deg": [
+          0.0,
+          0.0
+        ],
+        "moves": [
+          22,
+          22
+        ],
+        "penetration_mm": [
+          0.2363,
+          0.7572
+        ],
+        "red_deg": [
+          0.0,
+          0.0
+        ],
+        "seconds": [
+          7.98,
+          7.98
+        ],
+        "settled_s": [
+          0.32,
+          1.89
+        ],
+        "views": [
+          2,
+          2
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "pens-standard": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "n": 5000,
+      "pass_ranges": {
+        "blue_deg": [
+          0.0,
+          0.0
+        ],
+        "moves": [
+          22,
+          22
+        ],
+        "penetration_mm": [
+          0.3094,
+          0.611
+        ],
+        "red_deg": [
+          0.0,
+          0.0
+        ],
+        "seconds": [
+          7.98,
+          7.98
+        ],
+        "settled_s": [
+          0.41,
+          1.87
+        ],
+        "views": [
+          2,
+          2
+        ]
+      },
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "shoves-ood": {
+      "cp_lower_bonferroni": 0.998940897771,
+      "max_pass_yaw_error_deg": 1.579,
+      "n": 5000,
+      "pass_ranges": {
+        "error_mm": [
+          0.001,
+          3.488
+        ],
+        "moves": [
+          55,
+          74
+        ],
+        "penetration_mm": [
+          0.2503,
+          1.7811
+        ],
+        "push_duration_s": [
+          0.04,
+          0.04
+        ],
+        "push_mm": [
+          37.31,
+          57.48
+        ],
+        "push_s": [
+          3.08,
+          7.76
+        ],
+        "push_yaw_deg": [
+          -16.97,
+          22.65
+        ],
+        "quiet_s": [
+          1.62,
+          1.63
+        ],
+        "seconds": [
+          21.4,
+          29.09
+        ],
+        "tilt_deg": [
+          0.001,
+          0.001
+        ],
+        "views": [
+          7,
+          10
+        ],
+        "yaw_deg": [
+          -1.579,
+          0.178
+        ]
+      },
+      "recorded_pushes_in_passes": 10000,
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 5000
+    },
+    "shoves-standard": {
+      "cp_lower_bonferroni": 0.998514929267,
+      "max_pass_yaw_error_deg": 0.594,
+      "n": 5000,
+      "pass_ranges": {
+        "error_mm": [
+          0.0,
+          3.153
+        ],
+        "moves": [
+          55,
+          73
+        ],
+        "penetration_mm": [
+          0.2334,
+          1.0708
+        ],
+        "push_duration_s": [
+          0.04,
+          0.04
+        ],
+        "push_mm": [
+          37.4,
+          57.4
+        ],
+        "push_s": [
+          3.08,
+          7.76
+        ],
+        "push_yaw_deg": [
+          -17.48,
+          24.84
+        ],
+        "quiet_s": [
+          1.62,
+          1.63
+        ],
+        "seconds": [
+          21.4,
+          28.44
+        ],
+        "tilt_deg": [
+          0.001,
+          0.001
+        ],
+        "views": [
+          7,
+          9
+        ],
+        "yaw_deg": [
+          -0.594,
+          0.177
+        ]
+      },
+      "recorded_pushes_in_passes": 9998,
+      "single_view": 0,
+      "single_view_passes": 0,
+      "success": 4999
+    }
+  },
+  "episodes": 50000,
+  "mode": "drand",
+  "observed_all_above_99": true,
+  "policy_bytes": 4050,
+  "policy_sha256": "f7a556eab5938ae54f502327ff82d0b56128ac714bdcae4a92761691d9ca0b32",
+  "protocol_sha256": "f631b6f39cfba706df0d5ee0c050a44db2ee39553f64297e9c87dfe6e5cc5022",
+  "registration_sha256": "5c050bd3e6267bbe4034a46341c1dd40d6dc5ae2a5e8809895a94d81a1d8ecc9",
+  "scope": "Necessary checks on rounded logs only. No physics, pixel or contact replay.",
+  "seed_sha256": "3a909d6bdbf66c67e12f018ccf148e50bbeaf95fa1cc3e385da3b5ab2537fabf",
+  "summary_sha256": "dcc1daeb9a0fe89d8f7c194956998007db8d044a434e769a9b2d7a0c9540a6ad",
+  "supplementary": "Post hoc one-sided Clopper-Pearson lower bounds assuming binomial sampling. Bonferroni alpha 0.005 per cell for 95% simultaneous coverage. The registered test uses observed rates only."
+}
