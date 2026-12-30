@@ -1,0 +1,1253 @@
+{
+  "manifestSha256": "0cfe644218765506aaa9cb439bf372f1c600bb466acf1b9da9a744fb22f199f0",
+  "rawSha256": {
+    "clean": "b38d23802f7cdb40fae4c869cb5ddaa512d1869be5c394d7a515be4978b908f3",
+    "recovery": "ca0403963546bd1449249ecc860097dbc28c5f05fa0d8de48643830199d64404",
+    "reverse": "fa15e6f4b24a0b43f0f26a26caafb6d26de11a9ee9f9a51ceed2961d7ce6ba35",
+    "speed": "91ddca75ff407e09a7f9af73a3f9f756ed4c547d9948e4cf24317ff314f3ba86",
+    "stress": "1577b59a7d100a53a404f62375fe3781b20dff12e653469eb789cfa899f1f46c"
+  },
+  "primary": {
+    "clock": {
+      "n": 96,
+      "first": 14,
+      "secondReached": 14,
+      "committed": 14,
+      "second": 3,
+      "both": 3,
+      "trickOnly": 86,
+      "comparatorOnly": 0,
+      "exposureCounts": {
+        "slip": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 11,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 61,
+            "unreached": 0
+          }
+        },
+        "barrier": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 11,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 61,
+            "unreached": 0
+          }
+        },
+        "reverse": {
+          "scheduled": 24,
+          "reached": 4,
+          "effect": 4,
+          "oppositeY": 4,
+          "timing": {
+            "before": 3,
+            "sameTick": 0,
+            "after": 1,
+            "noSwing": 0,
+            "unreached": 20
+          }
+        },
+        "speed": {
+          "scheduled": 24,
+          "reached": 5,
+          "effect": 5,
+          "oppositeY": 0,
+          "timing": {
+            "before": 4,
+            "sameTick": 0,
+            "after": 1,
+            "noSwing": 0,
+            "unreached": 19
+          }
+        }
+      },
+      "failures": {
+        "orange / Missed cup": 82,
+        "red / Missed cup": 11
+      }
+    },
+    "velocity": {
+      "n": 96,
+      "first": 67,
+      "secondReached": 67,
+      "committed": 67,
+      "second": 53,
+      "both": 53,
+      "trickOnly": 36,
+      "comparatorOnly": 0,
+      "exposureCounts": {
+        "slip": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 53,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 19,
+            "unreached": 0
+          }
+        },
+        "barrier": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 53,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 19,
+            "unreached": 0
+          }
+        },
+        "reverse": {
+          "scheduled": 24,
+          "reached": 23,
+          "effect": 23,
+          "oppositeY": 23,
+          "timing": {
+            "before": 14,
+            "sameTick": 0,
+            "after": 2,
+            "noSwing": 7,
+            "unreached": 1
+          }
+        },
+        "speed": {
+          "scheduled": 24,
+          "reached": 24,
+          "effect": 24,
+          "oppositeY": 0,
+          "timing": {
+            "before": 20,
+            "sameTick": 0,
+            "after": 1,
+            "noSwing": 3,
+            "unreached": 0
+          }
+        }
+      },
+      "failures": {
+        "red / Missed cup": 14,
+        "orange / No release window": 28,
+        "orange / Missed cup": 1
+      }
+    },
+    "quadratic": {
+      "n": 96,
+      "first": 90,
+      "secondReached": 90,
+      "committed": 90,
+      "second": 74,
+      "both": 74,
+      "trickOnly": 15,
+      "comparatorOnly": 0,
+      "exposureCounts": {
+        "slip": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 68,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 4,
+            "unreached": 0
+          }
+        },
+        "barrier": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 68,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 4,
+            "unreached": 0
+          }
+        },
+        "reverse": {
+          "scheduled": 24,
+          "reached": 23,
+          "effect": 23,
+          "oppositeY": 23,
+          "timing": {
+            "before": 18,
+            "sameTick": 0,
+            "after": 2,
+            "noSwing": 3,
+            "unreached": 1
+          }
+        },
+        "speed": {
+          "scheduled": 24,
+          "reached": 24,
+          "effect": 24,
+          "oppositeY": 0,
+          "timing": {
+            "before": 19,
+            "sameTick": 0,
+            "after": 5,
+            "noSwing": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "failures": {
+        "red / Missed cup": 16,
+        "orange / No release window": 6
+      }
+    },
+    "trick": {
+      "n": 96,
+      "first": 90,
+      "secondReached": 90,
+      "committed": 90,
+      "second": 89,
+      "both": 89,
+      "trickOnly": 0,
+      "comparatorOnly": 0,
+      "exposureCounts": {
+        "slip": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 68,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 4,
+            "unreached": 0
+          }
+        },
+        "barrier": {
+          "scheduled": 72,
+          "reached": 72,
+          "effect": 72,
+          "oppositeY": 0,
+          "timing": {
+            "before": 68,
+            "sameTick": 0,
+            "after": 0,
+            "noSwing": 4,
+            "unreached": 0
+          }
+        },
+        "reverse": {
+          "scheduled": 24,
+          "reached": 24,
+          "effect": 23,
+          "oppositeY": 23,
+          "timing": {
+            "before": 18,
+            "sameTick": 0,
+            "after": 3,
+            "noSwing": 3,
+            "unreached": 0
+          }
+        },
+        "speed": {
+          "scheduled": 24,
+          "reached": 24,
+          "effect": 24,
+          "oppositeY": 0,
+          "timing": {
+            "before": 20,
+            "sameTick": 0,
+            "after": 4,
+            "noSwing": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "failures": {
+        "orange / No release window": 6,
+        "red / Missed cup": 1
+      }
+    }
+  },
+  "groups": {
+    "clean": {
+      "clock": {
+        "n": 24,
+        "first": 3,
+        "secondReached": 3,
+        "committed": 3,
+        "second": 0,
+        "both": 0,
+        "trickOnly": 22,
+        "comparatorOnly": 0,
+        "exposureCounts": {},
+        "failures": {
+          "orange / Missed cup": 21,
+          "red / Missed cup": 3
+        }
+      },
+      "velocity": {
+        "n": 24,
+        "first": 14,
+        "secondReached": 14,
+        "committed": 14,
+        "second": 12,
+        "both": 12,
+        "trickOnly": 10,
+        "comparatorOnly": 0,
+        "exposureCounts": {},
+        "failures": {
+          "red / Missed cup": 2,
+          "orange / No release window": 10
+        }
+      },
+      "quadratic": {
+        "n": 24,
+        "first": 22,
+        "secondReached": 22,
+        "committed": 22,
+        "second": 19,
+        "both": 19,
+        "trickOnly": 3,
+        "comparatorOnly": 0,
+        "exposureCounts": {},
+        "failures": {
+          "red / Missed cup": 3,
+          "orange / No release window": 2
+        }
+      },
+      "trick": {
+        "n": 24,
+        "first": 22,
+        "secondReached": 22,
+        "committed": 22,
+        "second": 22,
+        "both": 22,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {},
+        "failures": {
+          "orange / No release window": 2
+        }
+      }
+    },
+    "recovery": {
+      "clock": {
+        "n": 24,
+        "first": 2,
+        "secondReached": 2,
+        "committed": 2,
+        "second": 1,
+        "both": 1,
+        "trickOnly": 22,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 2,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 22,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 2,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 22,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "orange / Missed cup": 22,
+          "red / Missed cup": 1
+        }
+      },
+      "velocity": {
+        "n": 24,
+        "first": 15,
+        "secondReached": 15,
+        "committed": 15,
+        "second": 11,
+        "both": 11,
+        "trickOnly": 12,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 15,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 9,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 15,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 9,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 4,
+          "orange / No release window": 9
+        }
+      },
+      "quadratic": {
+        "n": 24,
+        "first": 23,
+        "secondReached": 23,
+        "committed": 23,
+        "second": 22,
+        "both": 22,
+        "trickOnly": 1,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "orange / No release window": 1,
+          "red / Missed cup": 1
+        }
+      },
+      "trick": {
+        "n": 24,
+        "first": 23,
+        "secondReached": 23,
+        "committed": 23,
+        "second": 23,
+        "both": 23,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "orange / No release window": 1
+        }
+      }
+    },
+    "reverse": {
+      "clock": {
+        "n": 24,
+        "first": 4,
+        "secondReached": 4,
+        "committed": 4,
+        "second": 1,
+        "both": 1,
+        "trickOnly": 20,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 4,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 20,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 4,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 20,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 24,
+            "reached": 4,
+            "effect": 4,
+            "oppositeY": 4,
+            "timing": {
+              "before": 3,
+              "sameTick": 0,
+              "after": 1,
+              "noSwing": 0,
+              "unreached": 20
+            }
+          }
+        },
+        "failures": {
+          "orange / Missed cup": 20,
+          "red / Missed cup": 3
+        }
+      },
+      "velocity": {
+        "n": 24,
+        "first": 17,
+        "secondReached": 17,
+        "committed": 17,
+        "second": 13,
+        "both": 13,
+        "trickOnly": 8,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 17,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 7,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 17,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 7,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 24,
+            "reached": 23,
+            "effect": 23,
+            "oppositeY": 23,
+            "timing": {
+              "before": 14,
+              "sameTick": 0,
+              "after": 2,
+              "noSwing": 7,
+              "unreached": 1
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 4,
+          "orange / No release window": 6,
+          "orange / Missed cup": 1
+        }
+      },
+      "quadratic": {
+        "n": 24,
+        "first": 21,
+        "secondReached": 21,
+        "committed": 21,
+        "second": 18,
+        "both": 18,
+        "trickOnly": 3,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 24,
+            "reached": 23,
+            "effect": 23,
+            "oppositeY": 23,
+            "timing": {
+              "before": 18,
+              "sameTick": 0,
+              "after": 2,
+              "noSwing": 3,
+              "unreached": 1
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 3,
+          "orange / No release window": 3
+        }
+      },
+      "trick": {
+        "n": 24,
+        "first": 21,
+        "secondReached": 21,
+        "committed": 21,
+        "second": 21,
+        "both": 21,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 23,
+            "oppositeY": 23,
+            "timing": {
+              "before": 18,
+              "sameTick": 0,
+              "after": 3,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "orange / No release window": 3
+        }
+      }
+    },
+    "speed": {
+      "clock": {
+        "n": 24,
+        "first": 5,
+        "secondReached": 5,
+        "committed": 5,
+        "second": 1,
+        "both": 1,
+        "trickOnly": 22,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 5,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 19,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 5,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 19,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 24,
+            "reached": 5,
+            "effect": 5,
+            "oppositeY": 0,
+            "timing": {
+              "before": 4,
+              "sameTick": 0,
+              "after": 1,
+              "noSwing": 0,
+              "unreached": 19
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 4,
+          "orange / Missed cup": 19
+        }
+      },
+      "velocity": {
+        "n": 24,
+        "first": 21,
+        "secondReached": 21,
+        "committed": 21,
+        "second": 17,
+        "both": 17,
+        "trickOnly": 6,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 21,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 20,
+              "sameTick": 0,
+              "after": 1,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 4,
+          "orange / No release window": 3
+        }
+      },
+      "quadratic": {
+        "n": 24,
+        "first": 24,
+        "secondReached": 24,
+        "committed": 24,
+        "second": 15,
+        "both": 15,
+        "trickOnly": 8,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 24,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 24,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 19,
+              "sameTick": 0,
+              "after": 5,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 9
+        }
+      },
+      "trick": {
+        "n": 24,
+        "first": 24,
+        "secondReached": 24,
+        "committed": 24,
+        "second": 23,
+        "both": 23,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 24,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 24,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 20,
+              "sameTick": 0,
+              "after": 4,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 1
+        }
+      }
+    },
+    "stress": {
+      "clock": {
+        "n": 24,
+        "first": 2,
+        "secondReached": 2,
+        "committed": 2,
+        "second": 0,
+        "both": 0,
+        "trickOnly": 5,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 2,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 22,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 2,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 22,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 12,
+            "reached": 0,
+            "effect": 0,
+            "oppositeY": 0,
+            "timing": {
+              "before": 0,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 0,
+              "unreached": 12
+            }
+          },
+          "speed": {
+            "scheduled": 12,
+            "reached": 2,
+            "effect": 2,
+            "oppositeY": 0,
+            "timing": {
+              "before": 0,
+              "sameTick": 0,
+              "after": 2,
+              "noSwing": 0,
+              "unreached": 10
+            }
+          }
+        },
+        "failures": {
+          "orange / Missed cup": 22,
+          "red / Missed cup": 2
+        }
+      },
+      "velocity": {
+        "n": 24,
+        "first": 17,
+        "secondReached": 17,
+        "committed": 17,
+        "second": 10,
+        "both": 10,
+        "trickOnly": 1,
+        "comparatorOnly": 6,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 17,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 7,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 17,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 7,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 12,
+            "reached": 12,
+            "effect": 12,
+            "oppositeY": 12,
+            "timing": {
+              "before": 4,
+              "sameTick": 0,
+              "after": 5,
+              "noSwing": 3,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 12,
+            "reached": 11,
+            "effect": 11,
+            "oppositeY": 0,
+            "timing": {
+              "before": 4,
+              "sameTick": 0,
+              "after": 3,
+              "noSwing": 4,
+              "unreached": 1
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 7,
+          "orange / No release window": 6,
+          "orange / Missed cup": 1
+        }
+      },
+      "quadratic": {
+        "n": 24,
+        "first": 23,
+        "secondReached": 23,
+        "committed": 23,
+        "second": 5,
+        "both": 5,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 12,
+            "reached": 12,
+            "effect": 12,
+            "oppositeY": 12,
+            "timing": {
+              "before": 0,
+              "sameTick": 0,
+              "after": 11,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 12,
+            "reached": 12,
+            "effect": 12,
+            "oppositeY": 0,
+            "timing": {
+              "before": 1,
+              "sameTick": 0,
+              "after": 11,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 18,
+          "orange / No release window": 1
+        }
+      },
+      "trick": {
+        "n": 24,
+        "first": 23,
+        "secondReached": 23,
+        "committed": 23,
+        "second": 5,
+        "both": 5,
+        "trickOnly": 0,
+        "comparatorOnly": 0,
+        "exposureCounts": {
+          "slip": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "barrier": {
+            "scheduled": 24,
+            "reached": 24,
+            "effect": 24,
+            "oppositeY": 0,
+            "timing": {
+              "before": 23,
+              "sameTick": 0,
+              "after": 0,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "reverse": {
+            "scheduled": 12,
+            "reached": 12,
+            "effect": 12,
+            "oppositeY": 12,
+            "timing": {
+              "before": 0,
+              "sameTick": 0,
+              "after": 11,
+              "noSwing": 1,
+              "unreached": 0
+            }
+          },
+          "speed": {
+            "scheduled": 12,
+            "reached": 12,
+            "effect": 12,
+            "oppositeY": 0,
+            "timing": {
+              "before": 0,
+              "sameTick": 0,
+              "after": 12,
+              "noSwing": 0,
+              "unreached": 0
+            }
+          }
+        },
+        "failures": {
+          "red / Missed cup": 18,
+          "orange / No release window": 1
+        }
+      }
+    }
+  },
+  "stressFallbacks": 1,
+  "recoveryToStress": {
+    "clock": {
+      "gained": 0,
+      "lost": 1
+    },
+    "velocity": {
+      "gained": 4,
+      "lost": 5
+    },
+    "quadratic": {
+      "gained": 0,
+      "lost": 17
+    },
+    "trick": {
+      "gained": 0,
+      "lost": 18
+    }
+  }
+}
