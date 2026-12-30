@@ -4,21 +4,24 @@ import { t } from '../i18n'
 import { time,mm } from './ui'
 
 /** Both positions use the same time axis. Never show a synthetic release. */
-export function timing(before:Frame[],after:Frame[]){
+export function timing(before:Frame[],after:Frame[],fixedWait=false){
   const pair=comparedDrop(before,after)
   const prior=pair.prior.at,next=pair.next.at
   if(next===undefined)return ''
   const shift=prior===undefined?0:Math.round((next-prior)*1000)
   const max=Math.max(prior??0,next)+.18
   const min=Math.max(0,Math.min(prior??next,next)-.18)
-  const events=[[t('Before'),pair.prior],[t('After'),pair.next]] as const
+  const events=[[t(fixedWait?'Fixed +140 ms':'Before'),pair.prior],[t(fixedWait?'Fitted':'After'),pair.next]] as const
   const ball=after.at(-1)?.step ? ' · '+t(pair.next.ball==='red'?'red ball':'orange ball') : ''
-  return `<div class="timing"><div class="space"><h3>${t('Release timing')}${ball}</h3>
-    <b>${shift?t(shift<0?'{ms} ms earlier':'{ms} ms later',{ms:Math.abs(shift)}):''}</b></div>
+  const difference=fixedWait?(shift<0?'Fitted {ms} ms earlier':'Fitted {ms} ms later'):(shift<0?'{ms} ms earlier':'{ms} ms later')
+  const distance=(error?:number)=>fixedWait&&error!=null&&error<.001?(error*1000).toFixed(2)+' mm':mm(error)
+  return `<div class="timing${fixedWait?' wait-timing':''}"><div class="space"><h3>${fixedWait?t('Red ball'):t('Release timing')+ball}</h3>
+    <b>${shift?t(difference,{ms:Math.abs(shift)}):fixedWait&&prior!==undefined?t('Same time'):''}</b></div>
+    ${fixedWait?`<div class="timing-head"><span>${t('Release')}</span><span>${t('Rim error')}</span></div>`:''}
     ${events.map(([name,{at,error}])=>`<div class="timing-row">
       <span>${name}</span><div class="timing-track">${at===undefined?'':`<i style="left:${100*(at-min)/(max-min)}%"></i>`}</div>
       <span class="mono">${at===undefined?t('No release'):time(at)}</span>
-      <span class="mono" title="${t('Rim error')}">${mm(error)}</span></div>`).join('')}
+      <span class="mono" title="${t('Rim error')}">${distance(error)}</span></div>`).join('')}
   </div>`
 }
 

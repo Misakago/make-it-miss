@@ -2,7 +2,9 @@
 
 [The lab test](browser.mjs) launches an isolated headless Chrome profile with Playwright, an English US locale and `?lang=en&tour=0`. It runs the actual WebGL renderer, physics worker and Material controls. The only mocked response is a Chat Completions message carrying the [archived controller](../../experiments/learning.json).
 
-[The onboarding test](welcome.mjs) starts from a new profile, exercises the interactive throw in desktop and touch layouts, checks skip and replay, and continues into the hardest two-ball challenge. All six scripts support the same `PAGE_URL` setting.
+[The onboarding test](welcome.mjs) starts from a new profile, exercises the interactive throw in desktop and touch layouts, checks skip and replay, and continues into the hardest two-ball challenge. All seven scripts support the same `PAGE_URL` setting.
+
+[The fixed wait test](fixed-wait.mjs) checks the two controllers sent to the real worker, the timing comparison in five languages, mobile and desktop controls, shared links, and the path back to the one-miss lesson. It checks a trial where the fixed wait succeeds and the learned rule misses, as well as a trial without a red throw.
 
 [The throw lesson test](learn.mjs) disconnects the browser after the initial page load. It checks English desktop and Chinese touch layouts, both synchronized views, fitted values, six paired checks and both catches. It inspects the shared controller to make sure only the mission steps changed and replays it in a new document.
 
@@ -30,6 +32,7 @@ node tools/qa/learn.mjs
 node tools/qa/results.mjs
 node tools/qa/records.mjs
 node tools/qa/film.mjs
+node tools/qa/fixed-wait.mjs
 ```
 
 The default target is `http://127.0.0.1:38905/`. To test a production build, run `npm run build` followed by `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Then use the applicable command below.

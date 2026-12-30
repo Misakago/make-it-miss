@@ -8,6 +8,13 @@ declare const __TRIAL_SUMMARY__: typeof import('../../tools/summary').report
 const rules = ['before', 'after', 'hand'] as const
 type Rule = typeof rules[number]
 
+/** Context for the extra comparison only. These labels never enter the simulation. */
+export function originalOutcome(n:number){
+  return t(__TRIAL_SUMMARY__.film.catches.before[n-1]?
+    'The original rule caught both balls in the registered trial.':
+    'The original rule failed the registered trial.')
+}
+
 /** Scores are historical labels. Following a link starts a fresh simulation. */
 export function records(open: (n: number, rule: Rule) => void, selection?: number): void {
   const { catches } = __TRIAL_SUMMARY__.film

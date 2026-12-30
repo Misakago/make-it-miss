@@ -260,9 +260,9 @@ export function results(){
   </article>`,'reading')
 }
 
-export function shareDialog(link:string,comparison=false){
+export function shareDialog(link:string,comparison:boolean|'wait'=false){
   modal(t('Share this challenge'),`
-    <p class="bodytext">${t(comparison?'This link reruns both registered programs locally. It excludes private prompts, keys and trial history.':'The link includes the controller, cup path and recorded interventions. It excludes the original instruction, keys and trial history.')}</p>
+    <p class="bodytext">${t(comparison==='wait'?'This link reruns the fixed wait and the fitted rule locally. This extra comparison was not preregistered.':comparison?'This link reruns both registered programs locally. It excludes private prompts, keys and trial history.':'The link includes the controller, cup path and recorded interventions. It excludes the original instruction, keys and trial history.')}</p>
     <md-outlined-text-field id="copy-field" label="${t('Challenge URL')}" type="text" readonly></md-outlined-text-field>
     <div id="form-info" role="status"></div>
     <div class="dialog-footer">

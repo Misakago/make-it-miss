@@ -1,16 +1,27 @@
-[![Make It Miss. A Panda arm throws a red ball toward two moving cups.](public/throw.jpg)](https://make-it-miss.togetherconsider.workers.dev/)
+[![Heuristic Learning. One miss. New code. A simulated Panda arm throws at a moving cup.](public/one-miss.jpg)](https://make-it-miss.togetherconsider.workers.dev/?shot=12&compare=wait&play=1)
 
 [**Try it in your browser**](https://make-it-miss.togetherconsider.workers.dev/) · [简体中文](https://make-it-miss.togetherconsider.workers.dev/?lang=zh-CN) · [繁體中文](https://make-it-miss.togetherconsider.workers.dev/?lang=zh-TW) · [日本語](https://make-it-miss.togetherconsider.workers.dev/?lang=ja) · [한국어](https://make-it-miss.togetherconsider.workers.dev/?lang=ko) · [Methods](docs/experiment.md) · [实验说明](docs/experiment.zh-CN.md)
 
 # Make It Miss
 
-**Both cups get a reverse command. The gripper opens 580 ms later.**
+**Heuristic Learning from a single missed throw.** A simulated robot misses by 122.4 mm. The browser uses that flight to rewrite the code that predicts where the cup will be. The gripper opens 140 ms later on the retry. The ball crosses the rim 5.6 mm off center.
 
-An orange ball slips through a Franka Panda’s fingers. The seven-joint arm picks it back up, clears a rising wall and drops it into a moving blue cup. Then it has to throw the red ball across the table into the white cup. It chooses when to swing using a rule fitted to one earlier miss.
+Would adding a 140 ms timer work just as well? On that throw the two programs produce **identical motion**. Now add a second ball, raise a wall and reverse both cups.
 
-[Run the filmed challenge](https://make-it-miss.togetherconsider.workers.dev/?shot=film&play=1) · [Watch the 12-second film](https://github.com/Misakago/make-it-miss/releases/download/v1.0.0/make-it-miss.mp4) · [Watch the continuous 1× take](https://github.com/Misakago/make-it-miss/releases/download/v1.0.0/trick-uncut.mp4)
+[**Run both programs side by side**](https://make-it-miss.togetherconsider.workers.dev/?shot=12&compare=wait&play=1) · [Watch the 16-second film](https://github.com/Misakago/make-it-miss/releases/download/v1.1.0/one-miss.mp4) · [See the timing change across tasks](https://github.com/Misakago/make-it-miss/releases/download/v1.1.0/same-rule.mp4)
 
-MuJoCo runs in a browser worker. You can change the target’s motion, inspect the controller and share a challenge. **All nine challenges and the learning experiment work without an API key.**
+<p align="center">
+  <a href="https://make-it-miss.togetherconsider.workers.dev/?shot=12&amp;compare=wait&amp;play=1">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/one-miss.jpg">
+      <img src="docs/one-miss.webp" width="460" alt="One miss changes the cup forecast. In two-ball trial 012, a fixed wait misses by 130.3 mm. The same fitted rule catches the ball 0.95 mm off center.">
+    </picture>
+  </a>
+</p>
+
+In the filmed run, **012**, the fixed wait misses by **130.3 mm**. The fitted program releases 10 ms earlier than the original. The ball passes within **0.95 mm** of the cup center at rim height. The original also catches both balls on this start. In [**013**](https://make-it-miss.togetherconsider.workers.dev/?shot=13&compare=wait&play=1), only the fixed wait succeeds.
+
+MuJoCo runs locally in a browser worker. Inspect the code, change the cup motion or share a challenge. **All nine challenges and the learning experiment work without an API key.**
 
 ## Teach the throw
 
@@ -18,29 +29,22 @@ MuJoCo runs in a browser worker. You can change the target’s motion, inspect t
 2. Choose **Learn from this miss**. The browser estimates launch conditions and cup travel from the recording, compares six forecasts, then checks the proposed code on six paired scenes. The new rule opens the gripper **140 ms later**. The offset falls to **5.6 mm**.
 3. Choose **Try with two balls**. The [transfer](src/lab/transfer.ts) changes the scene and task list while keeping the fitted formulas. You can still reverse the cups or change their speed.
 
-<p align="center">
-  <a href="https://make-it-miss.togetherconsider.workers.dev/?challenge=learn&amp;play=1">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/learned-throw.jpg">
-      <img src="docs/learned-throw.webp" width="460" alt="The original throw clips the rim. A 140 ms delay reduces the offset from 122.4 mm to 5.6 mm.">
-    </picture>
-  </a>
-</p>
-
 [Download the 7.5-second comparison](https://github.com/Misakago/make-it-miss/releases/download/v1.0.0/learned-throw.mp4) · [Inspect the learner](src/sim/learn.ts) · [See all six forecasts](experiments/transfer/trial/frozen.json)
 
 ## Does it work on new starts?
 
-We published the programs, inputs and protocols before scoring. The demonstration itself contributes no test row. A catch requires 0.5 s of retention. In a two-ball mission both balls must pass the final checks together.
+We published the original, fitted and handwritten programs, inputs and protocols before scoring. We then added a [fixed wait](tools/fixed-wait/README.md) using the 140 ms measured on the practice throw. That comparison is **post hoc**. The practice throw and [original gallery run](https://make-it-miss.togetherconsider.workers.dev/?shot=film&play=1) contribute no test rows. The new films show examples selected after scoring.
 
-| Fresh starts | Original rule | Fitted once | Handwritten |
-| --- | ---: | ---: | ---: |
-| [Single throw](tools/transfer/README.md) | 86/96 | **96/96** | 96/96 |
-| [Two balls with the film’s three commands](tools/film-test/README.md) | 98/120 | **105/120** | 105/120 |
+| Fresh starts | Original | Fixed +140 ms | Fitted once | Handwritten |
+| --- | ---: | ---: | ---: | ---: |
+| [Single throw](tools/transfer/README.md) | 86/96 | 88/96 | **96/96** | 96/96 |
+| [Two balls with slip, wall and reversal](tools/film-test/README.md) | 98/120 | 97/120 | **105/120** | 105/120 |
 
-[**Compare trial 11**](https://make-it-miss.togetherconsider.workers.dev/?shot=11&compare=1&play=1) to see the timing and code change together. The fitted program delays that swing by 150 ms. Across the 120 starts it adds seven complete missions without losing an earlier success.
+A catch requires 0.5 s of retention. In a two-ball mission both balls must pass the final checks together. The fixed wait gained eight wins and lost nine relative to the original. **The fitted program kept all 98 wins and added seven.** On every start the fitted program won, either the original or the fixed wait worked too. [See the result of each paired trial](docs/two-ball-results.png).
 
-[**Try trial 13**](https://make-it-miss.togetherconsider.workers.dev/?shot=13&play=1). The reversal command arrives 100 ms after the swing begins. Both rules miss. In the 15 remaining failures for the fitted rule, nine runs never found a window for orange and six missed red after a late reversal. [Replay any of the 360 runs](docs/film-trials.md).
+* [**011**](https://make-it-miss.togetherconsider.workers.dev/?shot=11&compare=1&play=1) · The fitted rule releases 150 ms later, turning a miss into a catch.
+* [**002**](https://make-it-miss.togetherconsider.workers.dev/?shot=2&compare=1&play=1) · The same rule releases 4.40 s earlier. Both programs score.
+* Across 111 paired red throws the fitted program released earlier 20 times, on the same tick 16 times and later 75 times. Nine other runs never found a window for orange. They count as failures. Six more failed after a late reversal. [Replay all 360 registered runs](docs/film-trials.md) or [audit the new films](tools/rewrite/README.md).
 
 A separate [two-cup study](tools/holdout/README.md) tested the gallery's handwritten throw. It caught both balls in 89/96 starts, falling to 5/24 on targeted late-change replays. The [post hoc comparison](tools/replay-transfer/README.md) on those public inputs found 78/96 before fitting and 89/96 after, with 5/24 for both under stress. The stress cases reuse earlier starts.
 
@@ -105,7 +109,7 @@ node --import tsx tools/evaluate.ts .tmp/paired
 npm run build
 ```
 
-The last simulation command runs the 720-episode drop sweep and writes the two comparison files to `.tmp/paired/`. Run [browser checks](tools/qa/README.md) with the development server open. [Rebuild the visual assets](tools/scene/README.md), [render the films](tools/film/README.md), or [get the launch kit](https://github.com/Misakago/make-it-miss/releases/tag/v1.0.0).
+The last simulation command runs the 720-episode drop sweep and writes the two comparison files to `.tmp/paired/`. Run [browser checks](tools/qa/README.md) with the development server open. [Rebuild the visual assets](tools/scene/README.md), [render the one-miss films](tools/rewrite/README.md), [download the films and captions](https://github.com/Misakago/make-it-miss/releases/tag/v1.1.0) or [rebuild the original film](tools/film/README.md).
 
 ## Models and privacy
 

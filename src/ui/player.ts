@@ -17,6 +17,26 @@ interface Listeners {
   fault(error:string):void
 }
 interface Recording {evaluation:Evaluation; frames:Frame[]}
+/** Follow each real throw. If a miss rolls behind the base, ease around the
+ * shoulder so the red ball and the empty cup stay distinct on small screens. */
+function followThrow(stage:Stage,frame:Frame,release:number){
+  const cup=frame.bodies.white.p,ball=frame.bodies.red.p
+  const elapsed=frame.t-release
+  stage.lesson(elapsed,cup,ball)
+  const behind=clamp((ball[1]-cup[1]-.06)/.2,0,1)
+  const turn=clamp((elapsed-.4)/.4,0,1)*behind
+  const ease=turn*turn*(3-2*turn)
+  if(!ease)return
+  stage.orbit(-112*ease,-16*ease)
+  // Both badges sit on the same baseline. Keep the cup above them even
+  // when a short viewport leaves little space below the camera center.
+  const {top,height}=el('views').getBoundingClientRect()
+  const center=top+height/2
+  const room=el('before-label').getBoundingClientRect().top-center-10
+  const reach=stage.project(cup)[1]-center
+  if(reach>room&&room>0)stage.zoom(1-ease*(1-clamp(room/reach,.5,1)))
+}
+
 interface Pending {
   resolve:(recording:Recording)=>void
   report:(pair:TestPair)=>void
@@ -38,6 +58,9 @@ export class Player {
   get reference(){return this.before}
   private priorProgram?:Policy
   get referencePolicy(){return this.priorProgram}
+  private delayed=false
+  private waitReplay?:{prior:number;fitted:number}
+  get fixedWait(){return this.delayed}
   private stage?:Stage
   private left?:Stage
   private before?:Frame[]
@@ -218,11 +241,15 @@ export class Player {
       if (this.left && this.before){
         const prior=this.before[Math.min(this.index,this.before.length-1)]
         this.left.setFrame(prior)
+        if(this.waitReplay&&!this.manual&&!this.reduced.matches){
+          followThrow(this.left,prior,this.waitReplay.prior)
+          followThrow(this.stage,frame,this.waitReplay.fitted)
+        }
         for(const [which,f] of [['before',prior],['after',frame]] as const){
           const label=el(which+'-label')
           const released=f.phase==='flight'||f.phase==='release'||f.phase==='settle'
           const result=f.result
-          let message=this.priorProgram?t(which==='after'?'Fitted':'Unfitted'):t(which==='after'?'After':'Before')
+          let message=this.priorProgram?t(which==='after'?'Fitted':this.fixedWait?'Fixed +140 ms':'Unfitted'):t(which==='after'?'After':'Before')
           if(result){
             message+=' · '+t(result.success?'Caught':'Missed')
           } else if(released) message+=' · '+t('Released')
@@ -297,6 +324,7 @@ export class Player {
   zoom(scale:number){this.manual=true;this.each(s=>s.zoom(scale))}
   theme(isDark:boolean){this.each(s=>s.setDark(isDark))}
   camera(view:ViewName,ms=430){
+    this.waitReplay=undefined
     this.manual=view!=='main'
     this.view=view
     text('camera-label',t(views[view]))
@@ -313,7 +341,7 @@ export class Player {
   }
   private reveal(){
     this.clearRate()
-    if (!this.result?.success||this.manual)return
+    if (!this.result?.success||this.manual||this.waitReplay)return
     if(this.comparing){this.camera('rim',740);this.manual=false}
     else if(this.spec.scenario.twin && this.throwTime===undefined){
       const solo=this.spec.policy.steps.length===1&&this.spec.policy.steps[0].motion==='toss'
@@ -328,33 +356,41 @@ export class Player {
     this.setRateLabel()
   }
   /** Show the verified drop at quarter speed. The full synchronized run remains on the timeline. */
-  drop(){
+  drop(autoplay=true){
     if(!this.result)return
     const pair=comparedDrop(this.before,this.frames)
     this.index=pair.start
     this.camera(this.spec.policy.steps[pair.step]?.motion?'main':'close',0)
+    if(this.fixedWait&&pair.step===1&&pair.prior.at!=null&&pair.next.at!=null&&!this.reduced.matches){
+      this.waitReplay={prior:pair.prior.at,fitted:pair.next.at}
+    }
     this.manual=false
     this.autoRate=true
     // Return to normal speed for later transfers or an unproductive wait.
     this.slowUntil=Math.max(pair.prior.index,pair.next.index)+110
     this.speed=.25
     this.setRateLabel()
-    this.play()
+    if(autoplay)this.play()
+    else this.pause()
   }
-  async compare(frames:Frame[],program?:Policy){
+  async compare(frames:Frame[],program?:Policy,fixedWait=false){
     this.single()
     const id=++this.comparisonId
     const before=document.createElement('div')
     before.className='view';before.id='reference-view'
     before.innerHTML='<canvas></canvas><span id="before-label" class="compare-label"></span>'
-    before.querySelector('canvas')!.setAttribute('aria-label',t('Before'))
-    before.querySelector('span')!.textContent=t('Before')
+    before.querySelector('canvas')!.setAttribute('aria-labelledby','before-label')
+    before.querySelector('span')!.textContent=t(fixedWait?'Fixed +140 ms':program?'Unfitted':'Before')
+    text('after-label',t(program?'Fitted':'After'))
+    el('stage').setAttribute('aria-describedby','after-label')
     this.primaryView.before(before)
     show('after-label')
     el('arena').classList.add('split')
     const left=await createScene(before.querySelector('canvas')!,dark())
     if (id!==this.comparisonId) { left.dispose();return }
     this.before=frames;this.left=left;this.priorProgram=program
+    this.delayed=fixedWait
+    el('arena').classList.toggle('fixed-wait',fixedWait)
     left.setDark(dark())
     this.resize()
     left.setPath(pathPoints(this.spec.scenario),this.spec.scenario.twin)
@@ -366,9 +402,12 @@ export class Player {
     this.left?.dispose()
     this.clearRate()
     this.before=this.left=this.priorProgram=undefined
+    this.delayed=false
     this.index=Math.min(this.index,Math.max(0,this.lastIndex))
     el('reference-view')?.remove();show('after-label',false)
-    el('arena').classList.remove('split')
+    el('stage').removeAttribute('aria-describedby')
+    el('after-label').classList.remove('pass','fail')
+    el('arena').classList.remove('split','fixed-wait')
     if(active)this.resize()
     if(active||(!this.manual && this.view!=='main'))this.camera('main',0)
   }
@@ -442,7 +481,6 @@ export class Player {
   relabel(){
     this.redraw=true
     text('camera-label',t(views[this.view]))
-    if(this.left)el('reference-view').querySelector('canvas')!.setAttribute('aria-label',t('Before'))
   }
   pause(){this.playing=false;this.transport();this.events.state()}
   play(){

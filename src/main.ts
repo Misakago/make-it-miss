@@ -21,6 +21,7 @@ import {appearanceUI,dark} from './ui/ui'
 import {Lesson} from './ui/lesson'
 import {records} from './ui/records'
 import {names,recorded,requestedShot,type Shot,type Rule} from './lab/recorded'
+import {waitAfterTrigger} from './lab/fixedWait'
 
 type Command='run'|'compile'|'repair'|'pause'|'resume'|'reset'|'busy'|'cancel'|'replay'|'again'|'trap'|'learn'|'transfer'|'records'|'compare'
 const starter=parsePolicy(learning.request.previous)
@@ -105,8 +106,11 @@ const player=new Player({
     show('loader',false)
     renderUI()
     const q=new URLSearchParams(location.search)
-    if(!lesson.active && !document.hidden && q.get('play')==='1' && !location.hash &&
-      (selectedShot || isChallenge(q.get('challenge'))) && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const autoplay=!document.hidden&&q.get('play')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    if(lesson.active||location.hash)return
+    if(selectedShot?.n&&selectedShot.rule!=='hand'&&q.get('compare')==='wait'){
+      void compareShots(true,autoplay).catch(report)
+    }else if(autoplay&&(selectedShot || isChallenge(q.get('challenge')))){
       if(selectedShot&&selectedShot.rule!=='hand'&&q.get('compare')==='1')void compareShots().catch(report)
       else player.play()
     }
@@ -229,10 +233,11 @@ function startRecorded(n:number,rule:Rule){
 }
 // Recompute both sides, including failures. No stored outcome, prerecorded
 // movement or acceptance gate is used to create this comparison.
-async function compareShots(){
+async function compareShots(fixedWait=false,autoplay=true){
   if(!selectedShot||busy||!player.ready)return
   const {n}=selectedShot
   const prior=recorded({n,rule:'before'})
+  if(fixedWait)prior.policy=waitAfterTrigger(prior.policy)
   const fitted=recorded({n,rule:'after'})
   busy='Running both rules'
   notice=''
@@ -248,7 +253,7 @@ async function compareShots(){
     useDiff=false
     patch=undefined
     setLocation()
-    try{await player.compare(before,prior.policy)}
+    try{await player.compare(before,prior.policy,fixedWait)}
     catch{player.single()}
     player.playArchive(fitted,after,false,true)
     remember()
@@ -256,8 +261,8 @@ async function compareShots(){
       window.history.replaceState(null,'',compareLink(n,true))
     }
     useDiff=player.comparing
-    setTab(player.comparing&&after.at(-1)?.step===1?'program':'setup')
-    if(!document.hidden)player.drop()
+    setTab(player.comparing&&(player.fixedWait||after.at(-1)?.step===1)?'program':'setup')
+    if(player.fixedWait||!document.hidden)player.drop(autoplay&&!document.hidden)
     mobileFocus()
   }finally{
     busy=''
@@ -269,7 +274,7 @@ function compareLink(n:number,keepView=false){
   url.hash=''
   url.searchParams.delete('rule')
   url.searchParams.set('shot',n?String(n):'film')
-  url.searchParams.set('compare','1')
+  url.searchParams.set('compare',player.fixedWait?'wait':'1')
   url.searchParams.set('play','1')
   return url.href
 }
@@ -335,7 +340,7 @@ function renderUI() {
   button('reset').disabled=locked
   html('history-tab', icon('History','icon')+t('Trials')+(no?' <span class="count">'+no+'</span>':''))
   updatePanel()
-  const next=selectedShot?(selectedShot.n===0?'learn':
+  const next=selectedShot?(selectedShot.n===0||player.fixedWait?'learn':
     !player.comparing&&selectedShot.rule!=='hand'&&player.frames.at(-1)?.step===1?'compare':'records'):origin==='AI patch'&&patch?.eval.accepted?'trap':patch?.fit&&patch.eval.accepted?'transfer':
     origin==='On device'&&current.policy.steps.some(v=>v.motion==='toss')&&s.twin&&!own?'learn':'again'
   action=abort?'cancel':busy?'busy':player.playing?'pause':active?'resume':edited()?'compile':
@@ -511,6 +516,7 @@ function expand() {
 async function doAction(name:string){
   if(name==='tour'&&!busy&&!lesson.active){
     if(dialog.open)dialog.close()
+    if(selectedShot&&player.comparing)setLocation()
     lesson.begin(player)
     mobileFocus()
     el('lesson-next').focus()
@@ -543,10 +549,11 @@ async function doAction(name:string){
     case 'results':results();break
     case 'records':records(startRecorded,selectedShot?.n);break
     case 'show-pair':startRecorded(11,'after');await compareShots();break
+    case 'compare-original':await compareShots();break
     case 'demo':dialog.close();restore();player.play();mobileFocus();break
     case 'failure':startPreset('bend');break
     case 'share':
-      if(selectedShot&&player.comparing)shareDialog(compareLink(selectedShot.n),true)
+      if(selectedShot&&player.comparing)shareDialog(compareLink(selectedShot.n),player.fixedWait?'wait':true)
       else shareDialog(location.origin+location.pathname+pack(current))
       break
     case 'theme':case 'language':case 'menu':case 'camera':case 'examples':menu(name);break

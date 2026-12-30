@@ -9,6 +9,7 @@ import { diffBlock,esc,html,icon,mm,time,trackNames,show } from './ui'
 import type { Player } from './player'
 import type { Glyph } from './icons'
 import {timing,sensorPanel,sensors} from './timing'
+import {originalOutcome} from './records'
 
 export type Origin=RuleName|'Starter'|'AI patch'|'On device'|'Local patch'|'Your model'|'Edited'|'Shared'
 export interface Trial { spec:Experiment; frames:Frame[]; title:string; origin:Origin; no:number }
@@ -28,6 +29,16 @@ const explanation:Record<Origin,string>={
   'Your model':'Your provider wrote this program. The browser checked it before running.',
   Shared:'This link contains a validated program. Inspect the code before running it.',
   Edited:'You changed this controller in the JSON editor.',
+}
+
+function waitComparison(player:Player,n:number){
+  const chart=timing(player.reference!,player.frames,true)
+  return `<section class="wait-comparison">
+    ${chart||`<p class="support">${t('The first ball stayed in the gripper. Both rules require a predicted offset of 10 mm or less.')}</p>`}
+    <p class="support"><strong>${t('Extra test · not preregistered')}</strong><br>${originalOutcome(n)}</p>
+    <p class="support">${t('The fixed rule waits 140 ms after the original trigger to start the red throw. The fitted rule predicts cup motion using one practice miss.')}</p>
+    <div class="wait-actions">${action('compare-original','Compare with original','SplitSquareHorizontal')}${action('records','Replay the trials','History')}</div>
+  </section>`
 }
 
 function fitDetail(f:Fit){
@@ -55,8 +66,8 @@ export function drawCode(p:Policy,origin:Origin,patch:Patch|undefined,useDiff:bo
   const cue=replay?(shot!.n?t('Trial {n}',{n:shot!.n}):t('Film trial'))+' · ':''
   const recorded=active==='Original rule'||active==='Fitted rule'||active==='Handwritten'
   html('program',`<div class="space"><h2>${esc(cue)}${t(active)}</h2><span class="tag">100 Hz</span></div>
-    ${replay?timing(replay,player.frames):''}
-    <p class="support">${t(replay?'Same start. The two programs use different estimates of when the ball will reach the rim.':!recorded&&p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>
+    ${shot&&player.fixedWait?waitComparison(player,shot.n):`${replay?timing(replay,player.frames):''}
+    <p class="support">${t(replay?'Same start. The two programs use different estimates of when the ball will reach the rim.':!recorded&&p.steps.some(s=>s.motion==='toss')?'A local program times the throw using the cup’s motion. The arm opens its fingers halfway through the swing.':explanation[active])}</p>`}
     ${patch?.eval.accepted?timing(patch.previous.frames,player.frames):replay?'':sensorPanel()}
     ${patch?`<div class="patch-summary ${patch.eval.accepted?'ok':'bad'}">
       <h3>${icon(patch.eval.accepted?'CircleCheck':'CircleX')} ${t(patch.eval.accepted?'Repaired this miss':'Patch rejected')}</h3>
@@ -119,6 +130,10 @@ export function drawInsight({player,origin,busy,model,editing,patch,progress,sho
   }
   const cue=shot?(shot.n?t('Trial {n}',{n:shot.n}):t('Film trial')):''
   if(shot&&player.reference){
+    if(player.fixedWait){
+      html('insight',`<h3>${esc(cue)}</h3>${waitComparison(player,shot.n)}${action('share','Share','Link2')}`)
+      return
+    }
     const chart=timing(player.reference,player.frames)
     html('insight',`<h3>${esc(cue)}</h3>
       <p>${t(chart?'Same start. The two programs use different estimates of when the ball will reach the rim.':
