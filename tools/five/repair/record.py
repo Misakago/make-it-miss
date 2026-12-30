@@ -3,6 +3,8 @@
 From the repository root in the pinned environment, run
 python -B tools/five/repair/record.py --out PATH
 python -B tools/five/repair/record.py --verify public/five/repair
+The first command requires a renderer reproducing the primary RGB exactly.
+The second checks the published inputs and controller outputs without a GPU.
 The original controller always runs first. A second run can reuse its exact
 native RGB only while the simulation states match byte for byte.
 The offline contour analysis is diagnostic. Neither policy receives it.
@@ -12,6 +14,7 @@ import difflib
 import gzip
 import json
 from pathlib import Path
+import struct
 import sys
 
 import cv2 as cv
@@ -88,6 +91,7 @@ def record(mode, policy, expected, row, camera, cache, out):
     changes = [k for k in result if result[k]!=row[k]] if mode=='before' else None
     print(mode, result['ok'], len(scene.images), 'photos,', len(scene.actions), 'moves',
           'changed fields', changes, flush=True)
+    check(not changes, 'Primary row differs. Use --verify for the archived RGB on other renderers.')
     meta = dict(task='shoves',experiment='post-test-repair',condition=mode,result=result,
                 actions=scene.actions,views=scene.views,opening_sha256=digest(scene.images[0]))
     path = out/(mode+'.r5z')
@@ -170,17 +174,29 @@ def perception(rgb, revised, actions):
 
 def describe(out, a, b):
     row = source()
-    data = {}
+    data, frames, commands = {}, {}, {}
     for name,info in [('before',a),('after',b)]:
-        header,_ = read(out/(name+'.r5z'),info['sha256'])
+        header,frames[name] = read(out/(name+'.r5z'),info['sha256'])
         meta = data[name] = header['meta']
         check(meta['result']==info['result'] and meta['condition']==name,'Replay mismatch')
+        check(header['frames_sha256']==info['frames_sha256'] and header['frames']==info['frames'],
+              'Frames differ')
         check(digest(PROGRAMS[name].read_bytes())==info['result']['policy_sha256'],'Program mismatch')
         check(meta['views']==[image['t'] for image in info['images']],'View times differ')
+        check(meta['opening_sha256']==info['images'][0]['rgb_sha256'],'Opening differs')
+        # Timestamps are outside the controller protocol. Preserve signed zero.
+        commands[name] = [struct.pack('<B7d',*x[1:]) for x in meta['actions']]
+        check(digest(b''.join(commands[name]))==info['result']['action_sha256'],'Actions differ')
+        check(info['result']['seed']==row['seed'] and not info['result']['shifted'] and
+              info['result']['task']==row['task'],'Wrong task or seed')
     actions = data['before']['actions']
     updated = data['after']['actions']
-    split = next(i for i,(x,y) in enumerate(zip(actions,updated)) if x!=y)
+    split = next(i for i,(x,y) in enumerate(zip(commands['before'],commands['after'])) if x!=y)
+    check(actions[:split]==updated[:split],'Timing differs')
     t = actions[split][0]
+    def prefix(values):
+        return values[values[:,0]-values[0,0] <= t+1e-8].tobytes()
+    check(prefix(frames['before'])==prefix(frames['after']),'Poses differ before first new action')
     image = data['before']['views'].index(t)
     check(updated[split][0]==t and data['after']['views'][image]==t,'Different decision times')
     check(a['forces']==b['forces'] and len(a['forces'])==8,'Expected two matched 40 ms pulses')
@@ -209,7 +225,9 @@ def verify(out):
         info = report[name]
         result = info['result']
         if name=='before':
-            check(info['changed_on_replay']==[k for k in result if result[k]!=row[k]],'Source mismatch')
+            check(not info['changed_on_replay'] and
+                  result=={k:v for k,v in row.items() if k not in ('index','row_sha256')},
+                  'Source mismatch')
         check(result['ok']==(name=='after'),'Unexpected outcome')
         photos = []
         for i,item in enumerate(info['images']):
